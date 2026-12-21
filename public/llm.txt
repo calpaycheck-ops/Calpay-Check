@@ -1,0 +1,46 @@
+# CalPaycheck — California Paycheck Calculator (2026)
+
+> CalPaycheck (https://calpaycheck.online) is a free, privacy-first 2026 California paycheck calculator and payroll education resource. All calculations run locally in the user's browser with zero data collection.
+
+## Key 2026 California Tax Figures Used
+- Federal standard deduction: $16,100 (Single), $24,150 (Head of Household), $32,200 (Married Filing Jointly)
+- Federal income tax brackets: 10% to 37% (IRS Rev. Proc. 2025-32)
+- Social Security tax: 6.2% up to the $184,500 annual wage base
+- Medicare tax: 1.45%, plus 0.9% additional Medicare surtax on wages over $200,000
+- California standard deduction: $5,900 (Single), $11,800 (Head of Household & Married Filing Jointly)
+- California personal income tax brackets: 1% to 12.3% (FTB 2026 Schedules X/Y/Z), plus 1% Mental Health Services Tax over $1,000,000
+- California State Disability Insurance (SDI): 1.3% of all subject wages with no wage cap (rising to 1.4% on January 1, 2027)
+- California statewide minimum wage: $16.90/hour (exempt salary floor: $70,304/year)
+- 401(k) employee deferral limit: $24,500 (before age 50+ catch-up contributions)
+- HSA state treatment: California taxes payroll HSA contributions even though they are federal and FICA pre-tax
+
+## Core Tools & Pages
+- [California Paycheck Calculator](https://calpaycheck.online/): Free interactive 2026 salary, hourly, overtime, and deduction paycheck calculator.
+- [California Salary After Taxes](https://calpaycheck.online/salaries): Take-home pay tables from $30,000 to $250,000 across filing statuses.
+- [2026 California & Federal Tax Brackets](https://calpaycheck.online/tax-brackets): Interactive marginal tax bracket fill explorer and statutory tables.
+- [California Overtime Calculator](https://calpaycheck.online/overtime): Daily (8-hour / 12-hour) and 7th-day Labor Code § 510 overtime calculator.
+- [California Paycheck Blog](https://calpaycheck.online/blog): 14 original guides on California paycheck taxes and take-home pay.
+
+## Featured Blog Articles
+- [California Paycheck Calculator After Taxes (2026 Examples)](https://calpaycheck.online/blog/california-paycheck-calculator-after-taxes-2026-examples)
+- [Why a California Paycheck Calculator Differs From Your Real Paystub](https://calpaycheck.online/blog/california-paycheck-calculator-vs-actual-paystub-2026)
+- [How to Use a California Paycheck Calculator (2026 Guide)](https://calpaycheck.online/blog/how-to-use-california-paycheck-calculator-2026)
+- [California Hourly Paycheck Calculator ($20 to $50/hr)](https://calpaycheck.online/blog/california-hourly-paycheck-calculator-guide-2026)
+- [California Bonus Paycheck Tax Rates (2026)](https://calpaycheck.online/blog/california-bonus-tax-rate-supplemental-paycheck-2026)
+- [Married vs. Single California Paycheck Comparison](https://calpaycheck.online/blog/california-married-vs-single-paycheck-calculator-2026)
+- [California Paycheck Taxes Explained (2026)](https://calpaycheck.online/blog/california-paycheck-taxes-explained-2026)
+- [California SDI Tax 2026 (1.3% Uncapped) & 2027 Rate](https://calpaycheck.online/blog/california-sdi-tax-2026-rate-and-2027-increase)
+- [$100,000 After Taxes in California (2026)](https://calpaycheck.online/blog/100k-salary-after-taxes-california-2026)
+- [California Overtime Pay Rules Guide](https://calpaycheck.online/blog/california-overtime-pay-rules-guide)
+- [Federal W-4 vs. California DE 4](https://calpaycheck.online/blog/w4-vs-california-de4-how-to-fill-out)
+- [How Pre-Tax 401(k), HSA & Health Lower CA Taxes](https://calpaycheck.online/blog/401k-hsa-health-premiums-lower-ca-taxes)
+- [California Minimum Wage 2026 ($16.90/hr)](https://calpaycheck.online/blog/california-minimum-wage-2026-local-rates)
+- [Biweekly vs. Semimonthly Paychecks in California](https://calpaycheck.online/blog/biweekly-vs-semimonthly-paycheck-california)
+
+## Trust & Legal
+- [About](https://calpaycheck.online/about)
+- [Privacy Policy](https://calpaycheck.online/privacy)
+- [Cookie Policy](https://calpaycheck.online/cookie-policy)
+- [Terms of Use](https://calpaycheck.online/terms)
+- [Tax Disclaimer](https://calpaycheck.online/disclaimer)
+- [Contact](https://calpaycheck.online/contact)

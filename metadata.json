@@ -1,0 +1,6 @@
+{
+  "name": "CalPaycheck",
+  "description": "Free 2026 California Paycheck Calculator, take-home pay breakdowns, overtime rules, tax brackets, and payroll guides for calpaycheck.online.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,325 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-abyss: #050d1d;
+  --color-emerald-aurora: #10b981;
+  --color-sapphire: #0ea5e9;
+  --color-sunset: #f59e0b;
+  --color-coral: #fb7185;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Vibrant Aurora Sapphire, Emerald & Sunset Gold Glass canvas */
+  body {
+    background-color: #050d1d;
+    color: #f0f9ff;
+    overflow-x: hidden;
+  }
+
+  /* Optional Lagoon Pearl Frost (Light Glass) mode */
+  html.light body {
+    background-color: #dff3f5;
+    color: #072133;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button, a, summary, select, input {
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Breathtaking Multi-Spectrum California Aurora Backdrop */
+.pacific-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 52% at 10% 6%, rgba(16, 185, 129, 0.44) 0%, rgba(5, 13, 29, 0) 68%),
+    radial-gradient(56% 48% at 92% 8%, rgba(14, 165, 233, 0.46) 0%, rgba(5, 13, 29, 0) 68%),
+    radial-gradient(50% 44% at 80% 52%, rgba(249, 115, 22, 0.30) 0%, rgba(5, 13, 29, 0) 66%),
+    radial-gradient(58% 52% at 18% 82%, rgba(6, 182, 212, 0.36) 0%, rgba(5, 13, 29, 0) 70%),
+    radial-gradient(45% 42% at 62% 94%, rgba(245, 158, 11, 0.28) 0%, rgba(5, 13, 29, 0) 68%),
+    linear-gradient(155deg, #040b18 0%, #07192d 46%, #051324 100%);
+}
+
+html.light .pacific-ambient {
+  background:
+    radial-gradient(60% 52% at 10% 8%, rgba(16, 185, 129, 0.30) 0%, rgba(223, 243, 245, 0) 68%),
+    radial-gradient(55% 48% at 92% 10%, rgba(14, 165, 233, 0.34) 0%, rgba(223, 243, 245, 0) 68%),
+    radial-gradient(48% 42% at 75% 84%, rgba(249, 115, 22, 0.24) 0%, rgba(223, 243, 245, 0) 68%),
+    radial-gradient(50% 44% at 22% 76%, rgba(45, 212, 191, 0.26) 0%, rgba(223, 243, 245, 0) 68%),
+    linear-gradient(155deg, #daf1f4 0%, #e6f5fa 50%, #e3f0f8 100%);
+}
+
+/* Smooth Drifting Aurora Light Orbs (compositor-only transform) */
+@keyframes driftSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(34px, -22px, 0) scale(1.07);
+  }
+}
+
+.orb-drift-1 {
+  animation: driftSlow 18s ease-in-out infinite;
+}
+
+.orb-drift-2 {
+  animation: driftSlow 24s ease-in-out infinite reverse;
+}
+
+/* Rich Crystal Frosted Glass Surfaces */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(13, 35, 62, 0.58) 0%,
+    rgba(8, 25, 44, 0.44) 100%
+  );
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid rgba(165, 243, 252, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(56, 189, 248, 0.08),
+    0 20px 50px -18px rgba(0, 0, 0, 0.6);
+}
+
+html.light .glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(240, 250, 255, 0.56) 100%
+  );
+  border: 1px solid rgba(14, 116, 144, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 18px 40px -18px rgba(7, 50, 74, 0.22);
+}
+
+.glass-panel-hover {
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.glass-panel-hover:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: rgba(52, 211, 153, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 24px 54px -18px rgba(16, 185, 129, 0.28);
+}
+
+html.light .glass-panel-hover:hover {
+  border-color: rgba(14, 165, 233, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 22px 46px -18px rgba(14, 165, 233, 0.24);
+}
+
+.glass-header {
+  background: rgba(5, 16, 33, 0.62);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border-bottom: 1px solid rgba(165, 243, 252, 0.18);
+  box-shadow: inset 0 -1px 0 rgba(52, 211, 153, 0.08);
+}
+
+html.light .glass-header {
+  background: rgba(235, 249, 252, 0.72);
+  border-bottom: 1px solid rgba(14, 116, 144, 0.16);
+}
+
+.glass-input {
+  background: rgba(4, 14, 29, 0.56);
+  border: 1px solid rgba(165, 243, 252, 0.24);
+  color: #f0f9ff;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.28);
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.glass-input:focus {
+  border-color: #34d399;
+  background: rgba(6, 20, 40, 0.78);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+  outline: none;
+}
+
+html.light .glass-input {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(14, 116, 144, 0.22);
+  color: #072133;
+  box-shadow: inset 0 1px 2px rgba(7, 33, 51, 0.06);
+}
+
+html.light .glass-input:focus {
+  border-color: #0ea5e9;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+}
+
+.glass-pill-control {
+  background: rgba(4, 14, 29, 0.48);
+  border: 1px solid rgba(165, 243, 252, 0.18);
+}
+
+html.light .glass-pill-control {
+  background: rgba(14, 116, 144, 0.08);
+  border: 1px solid rgba(14, 116, 144, 0.14);
+}
+
+/* Luminous Aurora Sapphire → Emerald → Sunset Gold Paystub Header */
+.paystub-hero {
+  background: linear-gradient(
+    125deg,
+    rgba(2, 132, 199, 0.86) 0%,
+    rgba(16, 185, 129, 0.76) 52%,
+    rgba(234, 88, 12, 0.72) 100%
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+/* Subtle architectural grid overlay inside hero */
+.paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(165, 243, 252, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(165, 243, 252, 0.075) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+html.light .paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(14, 116, 144, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 116, 144, 0.07) 1px, transparent 1px);
+}
+
+/* Subtle diagonal hatch for AdSense reserved placement zones */
+.ad-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    rgba(165, 243, 252, 0.05) 10px,
+    rgba(165, 243, 252, 0.05) 20px
+  );
+}
+
+html.light .ad-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    rgba(14, 116, 144, 0.05) 10px,
+    rgba(14, 116, 144, 0.05) 20px
+  );
+}
+
+/* Glowing Multi-Color Range Slider */
+input[type="range"].journal-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.65), rgba(16, 185, 129, 0.65), rgba(245, 158, 11, 0.65));
+  outline: none;
+}
+
+input[type="range"].journal-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #34d399, #38bdf8);
+  border: 2px solid #040b18;
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.28);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.light input[type="range"].journal-slider::-webkit-slider-thumb {
+  background: linear-gradient(135deg, #0ea5e9, #10b981);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.22);
+}
+
+input[type="range"].journal-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+/* Scroll-triggered reveal animation (compositor-only) */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.985);
+  transition:
+    opacity 640ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+select option {
+  background-color: #07192d;
+  color: #f0f9ff;
+}
+
+html.light select option {
+  background-color: #ffffff;
+  color: #072133;
+}
+
+@media print {
+  .pacific-ambient, header, footer, .no-print, [data-ad-slot] {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orb-drift-1, .orb-drift-2 {
+    animation: none !important;
+  }
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

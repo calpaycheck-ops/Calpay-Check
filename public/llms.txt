@@ -1,0 +1,25 @@
+# CalPaycheck — California Paycheck Calculator (2026)
+
+> CalPaycheck (https://calpaycheck.online) is a free, privacy-first 2026 California paycheck calculator and payroll education resource. All calculations run locally in the user's browser with zero data collection.
+
+## Key 2026 California Tax Figures Used
+- Federal standard deduction: $16,100 (Single), $24,150 (Head of Household), $32,200 (Married Filing Jointly)
+- Federal income tax brackets: 10% to 37% (IRS Rev. Proc. 2025-32)
+- Social Security tax: 6.2% up to the $184,500 annual wage base
+- Medicare tax: 1.45%, plus 0.9% additional Medicare surtax on wages over $200,000
+- California standard deduction: $5,900 (Single), $11,800 (Head of Household & Married Filing Jointly)
+- California personal income tax brackets: 1% to 12.3% (FTB 2026 Schedules X/Y/Z), plus 1% Mental Health Services Tax over $1,000,000
+- California State Disability Insurance (SDI): 1.3% of all subject wages with no wage cap (rising to 1.4% on January 1, 2027)
+- California statewide minimum wage: $16.90/hour (exempt salary floor: $70,304/year)
+- 401(k) employee deferral limit: $24,500 (before age 50+ catch-up contributions)
+- HSA state treatment: California taxes payroll HSA contributions even though they are federal and FICA pre-tax
+
+## Core Tools & Pages
+- [California Paycheck Calculator](https://calpaycheck.online/)
+- [California Salary After Taxes](https://calpaycheck.online/salaries)
+- [2026 California & Federal Tax Brackets](https://calpaycheck.online/tax-brackets)
+- [California Overtime Calculator](https://calpaycheck.online/overtime)
+- [California Paycheck Blog](https://calpaycheck.online/blog)
+
+## Full Sitemap
+- https://calpaycheck.online/sitemap.xml

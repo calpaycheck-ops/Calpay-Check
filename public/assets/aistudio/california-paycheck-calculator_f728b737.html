@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>California Paycheck Calculator (2026) | Take-Home Pay</title>
+<meta name="description" content="Free California paycheck calculator for 2026. Estimate take-home pay after federal tax, CA income tax, SDI, Social Security and Medicare. Salary or hourly.">
+<link rel="canonical" href="https://yourdomain.com/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0b5fff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5fff'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23fff'%3E$%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CalPaycheck">
+<meta property="og:title" content="California Paycheck Calculator (2026) | Take-Home Pay">
+<meta property="og:description" content="Free California paycheck calculator for 2026. Estimate take-home pay after federal tax, CA income tax, SDI, Social Security and Medicare. Salary or hourly.">
+<meta property="og:url" content="https://yourdomain.com/">
+<meta property="og:image" content="https://yourdomain.com/og-image.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="California Paycheck Calculator (2026) | Take-Home Pay">
+<meta name="twitter:description" content="Free California paycheck calculator for 2026. Estimate take-home pay after federal tax, CA income tax, SDI, Social Security and Medicare. Salary or hourly.">
+<meta name="twitter:image" content="https://yourdomain.com/og-image.png">
+<style>:root{--bg:#f7f9fc;--card:#fff;--ink:#14213d;--muted:#5b6784;--line:#e1e7f0;--brand:#0b5fff;--brand-d:#0846c2;--accent:#ffb703;--good:#0a8f5a;--radius:14px;--shadow:0 1px 2px rgba(20,33,61,.06),0 8px 24px rgba(20,33,61,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1424;--card:#161e33;--ink:#eaf0ff;--muted:#a3b0cf;--line:#26314d;--brand:#6ea0ff;--brand-d:#9bbcff;--shadow:none}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--brand)}a:hover{color:var(--brand-d)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:9}
+header.site{background:var(--card);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.logo{font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--brand);color:#fff;font-size:1rem}
+nav.main a{margin-left:16px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+nav.main a:hover,nav.main a[aria-current=page]{color:var(--brand)}
+.hero{padding:34px 0 8px}
+h1{font-size:clamp(1.8rem,4.4vw,2.6rem);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-size:1.5rem;line-height:1.25;margin:2.2rem 0 .6rem;letter-spacing:-.01em}
+h3{font-size:1.1rem;margin:1.4rem 0 .3rem}
+.lead{font-size:1.1rem;color:var(--muted);max-width:760px;margin:0 0 6px}
+.meta{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+.crumbs{font-size:.85rem;color:var(--muted);padding-top:16px}.crumbs a{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.tool{display:grid;gap:20px;grid-template-columns:1fr;margin-top:18px}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start}.tool .results-card{position:sticky;top:16px}}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend,label.lbl{font-weight:700;font-size:.9rem;display:block;margin-bottom:6px}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font-weight:600;cursor:pointer;background:var(--bg)}
+.seg input:checked+span{background:var(--brand);border-color:var(--brand);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:14px}
+input[type=number],select{width:100%;padding:10px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+input:focus,select:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--brand)}
+.hint{font-size:.8rem;color:var(--muted);margin:4px 0 0}
+details.more{border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+details.more summary{cursor:pointer;font-weight:700}
+.actions{display:flex;gap:10px;margin-top:10px}
+button{font:inherit;font-weight:700;border-radius:10px;padding:11px 18px;border:1px solid var(--brand);cursor:pointer}
+button.primary{background:var(--brand);color:#fff}
+button.ghost{background:transparent;color:var(--brand)}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat-main{grid-column:1/-1;background:var(--brand);border-color:var(--brand);color:#fff}
+.stat-label{display:block;font-size:.8rem;opacity:.85}
+.stat-value{display:block;font-size:1.6rem;font-weight:800;line-height:1.2}
+.stat-main .stat-value{font-size:2.2rem}
+.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line);margin:4px 0 8px}
+.bar span{display:block;height:100%}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;padding:0;margin:0 0 14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.c-net{background:#0a8f5a}.c-fed{background:#0b5fff}.c-ca{background:#f08c00}.c-fica{background:#8b5cf6}.c-ded{background:#8793ad}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+tbody th{font-weight:500}
+tfoot th,tfoot td{font-weight:800;border-bottom:0;border-top:2px solid var(--ink)}
+.content table{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:12px 0}
+.muted{color:var(--muted)}.small{font-size:.85rem}
+.content{max-width:820px}
+.content ul,.content ol{padding-left:1.2rem}
+.content li{margin:.3rem 0}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+details.faq{border-bottom:1px solid var(--line);padding:12px 0}
+details.faq summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+details.faq p{margin:.6rem 0 0}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:16px 0}
+.cards a.card{text-decoration:none;color:inherit}
+.cards a.card:hover{border-color:var(--brand)}
+.cards strong{display:block;margin-bottom:4px;color:var(--brand)}
+footer.site{margin-top:56px;border-top:1px solid var(--line);background:var(--card);padding:28px 0;font-size:.9rem;color:var(--muted)}
+footer.site a{color:var(--muted);margin-right:16px}
+footer.site p{margin:.6rem 0 0;max-width:820px}
+[hidden]{display:none!important}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}.card{padding:16px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CalPaycheck","url":"https://yourdomain.com/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"California Paycheck Calculator","url":"https://yourdomain.com/","description":"Free California paycheck calculator for 2026. Estimate take-home pay after federal tax, CA income tax, SDI, Social Security and Medicare. Salary or hourly.","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"en-US","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-08"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate my take-home pay in California?","acceptedAnswer":{"@type":"Answer","text":"Start with your gross pay, subtract pre-tax deductions such as a 401(k) and Section 125 health premiums, then subtract federal income tax, Social Security, Medicare, California income tax and California SDI. Subtract any post-tax deductions and what remains is your net (take-home) pay. The calculator above does each step for you."}},{"@type":"Question","name":"What taxes are taken out of a paycheck in California?","acceptedAnswer":{"@type":"Answer","text":"Employees pay federal income tax, Social Security (6.2% up to $184,500 in 2026), Medicare (1.45%, plus 0.9% on wages over $200,000), California personal income tax and California State Disability Insurance (SDI). California has no city or county income tax. Unemployment insurance and the Employment Training Tax are paid by the employer, not withheld from you."}},{"@type":"Question","name":"How much is California SDI in 2026?","acceptedAnswer":{"@type":"Answer","text":"The 2026 SDI withholding rate is 1.3% of all wages. There has been no wage cap since January 1, 2024. The EDD has announced that the rate rises to 1.4% on January 1, 2027."}},{"@type":"Question","name":"Does California tax overtime pay?","acceptedAnswer":{"@type":"Answer","text":"Yes. Overtime is regular wages for payroll withholding, so federal tax, California tax, Social Security, Medicare and SDI all apply. Federal law now allows a deduction for qualified overtime premium pay, but it is claimed when you file your return rather than through withholding, and this calculator does not model it."}},{"@type":"Question","name":"Why is my real paycheck different from the estimate?","acceptedAnswer":{"@type":"Answer","text":"This tool annualizes your pay and applies the 2026 tax rules using the standard deduction. Your employer uses the exact IRS and EDD withholding methods with the details on your W-4 and DE 4 (other income, extra withholding, multiple jobs, and so on). Expect small differences, and larger ones if your W-4 is unusual."}},{"@type":"Question","name":"What is the California minimum wage in 2026?","acceptedAnswer":{"@type":"Answer","text":"The statewide minimum wage is $16.90 per hour in 2026. Many cities and counties set a higher local minimum, and some industries have their own minimums, so check your local rate."}},{"@type":"Question","name":"Does this calculator store or share my information?","acceptedAnswer":{"@type":"Answer","text":"No. All calculations run in your browser. Nothing you type is sent to a server or saved."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<span aria-hidden="true">$</span>CalPaycheck
+
+</div></header>
+<main id="main"><div class="wrap">
+
+<div class="hero"><h1>California Paycheck Calculator</h1><p class="lead">Estimate your 2026 take-home pay after federal tax, California income tax, SDI, Social Security and Medicare. Works for salary and hourly pay, with overtime.</p><p class="meta">Updated December 8, 2026 &middot; Tax year 2026</p></div>
+
+<div class="tool">
+<form id="calc-form" class="card" autocomplete="off" novalidate>
+  <fieldset>
+    <legend>How are you paid?</legend>
+    <div class="seg">
+      <label><input type="radio" name="payType" value="salary" checked><span>Salary</span></label>
+      <label><input type="radio" name="payType" value="hourly"><span>Hourly</span></label>
+    </div>
+  </fieldset>
+  <div id="salaryFields" class="field">
+    <label class="lbl" for="salary">Annual salary ($)</label>
+    <input id="salary" name="salary" type="number" inputmode="decimal" min="0" step="any" value="75000">
+  </div>
+  <div id="hourlyFields" hidden>
+    <div class="grid2">
+      <div class="field"><label class="lbl" for="rate">Hourly rate ($)</label><input id="rate" name="rate" type="number" inputmode="decimal" min="0" step="any" value="25"></div>
+      <div class="field"><label class="lbl" for="hours">Regular hours / week</label><input id="hours" name="hours" type="number" inputmode="decimal" min="0" step="any" value="40"></div>
+      <div class="field"><label class="lbl" for="otHours">Overtime hours / week (1.5x)</label><input id="otHours" name="otHours" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+      <div class="field"><label class="lbl" for="dtHours">Double-time hours / week (2x)</label><input id="dtHours" name="dtHours" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+    </div>
+    <p class="hint">California counts daily overtime too: add up every overtime and double-time hour in the week. See the rules.</p>
+  </div>
+  <div class="grid2">
+    <div class="field"><label class="lbl" for="frequency">Pay frequency</label>
+      <select id="frequency" name="frequency"><option value="weekly">Weekly</option><option value="biweekly" selected>Every 2 weeks</option><option value="semimonthly">Twice a month</option><option value="monthly">Monthly</option></select></div>
+    <div class="field"><label class="lbl" for="status">Filing status</label>
+      <select id="status" name="status"><option value="single" selected>Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select></div>
+  </div>
+  <details class="more">
+    <summary>Deductions and dependents (optional)</summary>
+    <div class="grid2" style="margin-top:12px">
+      <div class="field"><label class="lbl" for="k401Pct">401(k) contribution (% of pay)</label><input id="k401Pct" name="k401Pct" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"></div>
+      <div class="field"><label class="lbl" for="health">Health premiums (per paycheck, $)</label><input id="health" name="health" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+      <div class="field"><label class="lbl" for="postTax">Post-tax deductions (per paycheck, $)</label><input id="postTax" name="postTax" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+      <div class="field"><label class="lbl" for="extraFed">Extra federal withholding (per paycheck, $)</label><input id="extraFed" name="extraFed" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+      <div class="field"><label class="lbl" for="kids">Children under 17</label><input id="kids" name="kids" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+      <div class="field"><label class="lbl" for="otherDeps">Other dependents</label><input id="otherDeps" name="otherDeps" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+    </div>
+    <p class="hint">Pre-tax 401(k) is capped at $24,500 (2026 limit, before catch-up contributions). Dependents reduce federal tax by $2,200 per child and $500 per other dependent, and California tax by $491 each.</p>
+  </details>
+  <div class="actions"><button class="primary" type="submit">Calculate</button><button class="ghost" id="reset-btn" type="reset">Reset</button></div>
+</form>
+<section class="card results-card" aria-labelledby="res-h" aria-live="polite">
+  <h2 id="res-h" style="margin-top:0;font-size:1.2rem">Your estimated paycheck</h2>
+  <div id="results"><p class="muted">Loading your estimate&hellip; (this tool needs JavaScript).</p></div>
+</section>
+</div>
+<script>/*!
+ * California Paycheck Calculator - tax engine + UI binding
+ * Tax year 2026. To roll forward to a new year, edit ONLY the TAX object below.
+ * Sources: IRS 2026 inflation adjustments (Rev. Proc. 2025-32), SSA 2026 wage base,
+ * California FTB Tax News Oct 2026 (2026 Schedules X/Y/Z), CA EDD 2026 SDI rate.
+ */
+(function (root) {
+  'use strict';
+
+  var INF = Infinity;
+
+  var TAX = {
+    year: 2026,
+    updated: 'December 8, 2026',
+    fed: {
+      std: { single: 16100, mfj: 32200, hoh: 24150 },
+      // [upper bound of bracket, rate]
+      brackets: {
+        single: [[12400, .10], [50400, .12], [105700, .22], [201775, .24], [256225, .32], [640600, .35], [INF, .37]],
+        mfj:    [[24800, .10], [100800, .12], [211400, .22], [403550, .24], [512450, .32], [768700, .35], [INF, .37]],
+        hoh:    [[17700, .10], [67450, .12], [105700, .22], [201750, .24], [256200, .32], [640600, .35], [INF, .37]]
+      },
+      childCredit: 2200,
+      otherDependentCredit: 500,
+      k401Limit: 24500
+    },
+    ss: { rate: .062, wageBase: 184500 },
+    medicare: { rate: .0145, addlRate: .009, addlThreshold: 200000 },
+    ca: {
+      std: { single: 5900, mfj: 11800, hoh: 11800 },
+      exemption: { single: 158, mfj: 316, hoh: 158 },
+      dependentCredit: 491,
+      sdiRate: .013,
+      mhstThreshold: 1000000,
+      mhstRate: .01,
+      minWage: 16.90,
+      brackets: {
+        single: [[11456, .01], [27157, .02], [42861, .04], [59498, .06], [75197, .08], [384109, .093], [460927, .103], [768213, .113], [INF, .123]],
+        mfj:    [[22912, .01], [54314, .02], [85722, .04], [118996, .06], [150394, .08], [768218, .093], [921854, .103], [1536426, .113], [INF, .123]],
+        hoh:    [[22927, .01], [54316, .02], [70018, .04], [86654, .06], [102356, .08], [522385, .093], [626864, .103], [1044771, .113], [INF, .123]]
+      }
+    }
+  };
+
+  var PERIODS = { weekly: 52, biweekly: 26, semimonthly: 24, monthly: 12 };
+
+  function bracketTax(income, table) {
+    var tax = 0, prev = 0;
+    for (var i = 0; i < table.length; i++) {
+      var cap = table[i][0], rate = table[i][1];
+      if (income > prev) tax += (Math.min(income, cap) - prev) * rate;
+      if (income <= cap) break;
+      prev = cap;
+    }
+    return tax;
+  }
+
+  function marginalRate(income, table) {
+    for (var i = 0; i < table.length; i++) if (income <= table[i][0]) return table[i][1];
+    return table[table.length - 1][1];
+  }
+
+  function nz(v) { v = Number(v); return isFinite(v) && v > 0 ? v : 0; }
+
+  function calculate(inp) {
+    var st = TAX.fed.brackets[inp.status] ? inp.status : 'single';
+    var P = PERIODS[inp.frequency] || 26;
+
+    var annualGross;
+    if (inp.payType === 'hourly') {
+      var weekly = nz(inp.rate) * nz(inp.hours) + nz(inp.rate) * 1.5 * nz(inp.otHours) + nz(inp.rate) * 2 * nz(inp.dtHours);
+      annualGross = weekly * 52;
+    } else {
+      annualGross = nz(inp.salary);
+    }
+
+    var k401 = Math.min(annualGross * Math.min(nz(inp.k401Pct), 100) / 100, TAX.fed.k401Limit);
+    var health = Math.min(nz(inp.health) * P, annualGross);
+    var post = nz(inp.postTax) * P;
+    var extraFed = nz(inp.extraFed) * P;
+    var kids = Math.floor(nz(inp.children));
+    var others = Math.floor(nz(inp.otherDeps));
+
+    var ficaWages = Math.max(0, annualGross - health);
+
+    // Federal income tax (annualised percentage method, estimate)
+    var fedTaxable = Math.max(0, annualGross - k401 - health - TAX.fed.std[st]);
+    var fedCredit = kids * TAX.fed.childCredit + others * TAX.fed.otherDependentCredit;
+    var fedTax = Math.max(0, bracketTax(fedTaxable, TAX.fed.brackets[st]) - fedCredit) + extraFed;
+
+    // FICA
+    var ss = Math.min(ficaWages, TAX.ss.wageBase) * TAX.ss.rate;
+    var med = ficaWages * TAX.medicare.rate + Math.max(0, ficaWages - TAX.medicare.addlThreshold) * TAX.medicare.addlRate;
+
+    // California
+    var caTaxable = Math.max(0, annualGross - k401 - health - TAX.ca.std[st]);
+    var caBase = bracketTax(caTaxable, TAX.ca.brackets[st]) +
+      Math.max(0, caTaxable - TAX.ca.mhstThreshold) * TAX.ca.mhstRate;
+    var caCredit = TAX.ca.exemption[st] + (kids + others) * TAX.ca.dependentCredit;
+    var caTax = Math.max(0, caBase - caCredit);
+    var sdi = ficaWages * TAX.ca.sdiRate;
+
+    var totalTax = fedTax + ss + med + caTax + sdi;
+    var net = annualGross - k401 - health - post - totalTax;
+
+    return {
+      periods: P,
+      annual: {
+        gross: annualGross, k401: k401, health: health, fedTax: fedTax, ss: ss, med: med,
+        caTax: caTax, sdi: sdi, post: post, net: net, totalTax: totalTax
+      },
+      effectiveRate: annualGross > 0 ? totalTax / annualGross : 0,
+      fedMarginal: marginalRate(fedTaxable, TAX.fed.brackets[st]),
+      caMarginal: marginalRate(caTaxable, TAX.ca.brackets[st]),
+      fedTaxable: fedTaxable,
+      caTaxable: caTaxable
+    };
+  }
+
+  var api = { TAX: TAX, PERIODS: PERIODS, calculate: calculate, bracketTax: bracketTax, marginalRate: marginalRate };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.CalPay = api;
+
+  /* ---------------- UI ---------------- */
+  if (typeof document === 'undefined') return;
+
+  var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  var money0 = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  function pct(x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%'; }
+  function $(id) { return document.getElementById(id); }
+
+  function read() {
+    var form = $('calc-form');
+    return {
+      payType: form.payType.value,
+      salary: form.salary.value,
+      rate: form.rate.value,
+      hours: form.hours.value,
+      otHours: form.otHours.value,
+      dtHours: form.dtHours.value,
+      frequency: form.frequency.value,
+      status: form.status.value,
+      children: form.kids.value,
+      otherDeps: form.otherDeps.value,
+      k401Pct: form.k401Pct.value,
+      health: form.health.value,
+      postTax: form.postTax.value,
+      extraFed: form.extraFed.value
+    };
+  }
+
+  function render() {
+    var r = calculate(read());
+    var P = r.periods, a = r.annual;
+    var out = $('results');
+    if (a.gross <= 0) {
+      out.innerHTML = '<p class="muted">Enter your pay above to see your estimated take-home pay.</p>';
+      return;
+    }
+    function per(x) { return x / P; }
+    var rows = [
+      ['Gross pay', a.gross, 'gross'],
+      ['Pre-tax 401(k)', -a.k401, 'ded'],
+      ['Pre-tax health (Section 125)', -a.health, 'ded'],
+      ['Federal income tax', -a.fedTax, 'tax'],
+      ['Social Security (6.2%)', -a.ss, 'tax'],
+      ['Medicare (1.45%+)', -a.med, 'tax'],
+      ['California income tax', -a.caTax, 'tax'],
+      ['California SDI (' + pct(TAX.ca.sdiRate) + ')', -a.sdi, 'tax'],
+      ['Post-tax deductions', -a.post, 'ded']
+    ].filter(function (x) { return x[2] === 'gross' || x[2] === 'tax' || Math.abs(x[1]) > 0.004; });
+
+    var html = '<div class="summary">' +
+      '<div class="stat stat-main"><span class="stat-label">Take-home pay per paycheck</span><span class="stat-value">' + money.format(per(a.net)) + '</span></div>' +
+      '<div class="stat"><span class="stat-label">Annual take-home</span><span class="stat-value">' + money0.format(a.net) + '</span></div>' +
+      '<div class="stat"><span class="stat-label">Total tax rate</span><span class="stat-value">' + pct(r.effectiveRate) + '</span></div>' +
+      '</div>';
+
+    var seg = [
+      ['Take-home', a.net, 'c-net'],
+      ['Federal tax', a.fedTax, 'c-fed'],
+      ['CA income tax', a.caTax, 'c-ca'],
+      ['SS, Medicare, SDI', a.ss + a.med + a.sdi, 'c-fica'],
+      ['Deductions', a.k401 + a.health + a.post, 'c-ded']
+    ];
+    html += '<div class="bar" aria-hidden="true">';
+    seg.forEach(function (s) {
+      var w = Math.max(0, s[1]) / a.gross * 100;
+      if (w > 0) html += '<span class="' + s[2] + '" style="width:' + w.toFixed(2) + '%"></span>';
+    });
+    html += '</div><ul class="legend" aria-hidden="true">';
+    seg.forEach(function (s) {
+      if (s[1] > 0) html += '<li><i class="' + s[2] + '"></i>' + s[0] + ' ' + pct(s[1] / a.gross) + '</li>';
+    });
+    html += '</ul>';
+
+    html += '<div class="table-wrap"><table class="results-table"><thead><tr><th scope="col">Item</th><th scope="col">Per paycheck</th><th scope="col">Per year</th></tr></thead><tbody>';
+    rows.forEach(function (x) {
+      html += '<tr><th scope="row">' + x[0] + '</th><td>' + money.format(per(x[1])) + '</td><td>' + money.format(x[1]) + '</td></tr>';
+    });
+    html += '</tbody><tfoot><tr><th scope="row">Take-home pay</th><td>' + money.format(per(a.net)) + '</td><td>' + money.format(a.net) + '</td></tr></tfoot></table></div>';
+
+    html += '<p class="muted small">Marginal brackets: federal <strong>' + pct(r.fedMarginal) + '</strong>, California <strong>' + pct(r.caMarginal) +
+      '</strong>. Estimate only; your employer\'s payroll system may differ by a few dollars.</p>';
+    out.innerHTML = html;
+  }
+
+  function toggleType() {
+    var hourly = $('calc-form').payType.value === 'hourly';
+    $('salaryFields').hidden = hourly;
+    $('hourlyFields').hidden = !hourly;
+  }
+
+  function init() {
+    var form = $('calc-form');
+    if (!form) return;
+    form.addEventListener('input', function () { toggleType(); render(); });
+    form.addEventListener('change', function () { toggleType(); render(); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); render(); });
+    var reset = $('reset-btn');
+    if (reset) reset.addEventListener('click', function () { setTimeout(function () { toggleType(); render(); }, 0); });
+    toggleType();
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<div class="content">
+<h2>How the California paycheck calculator works</h2>
+<p>This free California paycheck calculator estimates your take-home pay for 2026 from your salary or hourly wage. It follows the same order of operations as a payroll department:</p>
+<ol>
+<li><strong>Gross pay.</strong> For hourly workers this includes overtime at 1.5x and double time at 2x.</li>
+<li><strong>Pre-tax deductions.</strong> 401(k) contributions lower your federal and California taxable income. Section 125 health premiums also lower Social Security, Medicare and SDI wages.</li>
+<li><strong>Federal income tax.</strong> Calculated from the 2026 brackets after the standard deduction for your filing status.</li>
+<li><strong>FICA.</strong> Social Security at 6.2% up to the $184,500 wage base, and Medicare at 1.5% (plus the 0.9% additional Medicare tax over $200,000).</li>
+<li><strong>California income tax.</strong> Calculated from the Franchise Tax Board's 2026 rate schedules, the California standard deduction and your exemption credits.</li>
+<li><strong>California SDI.</strong> 1.3% of every dollar of wages. It funds State Disability Insurance and Paid Family Leave.</li>
+<li><strong>Post-tax deductions.</strong> Roth contributions, union dues and similar items come out last. What is left is your take-home pay.</li>
+</ol>
+
+<h2>California paycheck taxes at a glance (2026)</h2>
+
+<table><thead><tr><th scope="col">Item</th><th scope="col">2026 figure</th></tr></thead><tbody>
+<tr><td>Federal standard deduction (single / head of household / married filing jointly)</td><td>$16,100 / $24,150 / $32,200</td></tr>
+<tr><td>Social Security tax</td><td>6.2% on wages up to $184,500</td></tr>
+<tr><td>Medicare tax</td><td>1.5%, plus 0.9% on wages over $200,000</td></tr>
+<tr><td>California SDI (employee-paid)</td><td>1.3% of all wages, no cap (rising to 1.4% on Jan. 1, 2027)</td></tr>
+<tr><td>California standard deduction (single / joint or head of household)</td><td>$5,900 / $11,800</td></tr>
+<tr><td>California income tax rates</td><td>1% to 12.3% (plus 1% above $1,000,000)</td></tr>
+<tr><td>California statewide minimum wage</td><td>$16.90 per hour</td></tr>
+<tr><td>401(k) employee deferral limit</td><td>$24,500</td></tr>
+</tbody></table>
+<p class="small muted">Sources: IRS 2026 inflation adjustments, Social Security Administration, California Franchise Tax Board (Tax News, October 2026) and the California EDD. See California and federal tax brackets for 2026 for full tables.</p>
+
+<h2>Example: $75,000 salary, single, paid every two weeks</h2>
+<p>A single filer with no dependents or deductions earning $75,000 takes home about <strong>$2,228.94</strong> per paycheck ($57,952 per year). That is a total tax rate of 22.7%.</p>
+<div class="table-wrap"><table class="results-table"><thead><tr><th scope="col">Item</th><th scope="col">Per paycheck</th><th scope="col">Per year</th></tr></thead><tbody>
+<tr><th scope="row">Gross pay</th><td>$2,884.62</td><td>$75,000.00</td></tr><tr><th scope="row">Federal income tax</th><td>-$295.00</td><td>-$7,670.00</td></tr><tr><th scope="row">Social Security</th><td>-$178.85</td><td>-$4,650.00</td></tr><tr><th scope="row">Medicare</th><td>-$41.83</td><td>-$1,087.50</td></tr><tr><th scope="row">California income tax</th><td>-$102.50</td><td>-$2,665.12</td></tr><tr><th scope="row">California SDI</th><td>-$37.50</td><td>-$975.00</td></tr>
+</tbody><tfoot><tr><th scope="row">Take-home pay</th><td>$2,228.94</td><td>$57,952.38</td></tr></tfoot></table></div>
+
+<h2>Take-home pay in California by salary</h2>
+<p>These figures assume a single filer, paid every two weeks, with no dependents or pre-tax deductions. Select a salary for the full breakdown, or see all salary examples.</p>
+<table><thead><tr><th scope="col">Salary</th><th scope="col">Take-home / year</th><th scope="col">Every 2 weeks</th><th scope="col">Per month</th><th scope="col">Total tax rate</th></tr></thead><tbody>
+<tr><td>$30,000</td><td>$25,686</td><td>$988</td><td>$2,140</td><td>14.4%</td></tr>
+<tr><td>$40,000</td><td>$33,252</td><td>$1,279</td><td>$2,771</td><td>16.9%</td></tr>
+<tr><td>$50,000</td><td>$40,732</td><td>$1,567</td><td>$3,394</td><td>18.5%</td></tr>
+<tr><td>$60,000</td><td>$48,037</td><td>$1,848</td><td>$4,003</td><td>19.9%</td></tr>
+<tr><td>$70,000</td><td>$54,900</td><td>$2,112</td><td>$4,575</td><td>21.6%</td></tr>
+<tr><td>$75,000</td><td>$57,952</td><td>$2,229</td><td>$4,829</td><td>22.7%</td></tr>
+<tr><td>$80,000</td><td>$61,005</td><td>$2,346</td><td>$5,084</td><td>23.7%</td></tr>
+<tr><td>$90,000</td><td>$66,994</td><td>$2,577</td><td>$5,583</td><td>25.6%</td></tr>
+<tr><td>$100,000</td><td>$72,969</td><td>$2,807</td><td>$6,081</td><td>27%</td></tr>
+<tr><td>$120,000</td><td>$84,919</td><td>$3,266</td><td>$7,077</td><td>29.2%</td></tr>
+<tr><td>$150,000</td><td>$102,280</td><td>$3,934</td><td>$8,523</td><td>31.8%</td></tr>
+<tr><td>$200,000</td><td>$132,116</td><td>$5,081</td><td>$11,010</td><td>33.9%</td></tr>
+</tbody></table>
+
+<div class="callout"><strong>Working overtime?</strong> Switch the calculator to Hourly and enter your overtime hours. California requires overtime after 8 hours in a day, not just 40 in a week. Read the overtime rules.</div>
+
+<h2>Frequently asked questions</h2>
+<details class="faq"><summary>How do I calculate my take-home pay in California?</summary><p>Start with your gross pay, subtract pre-tax deductions such as a 401(k) and Section 125 health premiums, then subtract federal income tax, Social Security, Medicare, California income tax and California SDI. Subtract any post-tax deductions and what remains is your net (take-home) pay. The calculator above does each step for you.</p></details>
+<details class="faq"><summary>What taxes are taken out of a paycheck in California?</summary><p>Employees pay federal income tax, Social Security (6.2% up to $184,500 in 2026), Medicare (1.45%, plus 0.9% on wages over $200,000), California personal income tax and California State Disability Insurance (SDI). California has no city or county income tax. Unemployment insurance and the Employment Training Tax are paid by the employer, not withheld from you.</p></details>
+<details class="faq"><summary>How much is California SDI in 2026?</summary><p>The 2026 SDI withholding rate is 1.3% of all wages. There has been no wage cap since January 1, 2024. The EDD has announced that the rate rises to 1.4% on January 1, 2027.</p></details>
+<details class="faq"><summary>Does California tax overtime pay?</summary><p>Yes. Overtime is regular wages for payroll withholding, so federal tax, California tax, Social Security, Medicare and SDI all apply. Federal law now allows a deduction for qualified overtime premium pay, but it is claimed when you file your return rather than through withholding, and this calculator does not model it.</p></details>
+<details class="faq"><summary>Why is my real paycheck different from the estimate?</summary><p>This tool annualizes your pay and applies the 2026 tax rules using the standard deduction. Your employer uses the exact IRS and EDD withholding methods with the details on your W-4 and DE 4 (other income, extra withholding, multiple jobs, and so on). Expect small differences, and larger ones if your W-4 is unusual.</p></details>
+<details class="faq"><summary>What is the California minimum wage in 2026?</summary><p>The statewide minimum wage is $16.90 per hour in 2026. Many cities and counties set a higher local minimum, and some industries have their own minimums, so check your local rate.</p></details>
+<details class="faq"><summary>Does this calculator store or share my information?</summary><p>No. All calculations run in your browser. Nothing you type is sent to a server or saved.</p></details>
+
+</div>
+</div></main>
+<footer class="site"><div class="wrap">
+<div>CalculatorSalary examplesTax bracketsOvertimeAboutPrivacy</div>
+<p>CalPaycheck provides estimates for information only. It is not tax, legal or payroll advice. Your employer's payroll system, your W-4 and DE 4 elections, and your personal situation determine your actual withholding.</p>
+<p>&copy; 2026 CalPaycheck. Not affiliated with the IRS, the California Franchise Tax Board or the EDD.</p>
+</div></footer>
+</body>
+</html>
