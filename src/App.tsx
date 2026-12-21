@@ -43,9 +43,15 @@ function loadTheme(): boolean {
   return true;
 }
 
+function normalizePath(raw: string): string {
+  if (!raw || raw === '/') return '/';
+  const cleaned = raw.split('?')[0].split('#')[0].replace(/\/+$/, '');
+  return cleaned === '' ? '/' : cleaned;
+}
+
 export default function App() {
   const [path, setPath] = useState<string>(() =>
-    typeof window !== 'undefined' ? window.location.pathname || '/' : '/'
+    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
   );
   const [input, setInput] = useState<PaycheckInput>(DEFAULT_INPUT);
   const [scenarios, setScenarios] = useState<SavedScenario[]>(() => loadScenarios());
@@ -75,17 +81,18 @@ export default function App() {
   // Listen to browser back/forward navigation
   useEffect(() => {
     const onPopState = () => {
-      setPath(window.location.pathname || '/');
+      setPath(normalizePath(window.location.pathname));
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const navigate = useCallback((nextPath: string) => {
-    if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
-      window.history.pushState({}, '', nextPath);
+    const target = normalizePath(nextPath);
+    if (typeof window !== 'undefined' && normalizePath(window.location.pathname) !== target) {
+      window.history.pushState({}, '', target);
     }
-    setPath(nextPath);
+    setPath(target);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
