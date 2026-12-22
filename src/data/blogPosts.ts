@@ -46,7 +46,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'california-paycheck-calculator-after-taxes-2026-examples',
     title: 'California Paycheck Calculator After Taxes: Real 2026 Take-Home Pay Examples',
-    seoTitle: 'California Paycheck Calculator After Taxes (6 Worked 2026 Examples)',
+    seoTitle: 'CA Paycheck Calculator After Taxes: 2026 Examples',
     excerpt:
       'Six complete 2026 California paycheck calculator examples from $45,000 to $180,000 showing exact federal tax, CA state tax, FICA, SDI, and biweekly deposits.',
     category: 'Take-Home',
@@ -104,7 +104,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'california-paycheck-calculator-vs-actual-paystub-2026',
     title: 'Why a California Paycheck Calculator Differs From Your Real Paystub (2026)',
-    seoTitle: 'California Paycheck Calculator vs Real Paystub: 6 Reasons They Differ',
+    seoTitle: 'CA Paycheck Calculator vs Real Paystub (6 Differences)',
     excerpt:
       'Understanding the exact payroll rules—from W-4/DE 4 defaults to California HSA taxation and Social Security caps—that explain differences on your bank deposit.',
     category: 'Forms & Planning',
@@ -158,9 +158,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'how-to-use-california-paycheck-calculator-2026',
     title: 'California Paycheck Calculator Guide (2026): How to Estimate Exact Take-Home Pay',
-    seoTitle: 'California Paycheck Calculator Guide (2026 Accuracy Tips) | CalPaycheck',
+    seoTitle: 'How to Use a California Paycheck Calculator (2026)',
     excerpt:
-      'Step-by-step instructions for getting dead-accurate results from a California paycheck calculator, including W-4, DE 4, 401(k), Section 125 health premiums, and SDI.',
+      'Step-by-step tips for accurate results from a California paycheck calculator, covering W-4, DE 4, 401(k), Section 125 health plans, and 1.3% SDI.',
     category: 'Take-Home',
     published: 'December 20, 2026',
     updated: 'December 21, 2026',
@@ -212,7 +212,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'california-hourly-paycheck-calculator-guide-2026',
     title: 'California Hourly Paycheck Calculator: $20 to $50/Hour After Taxes (2026)',
-    seoTitle: 'California Hourly Paycheck Calculator ($20–$50/hr After Taxes 2026)',
+    seoTitle: 'CA Hourly Paycheck Calculator ($20–$50/hr, 2026)',
     excerpt:
       'See exact biweekly and annual take-home pay for $20, $25, $30, $35, $40, and $50 per hour in California after 2026 federal, FICA, CA income, and SDI taxes.',
     category: 'Take-Home',
@@ -260,9 +260,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'california-bonus-tax-rate-supplemental-paycheck-2026',
     title: 'California Bonus Paycheck Calculator: Supplemental Tax Rates Explained (2026)',
-    seoTitle: 'California Bonus Tax Rate 2026 (10.23% + 22% Supplemental Withholding)',
+    seoTitle: 'California Bonus Tax Rate 2026: 10.23% + 22% Guide',
     excerpt:
-      'Why your bonus or commission check looks smaller than regular pay, how flat supplemental withholding works, and how much you actually get back when filing taxes.',
+      'Why your bonus or commission check looks smaller than regular pay, how flat supplemental withholding works, and what you get back when filing.',
     category: 'Tax Brackets',
     published: 'December 14, 2026',
     updated: 'December 21, 2026',
@@ -307,9 +307,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'california-married-vs-single-paycheck-calculator-2026',
     title: 'Married vs. Single in California: 2026 Paycheck Calculator Tax Comparison',
-    seoTitle: 'Married vs Single California Paycheck Calculator (2026 Comparison)',
+    seoTitle: 'Married vs Single CA Paycheck Calculator (2026)',
     excerpt:
-      'Compare exact 2026 annual take-home pay for Single vs. Married Filing Jointly across $60k to $200k salaries—and see why dual-income couples must watch the marriage penalty.',
+      'Compare 2026 take-home pay for Single vs. Married Filing Jointly across $60k to $200k salaries in California and see how dual incomes shift tax.',
     category: 'Forms & Planning',
     published: 'December 11, 2026',
     updated: 'December 21, 2026',
@@ -354,7 +354,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'california-paycheck-taxes-explained-2026',
     title: 'California Paycheck Taxes Explained: Every Deduction on Your 2026 Paystub',
-    seoTitle: 'California Paycheck Taxes Explained (2026 Guide) | CalPaycheck',
+    seoTitle: 'California Paycheck Taxes Explained (2026 Guide)',
     excerpt:
       'A line-by-line guide to federal income tax, Social Security, Medicare, California income tax, and the uncapped 1.3% SDI rate withholding in 2026.',
     category: 'Tax Brackets',
@@ -508,7 +508,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'california-overtime-pay-rules-guide',
     title: 'California Overtime Pay Rules: Daily 8-Hour Rule, Double Time & 7th-Day Math',
-    seoTitle: 'California Overtime Rules (1.5x & 2x Daily Guide) | CalPaycheck',
+    seoTitle: 'California Overtime Rules: 1.5x & 2x Daily (2026)',
     excerpt:
       'California calculates overtime by the workday, not just the 40-hour week. Learn exact 1.5x and 2x triggers with worked paystub examples.',
     category: 'Overtime & Wages',
@@ -551,7 +551,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'w4-vs-california-de4-how-to-fill-out',
     title: 'Federal W-4 vs. California DE 4: Why You Need Both Forms on Day One',
-    seoTitle: 'W-4 vs California DE 4 (How to Avoid Tax Surprises) | CalPaycheck',
+    seoTitle: 'W-4 vs California DE 4: How to Fill Out Both (2026)',
     excerpt:
       'Filling out only the federal W-4 can leave you under-withheld or over-withheld on California state taxes. Here is how both forms interact.',
     category: 'Forms & Planning',
@@ -662,7 +662,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'biweekly-vs-semimonthly-paycheck-california',
     title: 'Biweekly vs. Semimonthly Paychecks in California: Which Gives More Cash?',
-    seoTitle: 'Biweekly vs Semimonthly Paycheck (26 vs 24 Checks) | CalPaycheck',
+    seoTitle: 'Biweekly vs Semimonthly Paycheck in CA (26 vs 24)',
     excerpt:
       'Understand why 26 biweekly checks feel smaller than 24 semimonthly checks—even though your total annual tax bill and net pay are identical.',
     category: 'Take-Home',

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, SlidersHorizontal } from 'lucide-react';
+import { ArrowUpRight, SlidersHorizontal } from 'lucide-react';
 import {
   DEFAULT_INPUT,
   FilingStatus,
@@ -13,6 +13,7 @@ import {
   fmtPct,
 } from '../lib/taxEngine';
 import { AdSlot } from './AdSlot';
+import { Breadcrumbs, handleSpaClick } from './Breadcrumbs';
 import { PaycheckDonut } from './PaycheckCharts';
 import { ScrollReveal } from './ScrollEffects';
 
@@ -71,14 +72,14 @@ export function SalariesView({ selectedAmount, onNavigate, onLoadSalary }: Salar
 
     return (
       <div className="max-w-6xl mx-auto px-5 pt-8">
-        <button
-          type="button"
-          onClick={() => onNavigate('/salaries')}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#38545e] dark:text-[#9cb6bf] hover:text-[#0f4c5c] dark:hover:text-[#5eead4] mb-6 cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          All California salary examples
-        </button>
+        <Breadcrumbs
+          items={[
+            { label: 'Calculator', href: '/' },
+            { label: 'Salaries', href: '/salaries' },
+            { label: `${fmtMoney0(selectedAmount)}/year` },
+          ]}
+          onNavigate={onNavigate}
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-8 space-y-8">
@@ -240,26 +241,58 @@ export function SalariesView({ selectedAmount, onNavigate, onLoadSalary }: Salar
               </div>
             </ScrollReveal>
 
+            <ScrollReveal>
+              <section className="glass-panel rounded-2xl p-6 space-y-4">
+                <h2 className="font-serif text-2xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  {fmtMoney0(selectedAmount)} California salary FAQ
+                </h2>
+                <div className="space-y-3 text-sm leading-relaxed text-[#2c4a54] dark:text-[#cbe0e4]">
+                  <div>
+                    <h3 className="font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                      How much is {fmtMoney0(selectedAmount)} a year after taxes in California?
+                    </h3>
+                    <p className="mt-1">
+                      In 2026, a {STATUS_LABELS[status]} filer earning {fmtMoney0(selectedAmount)}{' '}
+                      with no pre-tax deductions keeps roughly{' '}
+                      <strong>{fmtMoney0(activeResult.annual.net)}</strong> per year (
+                      <strong>{fmtMoney0(monthlyNet)}</strong> per month) after federal tax, CA
+                      income tax, 1.3% SDI, Social Security, and Medicare.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                      What is {fmtMoney0(selectedAmount)} a year per hour before and after taxes?
+                    </h3>
+                    <p className="mt-1">
+                      At 2,080 hours per year (40 hrs/week), {fmtMoney0(selectedAmount)} equals{' '}
+                      <strong>{fmtMoney(selectedAmount / 2080)}/hr</strong> gross, or about{' '}
+                      <strong>{fmtMoney(activeResult.annual.net / 2080)}/hr</strong> net take-home.
+                    </p>
+                  </div>
+                </div>
+              </section>
+            </ScrollReveal>
+
             <div className="flex items-center justify-between pt-6 border-t border-[#0f4c5c]/15 dark:border-white/10">
               {prevSal ? (
-                <button
-                  type="button"
-                  onClick={() => onNavigate(`/salary/${prevSal}`)}
-                  className="text-sm font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline cursor-pointer"
+                <a
+                  href={`/salary/${prevSal}`}
+                  onClick={(e) => handleSpaClick(e, `/salary/${prevSal}`, onNavigate)}
+                  className="text-sm font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline"
                 >
                   ← {fmtMoney0(prevSal)} after taxes
-                </button>
+                </a>
               ) : (
                 <span />
               )}
               {nextSal && (
-                <button
-                  type="button"
-                  onClick={() => onNavigate(`/salary/${nextSal}`)}
-                  className="text-sm font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline cursor-pointer"
+                <a
+                  href={`/salary/${nextSal}`}
+                  onClick={(e) => handleSpaClick(e, `/salary/${nextSal}`, onNavigate)}
+                  className="text-sm font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline"
                 >
                   {fmtMoney0(nextSal)} after taxes →
-                </button>
+                </a>
               )}
             </div>
           </div>
@@ -271,18 +304,18 @@ export function SalariesView({ selectedAmount, onNavigate, onLoadSalary }: Salar
               </h3>
               <div className="grid grid-cols-2 gap-2">
                 {REFERENCE_SALARIES.map((amt) => (
-                  <button
+                  <a
                     key={amt}
-                    type="button"
-                    onClick={() => onNavigate(`/salary/${amt}`)}
-                    className={`py-2 px-3 rounded-md text-xs font-mono tabular-nums text-left border transition-colors cursor-pointer ${
+                    href={`/salary/${amt}`}
+                    onClick={(e) => handleSpaClick(e, `/salary/${amt}`, onNavigate)}
+                    className={`py-2 px-3 rounded-md text-xs font-mono tabular-nums text-left border transition-colors ${
                       amt === selectedAmount
                         ? 'bg-[#0f4c5c] text-white border-[#0f4c5c] dark:bg-[#2dd4bf] dark:text-[#041419] dark:border-[#2dd4bf]'
                         : 'border-[#0f4c5c]/15 dark:border-white/12 hover:border-[#2dd4bf]'
                     }`}
                   >
                     {fmtMoney0(amt)}
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>
@@ -294,10 +327,14 @@ export function SalariesView({ selectedAmount, onNavigate, onLoadSalary }: Salar
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-5 pt-10">
+    <div className="max-w-6xl mx-auto px-5 pt-8">
+      <Breadcrumbs
+        items={[{ label: 'Calculator', href: '/' }, { label: 'Salaries' }]}
+        onNavigate={onNavigate}
+      />
       <header className="max-w-3xl mb-8">
         <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4] mb-2">
-          Programmatic Take-Home Index · Tax Year 2026
+          California Salary Table · Tax Year 2026
         </p>
         <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
           California Salary After Taxes
@@ -356,11 +393,16 @@ export function SalariesView({ selectedAmount, onNavigate, onLoadSalary }: Salar
             {tableData.map((row) => (
               <tr
                 key={row.amount}
-                onClick={() => onNavigate(`/salary/${row.amount}`)}
-                className="hover:bg-[#0f4c5c]/8 dark:hover:bg-[#2dd4bf]/10 cursor-pointer transition-colors"
+                className="hover:bg-[#0f4c5c]/8 dark:hover:bg-[#2dd4bf]/10 transition-colors"
               >
-                <td className="py-3.5 px-4 font-mono font-semibold tabular-nums text-[#0f4c5c] dark:text-[#5eead4]">
-                  {fmtMoney0(row.amount)}
+                <td className="py-3.5 px-4 font-mono font-semibold tabular-nums">
+                  <a
+                    href={`/salary/${row.amount}`}
+                    onClick={(e) => handleSpaClick(e, `/salary/${row.amount}`, onNavigate)}
+                    className="text-[#0f4c5c] dark:text-[#5eead4] hover:underline"
+                  >
+                    {fmtMoney0(row.amount)}
+                  </a>
                 </td>
                 <td className="py-3.5 px-4 text-right font-mono tabular-nums text-[#4a656e] dark:text-[#84a2ab] hidden md:table-cell">
                   {fmtMoney(row.hourlyEq)}/hr
@@ -378,7 +420,14 @@ export function SalariesView({ selectedAmount, onNavigate, onLoadSalary }: Salar
                   {fmtPct(row.effRate)}
                 </td>
                 <td className="py-3.5 px-3 text-right">
-                  <ArrowUpRight className="w-4 h-4 text-[#4a656e] dark:text-[#84a2ab] inline" />
+                  <a
+                    href={`/salary/${row.amount}`}
+                    aria-label={`View ${fmtMoney0(row.amount)} California salary breakdown`}
+                    onClick={(e) => handleSpaClick(e, `/salary/${row.amount}`, onNavigate)}
+                    className="text-[#4a656e] dark:text-[#84a2ab] hover:text-[#0f4c5c] dark:hover:text-[#5eead4]"
+                  >
+                    <ArrowUpRight className="w-4 h-4 inline" />
+                  </a>
                 </td>
               </tr>
             ))}

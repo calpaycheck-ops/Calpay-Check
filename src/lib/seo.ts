@@ -8,7 +8,7 @@ export interface SeoConfig {
   description: string;
   path: string;
   type?: 'website' | 'article';
-  jsonLd?: Record<string, unknown> | null;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[] | null;
 }
 
 const SITE_ORIGIN = 'https://calpaycheck.online';
@@ -47,6 +47,11 @@ export function applySeo(config: SeoConfig): void {
   }
   canonical.setAttribute('href', canonicalUrl);
 
+  // Remove homepage-only FAQ schema when navigating to non-homepage routes so schema stays accurate
+  if (config.path !== '/') {
+    document.getElementById('home-faq-jsonld')?.remove();
+  }
+
   // Dynamic route-specific JSON-LD script
   const scriptId = 'dynamic-route-jsonld';
   let scriptEl = document.getElementById(scriptId) as HTMLScriptElement | null;
@@ -57,7 +62,10 @@ export function applySeo(config: SeoConfig): void {
       scriptEl.type = 'application/ld+json';
       document.head.appendChild(scriptEl);
     }
-    scriptEl.textContent = JSON.stringify(config.jsonLd);
+    const payload = Array.isArray(config.jsonLd)
+      ? { '@context': 'https://schema.org', '@graph': config.jsonLd }
+      : config.jsonLd;
+    scriptEl.textContent = JSON.stringify(payload);
   } else if (scriptEl) {
     scriptEl.remove();
   }

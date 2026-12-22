@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, Search, Calculator } from 'lucide-react';
+import { ArrowUpRight, Search, Calculator } from 'lucide-react';
 import { BLOG_CATEGORIES, BLOG_POSTS, BlogCategory, BlogPost } from '../data/blogPosts';
+import { getAuthorProfile } from '../data/authors';
 import { AdSlot } from './AdSlot';
+import { Breadcrumbs, handleSpaClick } from './Breadcrumbs';
 import { ScrollReveal } from './ScrollEffects';
 
 interface BlogViewProps {
@@ -11,17 +13,18 @@ interface BlogViewProps {
 
 function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: string) => void }) {
   const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const author = getAuthorProfile(post.author);
 
   return (
     <article className="max-w-6xl mx-auto px-5 pt-8">
-      <button
-        type="button"
-        onClick={() => onNavigate('/blog')}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#38545e] dark:text-[#9cb6bf] hover:text-[#0f4c5c] dark:hover:text-[#5eead4] mb-6 cursor-pointer"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        Back to Blog
-      </button>
+      <Breadcrumbs
+        items={[
+          { label: 'Calculator', href: '/' },
+          { label: 'Blog', href: '/blog' },
+          { label: post.title },
+        ]}
+        onNavigate={onNavigate}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-8">
@@ -35,10 +38,24 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
             <p className="mt-4 text-base sm:text-lg text-[#2c4a54] dark:text-[#a8c3cb] leading-relaxed">
               {post.excerpt}
             </p>
-            <p className="mt-4 text-xs text-[#4a656e] dark:text-[#84a2ab]">
-              By <span className="font-semibold text-[#0c222b] dark:text-[#eef6f7]">{post.author}</span> ·{' '}
-              {post.authorRole}
-            </p>
+            <div className="mt-4 flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className={`inline-flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br ${author.accentClass} text-white text-xs font-bold shrink-0`}
+              >
+                {author.initials}
+              </span>
+              <p className="text-xs text-[#4a656e] dark:text-[#84a2ab]">
+                By{' '}
+                <a
+                  href="#author-bio"
+                  className="font-semibold text-[#0c222b] dark:text-[#eef6f7] hover:underline"
+                >
+                  {author.name}
+                </a>{' '}
+                · {author.role}
+              </p>
+            </div>
           </header>
 
           {/* Featured Snippet Quick Answer Box */}
@@ -139,7 +156,46 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
           </div>
 
           <ScrollReveal>
-            <div className="mt-12 paystub-hero text-[#f4fbfc] rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <section
+              id="author-bio"
+              aria-label="About the author"
+              className="mt-10 glass-panel rounded-2xl p-6 flex flex-col sm:flex-row gap-5 items-start"
+            >
+              <div
+                aria-hidden="true"
+                className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${author.accentClass} text-white font-serif text-xl font-bold flex items-center justify-center shrink-0 shadow-md`}
+              >
+                {author.initials}
+              </div>
+              <div className="space-y-2 min-w-0">
+                <div>
+                  <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
+                    Written &amp; reviewed by
+                  </p>
+                  <h3 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                    {author.name}
+                  </h3>
+                  <p className="text-xs text-[#4a656e] dark:text-[#8faab3]">{author.role}</p>
+                </div>
+                <p className="text-sm leading-relaxed text-[#2c4a54] dark:text-[#cbe0e4]">
+                  {author.bio}
+                </p>
+                <p className="text-xs text-[#4a656e] dark:text-[#84a2ab]">
+                  Primary sources: {author.sources}.{' '}
+                  <a
+                    href="/about"
+                    onClick={(e) => handleSpaClick(e, '/about', onNavigate)}
+                    className="font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline"
+                  >
+                    Meet our editorial team →
+                  </a>
+                </p>
+              </div>
+            </section>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <div className="mt-8 paystub-hero text-[#f4fbfc] rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h3 className="font-serif text-xl font-semibold">
                   Run your exact 2026 paycheck numbers
@@ -148,16 +204,20 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
                   Test salary, hourly, overtime, 401(k), health premiums, and dependents privately.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() =>
-                  onNavigate(post.relatedSalary ? `/salary/${post.relatedSalary}` : '/')
+              <a
+                href={post.relatedSalary ? `/salary/${post.relatedSalary}` : '/'}
+                onClick={(e) =>
+                  handleSpaClick(
+                    e,
+                    post.relatedSalary ? `/salary/${post.relatedSalary}` : '/',
+                    onNavigate
+                  )
                 }
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#f4fbfc] text-[#08242e] text-sm font-semibold hover:bg-white whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#f4fbfc] text-[#08242e] text-sm font-semibold hover:bg-white whitespace-nowrap shrink-0"
               >
                 <Calculator className="w-4 h-4" />
                 Open Calculator
-              </button>
+              </a>
             </div>
           </ScrollReveal>
         </div>
@@ -171,10 +231,11 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
             </h3>
             <div className="space-y-4 divide-y divide-[#0f4c5c]/12 dark:divide-white/10">
               {related.map((r, i) => (
-                <article
+                <a
                   key={r.slug}
-                  onClick={() => onNavigate(`/blog/${r.slug}`)}
-                  className={`${i > 0 ? 'pt-4' : ''} cursor-pointer group`}
+                  href={`/blog/${r.slug}`}
+                  onClick={(e) => handleSpaClick(e, `/blog/${r.slug}`, onNavigate)}
+                  className={`block ${i > 0 ? 'pt-4' : ''} group`}
                 >
                   <p className="text-[11px] text-[#4a656e] dark:text-[#84a2ab]">
                     {r.category} · {r.readTime}
@@ -182,7 +243,7 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
                   <h4 className="mt-1 text-sm font-semibold leading-snug text-[#0c222b] dark:text-[#eef6f7] group-hover:text-[#0f4c5c] dark:group-hover:text-[#5eead4]">
                     {r.title}
                   </h4>
-                </article>
+                </a>
               ))}
             </div>
           </div>
@@ -228,7 +289,11 @@ export function BlogView({ slug, onNavigate }: BlogViewProps) {
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-5 pt-10">
+    <div className="max-w-6xl mx-auto px-5 pt-8">
+      <Breadcrumbs
+        items={[{ label: 'Calculator', href: '/' }, { label: 'Blog' }]}
+        onNavigate={onNavigate}
+      />
       <header className="max-w-3xl mb-8">
         <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4] mb-2">
           CalPaycheck Blog · {BLOG_POSTS.length} Articles · Updated December 2026
@@ -237,8 +302,8 @@ export function BlogView({ slug, onNavigate }: BlogViewProps) {
           California Paycheck Blog
         </h1>
         <p className="mt-3 text-base text-[#2c4a54] dark:text-[#a8c3cb] leading-relaxed">
-          Search-ready articles covering the California paycheck calculator, 2026 tax brackets,
-          hourly and bonus withholding, SDI updates, daily overtime rules, and W-4 vs. DE 4 forms.
+          Plain-English guides to California paycheck calculations, 2026 tax brackets, hourly and
+          bonus withholding, SDI updates, daily overtime rules, and W-4 vs. DE 4 forms.
         </p>
       </header>
 
@@ -313,9 +378,10 @@ export function BlogView({ slug, onNavigate }: BlogViewProps) {
       ) : (
         <div className="space-y-8">
           {lead && (
-            <article
-              onClick={() => onNavigate(`/blog/${lead.slug}`)}
-              className="glass-panel glass-panel-hover rounded-2xl p-7 sm:p-9 cursor-pointer"
+            <a
+              href={`/blog/${lead.slug}`}
+              onClick={(e) => handleSpaClick(e, `/blog/${lead.slug}`, onNavigate)}
+              className="block glass-panel glass-panel-hover rounded-2xl p-7 sm:p-9"
             >
               <p className="text-xs text-[#38545e] dark:text-[#9cb6bf]">
                 {lead.category} · Updated {lead.updated} · {lead.readTime}
@@ -330,7 +396,7 @@ export function BlogView({ slug, onNavigate }: BlogViewProps) {
                 Read full guide
                 <ArrowUpRight className="w-4 h-4" />
               </div>
-            </article>
+            </a>
           )}
 
           <AdSlot variant="leaderboard" slotId="blog-index-mid" />
@@ -338,10 +404,11 @@ export function BlogView({ slug, onNavigate }: BlogViewProps) {
           <ScrollReveal>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {rest.map((post, idx) => (
-                <article
+                <a
                   key={post.slug}
-                  onClick={() => onNavigate(`/blog/${post.slug}`)}
-                  className="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col justify-between cursor-pointer"
+                  href={`/blog/${post.slug}`}
+                  onClick={(e) => handleSpaClick(e, `/blog/${post.slug}`, onNavigate)}
+                  className="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between text-xs text-[#4a656e] dark:text-[#84a2ab]">
@@ -361,7 +428,7 @@ export function BlogView({ slug, onNavigate }: BlogViewProps) {
                     <span>{post.author}</span>
                     <span>Read post →</span>
                   </div>
-                </article>
+                </a>
               ))}
             </div>
           </ScrollReveal>

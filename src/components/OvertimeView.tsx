@@ -9,6 +9,7 @@ import {
   fmtPct,
 } from '../lib/taxEngine';
 import { AdSlot } from './AdSlot';
+import { Breadcrumbs, handleSpaClick } from './Breadcrumbs';
 import { ScrollReveal } from './ScrollEffects';
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -52,7 +53,11 @@ function computeCaliforniaWeeklyHours(daily: number[]) {
   return { regular, overtime, doubleTime, breakdown, isSevenConsecutive };
 }
 
-export function OvertimeView() {
+interface OvertimeViewProps {
+  onNavigate: (path: string) => void;
+}
+
+export function OvertimeView({ onNavigate }: OvertimeViewProps) {
   const [hourlyRate, setHourlyRate] = useState(28);
   const [dailyHours, setDailyHours] = useState<number[]>(DEFAULT_HOURS);
   const [status, setStatus] = useState<FilingStatus>('single');
@@ -93,8 +98,13 @@ export function OvertimeView() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-5 pt-10 space-y-12">
-      <header className="max-w-3xl">
+    <div className="max-w-6xl mx-auto px-5 pt-8 space-y-12">
+      <div>
+        <Breadcrumbs
+          items={[{ label: 'Calculator', href: '/' }, { label: 'Overtime' }]}
+          onNavigate={onNavigate}
+        />
+        <header className="max-w-3xl">
         <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4] mb-2">
           California Labor Code § 510 · Daily &amp; Double-Time Math
         </p>
@@ -107,6 +117,7 @@ export function OvertimeView() {
           gross and estimated net pay.
         </p>
       </header>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-7 glass-panel rounded-2xl p-6 space-y-6">
@@ -263,6 +274,27 @@ export function OvertimeView() {
               specific sectors may require higher base pay).
             </li>
           </ul>
+          <p className="pt-2 text-sm">
+            Read the full breakdown in our{' '}
+            <a
+              href="/blog/california-overtime-pay-rules-guide"
+              onClick={(e) =>
+                handleSpaClick(e, '/blog/california-overtime-pay-rules-guide', onNavigate)
+              }
+              className="font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline"
+            >
+              California Overtime Pay Rules Guide
+            </a>{' '}
+            or compare full annual pay with the{' '}
+            <a
+              href="/"
+              onClick={(e) => handleSpaClick(e, '/', onNavigate)}
+              className="font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline"
+            >
+              California Paycheck Calculator
+            </a>
+            .
+          </p>
         </section>
       </ScrollReveal>
     </div>

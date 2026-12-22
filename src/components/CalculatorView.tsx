@@ -27,6 +27,7 @@ import {
 import { FAQS } from '../data/faqs';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { AdSlot } from './AdSlot';
+import { handleSpaClick } from './Breadcrumbs';
 import { AllocationBar, BracketVisualizer, PaycheckDonut } from './PaycheckCharts';
 import { ScrollReveal } from './ScrollEffects';
 
@@ -804,14 +805,14 @@ export function CalculatorView({
                 Calculated for a <strong className="text-[#0c222b] dark:text-[#eef6f7]">{STATUS_LABELS[input.status]}</strong> filer, paid every two weeks, with no pre-tax deductions. Select any row for a full breakdown.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('/salaries')}
-              className="inline-flex items-center gap-1 text-sm font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+            <a
+              href="/salaries"
+              onClick={(e) => handleSpaClick(e, '/salaries', onNavigate)}
+              className="inline-flex items-center gap-1 text-sm font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline whitespace-nowrap shrink-0"
             >
               View all salaries
               <ArrowUpRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
 
           <div className="glass-panel rounded-2xl overflow-x-auto">
@@ -829,11 +830,16 @@ export function CalculatorView({
                 {salaryExamples.map((row) => (
                   <tr
                     key={row.salary}
-                    onClick={() => onNavigate(`/salary/${row.salary}`)}
-                    className="hover:bg-[#0f4c5c]/8 dark:hover:bg-[#2dd4bf]/10 cursor-pointer transition-colors"
+                    className="hover:bg-[#0f4c5c]/8 dark:hover:bg-[#2dd4bf]/10 transition-colors"
                   >
-                    <td className="py-3 px-4 font-mono font-semibold tabular-nums text-[#0f4c5c] dark:text-[#5eead4]">
-                      {fmtMoney0(row.salary)}
+                    <td className="py-3 px-4 font-mono font-semibold tabular-nums">
+                      <a
+                        href={`/salary/${row.salary}`}
+                        onClick={(e) => handleSpaClick(e, `/salary/${row.salary}`, onNavigate)}
+                        className="text-[#0f4c5c] dark:text-[#5eead4] hover:underline"
+                      >
+                        {fmtMoney0(row.salary)}
+                      </a>
                     </td>
                     <td className="py-3 px-4 text-right font-mono tabular-nums text-[#0c222b] dark:text-[#eef6f7]">
                       {fmtMoney0(row.netYear)}
@@ -865,20 +871,21 @@ export function CalculatorView({
                 Plain-language articles on California paycheck calculation, tax brackets, SDI withholding, and overtime math.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('/blog')}
-              className="inline-flex items-center gap-1 text-sm font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+            <a
+              href="/blog"
+              onClick={(e) => handleSpaClick(e, '/blog', onNavigate)}
+              className="inline-flex items-center gap-1 text-sm font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline whitespace-nowrap shrink-0"
             >
               Visit Blog ({BLOG_POSTS.length} posts)
               <ArrowUpRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <article
-              onClick={() => onNavigate(`/blog/${leadPost.slug}`)}
-              className="lg:col-span-7 glass-panel glass-panel-hover rounded-2xl p-7 flex flex-col justify-between cursor-pointer"
+            <a
+              href={`/blog/${leadPost.slug}`}
+              onClick={(e) => handleSpaClick(e, `/blog/${leadPost.slug}`, onNavigate)}
+              className="lg:col-span-7 glass-panel glass-panel-hover rounded-2xl p-7 flex flex-col justify-between"
             >
               <div>
                 <p className="text-xs text-[#38545e] dark:text-[#9cb6bf]">
@@ -898,14 +905,15 @@ export function CalculatorView({
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
               </div>
-            </article>
+            </a>
 
             <div className="lg:col-span-5 flex flex-col gap-4">
               {secondaryPosts.map((post) => (
-                <article
+                <a
                   key={post.slug}
-                  onClick={() => onNavigate(`/blog/${post.slug}`)}
-                  className="flex-1 glass-panel glass-panel-hover rounded-2xl p-5 cursor-pointer flex flex-col justify-between"
+                  href={`/blog/${post.slug}`}
+                  onClick={(e) => handleSpaClick(e, `/blog/${post.slug}`, onNavigate)}
+                  className="flex-1 glass-panel glass-panel-hover rounded-2xl p-5 flex flex-col justify-between"
                 >
                   <div>
                     <p className="text-xs text-[#4a656e] dark:text-[#84a2ab]">
@@ -918,7 +926,7 @@ export function CalculatorView({
                   <p className="mt-2 text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
                     Read article
                   </p>
-                </article>
+                </a>
               ))}
             </div>
           </div>

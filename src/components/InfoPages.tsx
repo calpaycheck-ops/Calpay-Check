@@ -1,10 +1,21 @@
 import React, { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
+import { AUTHORS } from '../data/authors';
+import { Breadcrumbs, handleSpaClick } from './Breadcrumbs';
 
 interface InfoPageProps {
   page: 'about' | 'privacy' | 'terms' | 'contact' | 'disclaimer' | 'cookie-policy';
   onNavigate: (path: string) => void;
 }
+
+const PAGE_LABELS: Record<InfoPageProps['page'], string> = {
+  about: 'About',
+  privacy: 'Privacy Policy',
+  terms: 'Terms of Use',
+  disclaimer: 'Tax Disclaimer',
+  'cookie-policy': 'Cookie Policy',
+  contact: 'Contact',
+};
 
 export function InfoPages({ page, onNavigate }: InfoPageProps) {
   const [name, setName] = useState('');
@@ -19,7 +30,11 @@ export function InfoPages({ page, onNavigate }: InfoPageProps) {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-5 pt-10">
+    <div className="max-w-3xl mx-auto px-5 pt-8">
+      <Breadcrumbs
+        items={[{ label: 'Calculator', href: '/' }, { label: PAGE_LABELS[page] }]}
+        onNavigate={onNavigate}
+      />
       <div className="glass-panel rounded-2xl p-7 sm:p-10 space-y-6">
         {page === 'about' && (
           <>
@@ -46,15 +61,44 @@ export function InfoPages({ page, onNavigate }: InfoPageProps) {
                 All calculations run locally in your browser. We never log or transmit the salaries,
                 hourly rates, or dependent details you type into the calculator.
               </p>
+              <section className="pt-4 border-t border-[#0f4c5c]/15 dark:border-white/10 space-y-4">
+                <h2 className="font-serif text-2xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  Editorial Team &amp; Contributors
+                </h2>
+                <div className="space-y-4">
+                  {Object.values(AUTHORS).map((author) => (
+                    <div
+                      key={author.slug}
+                      className="rounded-xl border border-[#0f4c5c]/15 dark:border-white/12 bg-white/30 dark:bg-white/5 p-4 flex gap-4 items-start"
+                    >
+                      <div
+                        aria-hidden="true"
+                        className={`w-11 h-11 rounded-xl bg-gradient-to-br ${author.accentClass} text-white font-serif font-bold text-base flex items-center justify-center shrink-0`}
+                      >
+                        {author.initials}
+                      </div>
+                      <div className="space-y-1 min-w-0">
+                        <h3 className="font-semibold text-[#0c222b] dark:text-[#f4fbfc] text-base">
+                          {author.name}
+                        </h3>
+                        <p className="text-xs text-[#0f4c5c] dark:text-[#5eead4]">{author.role}</p>
+                        <p className="text-sm text-[#2c4a54] dark:text-[#cbe0e4] leading-relaxed">
+                          {author.bio}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
               <p className="pt-2">
                 Ready to run an estimate?{' '}
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/')}
-                  className="text-[#0f4c5c] dark:text-[#5eead4] font-semibold hover:underline cursor-pointer"
+                <a
+                  href="/"
+                  onClick={(e) => handleSpaClick(e, '/', onNavigate)}
+                  className="text-[#0f4c5c] dark:text-[#5eead4] font-semibold hover:underline"
                 >
                   Return to the California Paycheck Calculator →
-                </button>
+                </a>
               </p>
             </div>
           </>

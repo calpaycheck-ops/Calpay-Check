@@ -51,6 +51,9 @@ export function Layout({
   };
 
   const handleLink = (e: React.MouseEvent, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
     e.preventDefault();
     setMobileOpen(false);
     onNavigate(path);
@@ -145,12 +148,12 @@ export function Layout({
           </div>
         </div>
 
-        {/* Continuous Luminous Aurora Scroll Progress Hairline */}
-        <div className="h-[3px] w-full bg-transparent pointer-events-none">
+        {/* Continuous Luminous Aurora Scroll Progress Hairline (compositor-only transform) */}
+        <div className="h-[3px] w-full bg-transparent pointer-events-none overflow-hidden">
           <div
-            className="h-full transition-[width] duration-100"
+            className="h-full w-full origin-left transition-transform duration-100 will-change-transform"
             style={{
-              width: `${scrollPct}%`,
+              transform: `scaleX(${scrollPct / 100})`,
               background: 'linear-gradient(90deg, #10b981 0%, #38bdf8 50%, #f97316 100%)',
             }}
           />

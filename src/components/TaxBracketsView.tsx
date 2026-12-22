@@ -9,10 +9,15 @@ import {
   fmtPct,
 } from '../lib/taxEngine';
 import { AdSlot } from './AdSlot';
+import { Breadcrumbs, handleSpaClick } from './Breadcrumbs';
 import { BracketVisualizer } from './PaycheckCharts';
 import { ScrollReveal } from './ScrollEffects';
 
-export function TaxBracketsView() {
+interface TaxBracketsViewProps {
+  onNavigate: (path: string) => void;
+}
+
+export function TaxBracketsView({ onNavigate }: TaxBracketsViewProps) {
   const [status, setStatus] = useState<FilingStatus>('single');
   const [sampleIncome, setSampleIncome] = useState<number>(115000);
 
@@ -29,8 +34,13 @@ export function TaxBracketsView() {
     cap === Infinity ? `Over ${fmtMoney0(floor)}` : `${fmtMoney0(floor)} – ${fmtMoney0(cap)}`;
 
   return (
-    <div className="max-w-6xl mx-auto px-5 pt-10 space-y-12">
-      <header className="max-w-3xl">
+    <div className="max-w-6xl mx-auto px-5 pt-8 space-y-12">
+      <div>
+        <Breadcrumbs
+          items={[{ label: 'Calculator', href: '/' }, { label: 'Tax Brackets' }]}
+          onNavigate={onNavigate}
+        />
+        <header className="max-w-3xl">
         <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4] mb-2">
           IRS Rev. Proc. 2025-32 &amp; CA FTB Schedules X/Y/Z
         </p>
@@ -43,6 +53,7 @@ export function TaxBracketsView() {
           bracket.
         </p>
       </header>
+      </div>
 
       <section className="glass-panel rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -210,6 +221,30 @@ export function TaxBracketsView() {
           ))}
         </section>
       </ScrollReveal>
+
+      <div className="glass-panel rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 text-sm">
+        <p className="text-[#2c4a54] dark:text-[#cbe0e4]">
+          Want to see these brackets applied to your exact paycheck?
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <a
+            href="/"
+            onClick={(e) => handleSpaClick(e, '/', onNavigate)}
+            className="font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline"
+          >
+            Open Paycheck Calculator →
+          </a>
+          <a
+            href="/blog/california-paycheck-taxes-explained-2026"
+            onClick={(e) =>
+              handleSpaClick(e, '/blog/california-paycheck-taxes-explained-2026', onNavigate)
+            }
+            className="font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline"
+          >
+            Read Tax Guide →
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

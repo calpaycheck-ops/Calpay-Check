@@ -154,7 +154,8 @@ export function AllocationBar({ result }: AllocationBarProps) {
   return (
     <div
       className="w-full h-3 rounded-full overflow-hidden flex bg-[#0f4c5c]/12 dark:bg-white/10"
-      aria-label="Income distribution bar"
+      role="img"
+      aria-label={`Income distribution bar showing ${fmtPct(result.takeHomeRatio)} take-home pay`}
     >
       {segments.map((seg) => (
         <div

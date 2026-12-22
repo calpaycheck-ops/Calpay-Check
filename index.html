@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>California Paycheck Calculator (2026) | Free Take-Home Pay</title>
+    <title>California Paycheck Calculator (2026) | CalPaycheck</title>
     <meta
       name="description"
-      content="Free 2026 California Paycheck Calculator. Estimate take-home pay after federal tax, CA income tax, 1.3% SDI, Social Security, and Medicare. Salary, hourly & overtime."
+      content="Free 2026 California Paycheck Calculator. Estimate take-home pay after federal tax, CA income tax, 1.3% SDI, Social Security, and Medicare."
     />
     <meta
       name="keywords"
@@ -20,6 +20,8 @@
     <link rel="alternate" type="text/plain" title="LLM Summary" href="https://calpaycheck.online/llm.txt" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="googlebot" content="index,follow" />
+    <!-- Google Search Console Verification: replace YOUR_VERIFICATION_CODE after adding calpaycheck.online in Search Console -->
+    <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" /> -->
     <meta name="theme-color" content="#050d1d" />
     <link
       rel="icon"
@@ -30,7 +32,7 @@
     <!-- OpenGraph Social Card -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="CalPaycheck" />
-    <meta property="og:title" content="California Paycheck Calculator (2026) | Free Take-Home Pay" />
+    <meta property="og:title" content="California Paycheck Calculator (2026) | CalPaycheck" />
     <meta
       property="og:description"
       content="Free 2026 California Paycheck Calculator. Estimate take-home pay after federal tax, CA income tax, 1.3% SDI, Social Security, and Medicare."
@@ -39,20 +41,28 @@
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter / X Social Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="California Paycheck Calculator (2026) | Free Take-Home Pay" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="California Paycheck Calculator (2026) | CalPaycheck" />
     <meta
       name="twitter:description"
-      content="Use our free 2026 California Paycheck Calculator to estimate net take-home pay after federal, CA state, SDI (1.3%), Social Security, and Medicare taxes."
+      content="Estimate 2026 California take-home pay after federal, CA state, SDI (1.3%), Social Security, and Medicare taxes."
     />
 
-    <!-- Typography -->
+    <!-- Typography (non-blocking preload for sub-2s FCP) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
     <!-- Google AdSense Snippet Slot: Paste your approved AdSense <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script> right below once approved -->
 
@@ -105,8 +115,8 @@
       }
     </script>
 
-    <!-- Structured Data: FAQPage -->
-    <script type="application/ld+json">
+    <!-- Structured Data: FAQPage (Homepage only — stripped on non-FAQ subpages at build time) -->
+    <script type="application/ld+json" id="home-faq-jsonld">
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -116,7 +126,7 @@
             "name": "How do I calculate my take-home pay in California?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Start with your gross pay, subtract pre-tax deductions such as a 401(k) and Section 125 health premiums, then subtract federal income tax, Social Security, Medicare, California income tax, and California SDI. Subtract any post-tax deductions and what remains is your net (take-home) pay."
+              "text": "Start with your gross pay, subtract pre-tax deductions such as a traditional 401(k) and Section 125 health premiums, then subtract federal income tax, Social Security, Medicare, California income tax, and California SDI. Subtract any post-tax deductions like Roth contributions or union dues, and what remains is your net (take-home) pay."
             }
           },
           {
@@ -124,7 +134,7 @@
             "name": "What taxes are taken out of a paycheck in California?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Employees pay federal income tax, Social Security (6.2% up to $184,500 in 2026), Medicare (1.45%, plus 0.9% on wages over $200,000), California personal income tax, and California State Disability Insurance (SDI at 1.3% uncapped). California has no city or county income tax."
+              "text": "Employees pay federal income tax, Social Security (6.2% up to $184,500 in 2026), Medicare (1.45%, plus an additional 0.9% on wages over $200,000), California personal income tax (1% to 12.3%, plus 1% over $1 million), and California State Disability Insurance (SDI at 1.3%). California has no city or county income tax."
             }
           },
           {
@@ -132,7 +142,7 @@
             "name": "How much is California SDI in 2026?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The 2026 SDI withholding rate is 1.3% of all wages with no wage cap. The California EDD has announced that the rate rises to 1.4% on January 1, 2027."
+              "text": "The 2026 California SDI withholding rate is 1.3% of all taxable wages with no wage cap. The California EDD has announced that the SDI rate rises to 1.4% starting January 1, 2027."
             }
           },
           {
@@ -140,7 +150,39 @@
             "name": "Does California tax overtime pay?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Overtime is regular wages for payroll withholding, so federal tax, California tax, Social Security, Medicare, and SDI all apply."
+              "text": "Yes. For payroll withholding, overtime and double-time earnings are treated as regular wages, so federal income tax, California income tax, Social Security, Medicare, and SDI all apply."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is my real paycheck slightly different from this estimate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This tool annualizes your pay and applies the 2026 tax brackets with the standard deduction and standard credits. Your employer runs exact IRS Publication 15-T and California EDD withholding tables using every election on your W-4 and DE 4."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are HSA contributions tax-free in California?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No—California does not conform to federal HSA tax rules. Cafeteria-plan HSA contributions reduce federal income tax, Social Security, and Medicare taxes, but California still includes HSA contributions in state taxable income."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the California minimum wage in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The California statewide minimum wage is $16.90 per hour in 2026. Many cities and counties enforce higher local wage floors, and certain sectors including fast food and healthcare have separate higher minimums."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this calculator store or transmit my salary information?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All calculations run strictly in your browser using client-side JavaScript. Saved comparison snapshots stay inside your own device storage (localStorage) and are never sent to any external server."
             }
           },
           {

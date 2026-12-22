@@ -1,25 +1,44 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import {
   DEFAULT_INPUT,
   FilingStatus,
   PaycheckInput,
   PayFrequency,
+  REFERENCE_SALARIES,
   STATUS_LABELS,
+  calculatePaycheck,
   fmtMoney0,
 } from './lib/taxEngine';
 import { applySeo } from './lib/seo';
 import { BLOG_POSTS } from './data/blogPosts';
+import { getAuthorProfile } from './data/authors';
 import { Layout } from './components/Layout';
 import { CalculatorView, SavedScenario } from './components/CalculatorView';
-import { ComparisonDrawer } from './components/ComparisonDrawer';
-import { SalariesView } from './components/SalariesView';
-import { TaxBracketsView } from './components/TaxBracketsView';
-import { OvertimeView } from './components/OvertimeView';
-import { BlogView } from './components/BlogView';
-import { InfoPages } from './components/InfoPages';
+import { handleSpaClick } from './components/Breadcrumbs';
+
+// Lazy-load secondary routes & drawer for faster initial homepage load (< 2s)
+const ComparisonDrawer = lazy(() =>
+  import('./components/ComparisonDrawer').then((m) => ({ default: m.ComparisonDrawer }))
+);
+const SalariesView = lazy(() =>
+  import('./components/SalariesView').then((m) => ({ default: m.SalariesView }))
+);
+const TaxBracketsView = lazy(() =>
+  import('./components/TaxBracketsView').then((m) => ({ default: m.TaxBracketsView }))
+);
+const OvertimeView = lazy(() =>
+  import('./components/OvertimeView').then((m) => ({ default: m.OvertimeView }))
+);
+const BlogView = lazy(() =>
+  import('./components/BlogView').then((m) => ({ default: m.BlogView }))
+);
+const InfoPages = lazy(() =>
+  import('./components/InfoPages').then((m) => ({ default: m.InfoPages }))
+);
 
 const SCENARIOS_KEY = 'calpaycheck_scenarios_v1';
 const THEME_KEY = 'calpaycheck_theme_v1';
+const SITE_ORIGIN = 'https://calpaycheck.online';
 
 function loadScenarios(): SavedScenario[] {
   try {
@@ -49,6 +68,26 @@ function normalizePath(raw: string): string {
   return cleaned === '' ? '/' : cleaned;
 }
 
+function RouteFallback() {
+  return (
+    <div className="max-w-6xl mx-auto px-5 py-16" aria-busy="true">
+      <div className="glass-panel rounded-2xl p-8 h-64 animate-pulse" />
+    </div>
+  );
+}
+
+function makeBreadcrumb(items: { name: string; path: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: `${SITE_ORIGIN}${item.path}`,
+    })),
+  };
+}
+
 export default function App() {
   const [path, setPath] = useState<string>(() =>
     typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
@@ -58,7 +97,6 @@ export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [dark, setDark] = useState<boolean>(() => loadTheme());
 
-  // Sync Tailwind v4 class-based dark mode & optional Coastal Pearl light mode
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
     document.documentElement.classList.toggle('light', !dark);
@@ -69,7 +107,6 @@ export default function App() {
     }
   }, [dark]);
 
-  // Persist comparison snapshots
   useEffect(() => {
     try {
       localStorage.setItem(SCENARIOS_KEY, JSON.stringify(scenarios));
@@ -78,7 +115,6 @@ export default function App() {
     }
   }, [scenarios]);
 
-  // Listen to browser back/forward navigation
   useEffect(() => {
     const onPopState = () => {
       setPath(normalizePath(window.location.pathname));
@@ -102,23 +138,72 @@ export default function App() {
       applySeo({
         title: 'California Paycheck Calculator (2026) | CalPaycheck',
         description:
-          'Free 2026 California paycheck calculator. Estimate take-home pay after federal tax, CA income tax, SDI, Social Security, and Medicare. Salary, hourly & overtime.',
+          'Free 2026 California Paycheck Calculator. Estimate take-home pay after federal tax, CA income tax, 1.3% SDI, Social Security, and Medicare.',
         path: '/',
       });
     } else if (path === '/salaries') {
       applySeo({
-        title: 'California Salary After Taxes (2026 Table) | CalPaycheck',
+        title: 'California Salary After Taxes (2026) | CalPaycheck',
         description:
           'Compare 2026 California take-home pay from $30,000 to $250,000 across single, head of household, and married filing jointly statuses.',
         path: '/salaries',
+        jsonLd: makeBreadcrumb([
+          { name: 'California Paycheck Calculator', path: '/' },
+          { name: 'Salaries', path: '/salaries' },
+        ]),
       });
     } else if (path.startsWith('/salary/')) {
       const amount = Number(path.replace('/salary/', ''));
-      const formatted = Number.isFinite(amount) && amount > 0 ? fmtMoney0(amount) : 'Salary';
+      const isValid = Number.isFinite(amount) && amount >= 1000 && amount <= 5000000;
+      if (!isValid) {
+        applySeo({
+          title: 'Page Not Found | CalPaycheck',
+          description: 'That salary page does not exist on calpaycheck.online.',
+          path: '/404',
+        });
+        return;
+      }
+      const formatted = fmtMoney0(amount);
+      const calc = calculatePaycheck({
+        ...DEFAULT_INPUT,
+        payType: 'salary',
+        salary: amount,
+        status: 'single',
+        frequency: 'biweekly',
+      });
+      const monthly = calc.annual.net / 12;
       applySeo({
-        title: `${formatted} After Taxes in California (2026) | CalPaycheck`,
-        description: `Exact 2026 take-home pay breakdown for a ${formatted} salary in California after federal tax, CA state income tax, SDI (1.3%), Social Security, and Medicare.`,
+        title: `${formatted} After Taxes in California (2026)`,
+        description: `Exact 2026 take-home pay for a ${formatted} salary in California after federal tax, CA income tax, 1.3% SDI, Social Security, and Medicare.`,
         path,
+        jsonLd: [
+          makeBreadcrumb([
+            { name: 'California Paycheck Calculator', path: '/' },
+            { name: 'Salaries', path: '/salaries' },
+            { name: `${formatted}/year`, path },
+          ]),
+          {
+            '@type': 'FAQPage',
+            mainEntity: [
+              {
+                '@type': 'Question',
+                name: `How much is ${formatted} a year after taxes in California?`,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: `In 2026, a single filer earning ${formatted} with no pre-tax deductions keeps roughly ${fmtMoney0(calc.annual.net)} per year (${fmtMoney0(monthly)} per month) after federal tax, CA income tax, 1.3% SDI, Social Security, and Medicare.`,
+                },
+              },
+              {
+                '@type': 'Question',
+                name: `What is ${formatted} a year per hour before and after taxes?`,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: `At 2,080 hours per year, ${formatted} equals $${(amount / 2080).toFixed(2)}/hr gross, or about $${(calc.annual.net / 2080).toFixed(2)}/hr net take-home.`,
+                },
+              },
+            ],
+          },
+        ],
       });
     } else if (path === '/tax-brackets') {
       applySeo({
@@ -126,48 +211,81 @@ export default function App() {
         description:
           'Interactive 2026 California FTB Schedules X/Y/Z and IRS federal income tax brackets, standard deductions, exemption credits, and SDI rates.',
         path: '/tax-brackets',
+        jsonLd: makeBreadcrumb([
+          { name: 'California Paycheck Calculator', path: '/' },
+          { name: 'Tax Brackets', path: '/tax-brackets' },
+        ]),
       });
     } else if (path === '/overtime') {
       applySeo({
-        title: 'California Overtime Calculator (1.5x & 2x Daily) | CalPaycheck',
+        title: 'California Overtime Calculator (1.5x & 2x Daily)',
         description:
           'Calculate daily and weekly overtime pay under California Labor Code § 510, including 1.5x after 8 hours, 2x after 12 hours, and 7th-day rules.',
         path: '/overtime',
+        jsonLd: makeBreadcrumb([
+          { name: 'California Paycheck Calculator', path: '/' },
+          { name: 'Overtime Calculator', path: '/overtime' },
+        ]),
       });
     } else if (path === '/blog') {
       applySeo({
-        title: 'California Paycheck Blog (2026 Articles) | CalPaycheck',
+        title: 'California Paycheck Blog (2026) | CalPaycheck',
         description:
-          'Browse 14 California paycheck calculator blog articles covering 2026 tax brackets, hourly pay, bonus withholding, SDI rates, overtime, and W-4 vs DE 4 forms.',
+          'Browse 14 California paycheck guides covering 2026 tax brackets, hourly pay, bonus withholding, SDI rates, overtime, and W-4 vs DE 4 forms.',
         path: '/blog',
+        jsonLd: makeBreadcrumb([
+          { name: 'California Paycheck Calculator', path: '/' },
+          { name: 'Blog', path: '/blog' },
+        ]),
       });
     } else if (path.startsWith('/blog/')) {
       const slug = path.replace('/blog/', '');
       const post = BLOG_POSTS.find((p) => p.slug === slug);
       if (post) {
+        const author = getAuthorProfile(post.author);
         applySeo({
           title: post.seoTitle,
           description: post.excerpt,
           path,
           type: 'article',
-          jsonLd: {
-            '@context': 'https://schema.org',
-            '@type': 'Article',
-            headline: post.title,
-            description: post.excerpt,
-            datePublished: post.published,
-            dateModified: post.updated,
-            author: {
-              '@type': 'Person',
-              name: post.author,
+          jsonLd: [
+            makeBreadcrumb([
+              { name: 'California Paycheck Calculator', path: '/' },
+              { name: 'Blog', path: '/blog' },
+              { name: post.title, path },
+            ]),
+            {
+              '@type': 'Article',
+              headline: post.title,
+              description: post.excerpt,
+              datePublished: post.published,
+              dateModified: post.updated,
+              author: {
+                '@type': 'Person',
+                name: author.name,
+                jobTitle: author.role,
+                description: author.bio,
+                url: `${SITE_ORIGIN}/about`,
+                worksFor: {
+                  '@type': 'Organization',
+                  name: 'CalPaycheck',
+                  url: `${SITE_ORIGIN}/`,
+                },
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: 'CalPaycheck',
+                url: `${SITE_ORIGIN}/`,
+              },
+              mainEntityOfPage: `${SITE_ORIGIN}${path}`,
             },
-            publisher: {
-              '@type': 'Organization',
-              name: 'CalPaycheck',
-              url: 'https://calpaycheck.online/',
-            },
-            mainEntityOfPage: `https://calpaycheck.online${path}`,
-          },
+          ],
+        });
+      } else {
+        applySeo({
+          title: 'Article Not Found | CalPaycheck',
+          description: 'That blog article does not exist on calpaycheck.online.',
+          path: '/404',
         });
       }
     } else if (path === '/about') {
@@ -176,20 +294,32 @@ export default function App() {
         description:
           'Learn how CalPaycheck calculates 2026 California paycheck estimates from official IRS, SSA, FTB, and EDD publications.',
         path: '/about',
+        jsonLd: makeBreadcrumb([
+          { name: 'California Paycheck Calculator', path: '/' },
+          { name: 'About', path: '/about' },
+        ]),
       });
     } else if (path === '/privacy') {
       applySeo({
         title: 'Privacy Policy | CalPaycheck',
         description:
-          'Privacy policy for calpaycheck.online, covering client-side calculation privacy, localStorage preferences, and Google AdSense cookies.',
+          'Privacy policy for calpaycheck.online covering client-side calculation privacy, localStorage preferences, and Google AdSense cookies.',
         path: '/privacy',
+        jsonLd: makeBreadcrumb([
+          { name: 'California Paycheck Calculator', path: '/' },
+          { name: 'Privacy Policy', path: '/privacy' },
+        ]),
       });
     } else if (path === '/terms') {
       applySeo({
-        title: 'Terms of Use & Disclaimer | CalPaycheck',
+        title: 'Terms of Use | CalPaycheck',
         description:
           'Terms of use and tax estimation disclaimer for CalPaycheck (calpaycheck.online).',
         path: '/terms',
+        jsonLd: makeBreadcrumb([
+          { name: 'California Paycheck Calculator', path: '/' },
+          { name: 'Terms of Use', path: '/terms' },
+        ]),
       });
     } else if (path === '/disclaimer') {
       applySeo({
@@ -197,6 +327,10 @@ export default function App() {
         description:
           'Important tax, payroll, and advertising disclaimer for CalPaycheck California Paycheck Calculator (calpaycheck.online).',
         path: '/disclaimer',
+        jsonLd: makeBreadcrumb([
+          { name: 'California Paycheck Calculator', path: '/' },
+          { name: 'Tax Disclaimer', path: '/disclaimer' },
+        ]),
       });
     } else if (path === '/cookie-policy') {
       applySeo({
@@ -204,12 +338,27 @@ export default function App() {
         description:
           'Learn how calpaycheck.online uses local browser storage and Google AdSense cookies, plus California CCPA opt-out choices.',
         path: '/cookie-policy',
+        jsonLd: makeBreadcrumb([
+          { name: 'California Paycheck Calculator', path: '/' },
+          { name: 'Cookie Policy', path: '/cookie-policy' },
+        ]),
       });
     } else if (path === '/contact') {
       applySeo({
         title: 'Contact | CalPaycheck',
-        description: 'Contact the CalPaycheck editorial team for updates or questions.',
+        description:
+          'Contact the CalPaycheck editorial team for updates, questions, or payroll table feedback.',
         path: '/contact',
+        jsonLd: makeBreadcrumb([
+          { name: 'California Paycheck Calculator', path: '/' },
+          { name: 'Contact', path: '/contact' },
+        ]),
+      });
+    } else {
+      applySeo({
+        title: 'Page Not Found | CalPaycheck',
+        description: 'That page does not exist on calpaycheck.online.',
+        path: '/404',
       });
     }
   }, [path]);
@@ -250,6 +399,49 @@ export default function App() {
     [navigate]
   );
 
+  const renderNotFound = () => (
+    <div className="max-w-2xl mx-auto px-5 py-20 text-center">
+      <div className="glass-panel rounded-2xl p-10 space-y-5">
+        <p className="font-mono text-sm text-[#0f4c5c] dark:text-[#34d399]">404</p>
+        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+          Page not found
+        </h1>
+        <p className="text-sm text-[#38545e] dark:text-[#9cb6bf]">
+          That URL doesn’t exist on calpaycheck.online. Jump back to the California Paycheck
+          Calculator, browse our Blog, or pick a popular salary breakdown below.
+        </p>
+        <div className="pt-2 flex flex-wrap justify-center gap-3">
+          <a
+            href="/"
+            onClick={(e) => handleSpaClick(e, '/', navigate)}
+            className="px-5 py-2.5 text-sm font-semibold rounded-lg bg-[#0f4c5c] text-white dark:bg-[#2dd4bf] dark:text-[#041419]"
+          >
+            Open Calculator
+          </a>
+          <a
+            href="/blog"
+            onClick={(e) => handleSpaClick(e, '/blog', navigate)}
+            className="px-5 py-2.5 text-sm font-semibold rounded-lg glass-pill-control"
+          >
+            Browse Blog
+          </a>
+        </div>
+        <div className="pt-4 border-t border-[#0f4c5c]/15 dark:border-white/10 flex flex-wrap justify-center gap-2 text-xs">
+          {REFERENCE_SALARIES.slice(0, 6).map((amt) => (
+            <a
+              key={amt}
+              href={`/salary/${amt}`}
+              onClick={(e) => handleSpaClick(e, `/salary/${amt}`, navigate)}
+              className="font-mono px-2.5 py-1 rounded-md border border-[#0f4c5c]/15 dark:border-white/12 hover:border-[#2dd4bf]"
+            >
+              {fmtMoney0(amt)}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
   const renderRoute = () => {
     if (path === '/' || path === '/calculator') {
       return (
@@ -264,34 +456,62 @@ export default function App() {
     }
     if (path === '/salaries') {
       return (
-        <SalariesView
-          selectedAmount={null}
-          onNavigate={navigate}
-          onLoadSalary={handleLoadSalary}
-        />
+        <Suspense fallback={<RouteFallback />}>
+          <SalariesView
+            selectedAmount={null}
+            onNavigate={navigate}
+            onLoadSalary={handleLoadSalary}
+          />
+        </Suspense>
       );
     }
     if (path.startsWith('/salary/')) {
       const parsed = Number(path.replace('/salary/', ''));
+      if (!Number.isFinite(parsed) || parsed < 1000 || parsed > 5000000) {
+        return renderNotFound();
+      }
       return (
-        <SalariesView
-          selectedAmount={Number.isFinite(parsed) && parsed > 0 ? parsed : null}
-          onNavigate={navigate}
-          onLoadSalary={handleLoadSalary}
-        />
+        <Suspense fallback={<RouteFallback />}>
+          <SalariesView
+            selectedAmount={parsed}
+            onNavigate={navigate}
+            onLoadSalary={handleLoadSalary}
+          />
+        </Suspense>
       );
     }
     if (path === '/tax-brackets') {
-      return <TaxBracketsView />;
+      return (
+        <Suspense fallback={<RouteFallback />}>
+          <TaxBracketsView onNavigate={navigate} />
+        </Suspense>
+      );
     }
     if (path === '/overtime') {
-      return <OvertimeView />;
+      return (
+        <Suspense fallback={<RouteFallback />}>
+          <OvertimeView onNavigate={navigate} />
+        </Suspense>
+      );
     }
     if (path === '/blog') {
-      return <BlogView slug={null} onNavigate={navigate} />;
+      return (
+        <Suspense fallback={<RouteFallback />}>
+          <BlogView slug={null} onNavigate={navigate} />
+        </Suspense>
+      );
     }
     if (path.startsWith('/blog/')) {
-      return <BlogView slug={path.replace('/blog/', '')} onNavigate={navigate} />;
+      const slug = path.replace('/blog/', '');
+      const exists = BLOG_POSTS.some((p) => p.slug === slug);
+      if (!exists) {
+        return renderNotFound();
+      }
+      return (
+        <Suspense fallback={<RouteFallback />}>
+          <BlogView slug={slug} onNavigate={navigate} />
+        </Suspense>
+      );
     }
     if (
       path === '/about' ||
@@ -302,50 +522,23 @@ export default function App() {
       path === '/contact'
     ) {
       return (
-        <InfoPages
-          page={
-            path.slice(1) as
-              | 'about'
-              | 'privacy'
-              | 'terms'
-              | 'disclaimer'
-              | 'cookie-policy'
-              | 'contact'
-          }
-          onNavigate={navigate}
-        />
+        <Suspense fallback={<RouteFallback />}>
+          <InfoPages
+            page={
+              path.slice(1) as
+                | 'about'
+                | 'privacy'
+                | 'terms'
+                | 'disclaimer'
+                | 'cookie-policy'
+                | 'contact'
+            }
+            onNavigate={navigate}
+          />
+        </Suspense>
       );
     }
-    return (
-      <div className="max-w-2xl mx-auto px-5 py-24 text-center">
-        <div className="glass-panel rounded-2xl p-10 space-y-4">
-          <p className="font-mono text-sm text-[#0f4c5c] dark:text-[#34d399]">404</p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
-            Page not found
-          </h1>
-          <p className="text-sm text-[#38545e] dark:text-[#9cb6bf]">
-            That URL doesn’t exist on calpaycheck.online. Head back to the California Paycheck
-            Calculator or browse the Blog.
-          </p>
-          <div className="pt-3 flex flex-wrap justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => navigate('/')}
-              className="px-5 py-2.5 text-sm font-semibold rounded-lg bg-[#0f4c5c] text-white dark:bg-[#2dd4bf] dark:text-[#041419] cursor-pointer"
-            >
-              Open Calculator
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/blog')}
-              className="px-5 py-2.5 text-sm font-semibold rounded-lg glass-pill-control cursor-pointer"
-            >
-              Browse Blog
-            </button>
-          </div>
-        </div>
-      </div>
-    );
+    return renderNotFound();
   };
 
   return (
@@ -358,18 +551,22 @@ export default function App() {
       savedCount={scenarios.length}
     >
       {renderRoute()}
-      <ComparisonDrawer
-        open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-        scenarios={scenarios}
-        currentInput={input}
-        onSaveCurrent={() => handleSaveScenario()}
-        onRemove={handleRemoveScenario}
-        onLoad={(next) => {
-          setInput(next);
-          navigate('/');
-        }}
-      />
+      {drawerOpen && (
+        <Suspense fallback={null}>
+          <ComparisonDrawer
+            open={drawerOpen}
+            onClose={() => setDrawerOpen(false)}
+            scenarios={scenarios}
+            currentInput={input}
+            onSaveCurrent={() => handleSaveScenario()}
+            onRemove={handleRemoveScenario}
+            onLoad={(next) => {
+              setInput(next);
+              navigate('/');
+            }}
+          />
+        </Suspense>
+      )}
     </Layout>
   );
 }
