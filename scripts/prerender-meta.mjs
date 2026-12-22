@@ -235,12 +235,39 @@ function escapeAttr(str) {
     .replaceAll('>', '&gt;');
 }
 
+const SSR_CRITICAL_CSS = `<style id="ssr-critical-css">
+  html.dark body{background:#050d1d;color:#f0f9ff;margin:0}
+  html.light body{background:#dff3f5;color:#072133;margin:0}
+  .ssr-shell{min-height:100vh;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(60% 50% at 10% 6%,rgba(16,185,129,.28),transparent 70%),radial-gradient(55% 48% at 92% 8%,rgba(14,165,233,.32),transparent 70%),#050d1d;color:#eef6f7}
+  html.light .ssr-shell{background:radial-gradient(60% 50% at 10% 8%,rgba(16,185,129,.2),transparent 70%),radial-gradient(55% 48% at 92% 10%,rgba(14,165,233,.22),transparent 70%),#dff3f5;color:#072133}
+  .ssr-header{position:sticky;top:0;border-bottom:1px solid rgba(165,243,252,.18);background:rgba(5,16,33,.72);backdrop-filter:blur(16px)}
+  html.light .ssr-header{background:rgba(235,249,252,.8);border-bottom-color:rgba(14,116,144,.16)}
+  .ssr-nav{max-width:72rem;margin:0 auto;padding:0 1.25rem;height:4rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+  .ssr-brand{font-family:Georgia,serif;font-size:1.35rem;font-weight:700;text-decoration:none;color:inherit}
+  .ssr-links{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:.875rem;font-weight:500}
+  .ssr-links a{color:inherit;opacity:.82;text-decoration:none}
+  .ssr-wrap{max-width:72rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+  .ssr-crumb{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0 0 1.25rem;font-size:.75rem;opacity:.75}
+  .ssr-crumb a{color:#5eead4;text-decoration:none}
+  html.light .ssr-crumb a{color:#0f4c5c}
+  .ssr-shell h1{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3.25rem);line-height:1.1;margin:0 0 .85rem;font-weight:600}
+  .ssr-lead{font-size:1.05rem;line-height:1.6;max-width:44rem;margin:0 0 2rem;opacity:.86}
+  .ssr-card{border:1px solid rgba(165,243,252,.2);border-radius:1rem;background:rgba(13,35,62,.52);padding:1.5rem;margin-top:1.5rem}
+  html.light .ssr-card{background:rgba(255,255,255,.72);border-color:rgba(14,116,144,.18)}
+  .ssr-card h2{font-family:Georgia,serif;font-size:1.35rem;margin:0 0 1rem}
+  .ssr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+  .ssr-grid a{display:block;padding:.6rem .8rem;border-radius:.6rem;border:1px solid rgba(165,243,252,.16);background:rgba(4,14,29,.35);color:#e6f3f5;text-decoration:none;font-size:.875rem;line-height:1.35}
+  html.light .ssr-grid a{background:rgba(255,255,255,.8);border-color:rgba(14,116,144,.16);color:#0c222b}
+  .ssr-footer{max-width:72rem;margin:0 auto;padding:1.5rem 1.25rem 2.5rem;border-top:1px solid rgba(165,243,252,.14);font-size:.8rem;display:flex;flex-wrap:wrap;gap:1rem}
+  .ssr-footer a{color:inherit;opacity:.72;text-decoration:none}
+</style>`;
+
 function buildNavHtml() {
-  return `<nav aria-label="Primary navigation"><a href="/">CalPaycheck</a> · <a href="/salaries">Salaries</a> · <a href="/tax-brackets">Tax Brackets</a> · <a href="/overtime">Overtime</a> · <a href="/blog">Blog</a></nav>`;
+  return `<header class="ssr-header"><nav class="ssr-nav" aria-label="Primary navigation"><a class="ssr-brand" href="/">CalPaycheck</a><div class="ssr-links"><a href="/">Calculator</a><a href="/salaries">Salaries</a><a href="/tax-brackets">Tax Brackets</a><a href="/overtime">Overtime</a><a href="/blog">Blog</a></div></nav></header>`;
 }
 
 function buildFooterHtml() {
-  return `<footer><p><a href="/about">About</a> · <a href="/privacy">Privacy Policy</a> · <a href="/cookie-policy">Cookie Policy</a> · <a href="/terms">Terms of Use</a> · <a href="/disclaimer">Tax Disclaimer</a> · <a href="/contact">Contact</a></p></footer>`;
+  return `<footer class="ssr-footer"><a href="/about">About</a><a href="/privacy">Privacy Policy</a><a href="/cookie-policy">Cookie Policy</a><a href="/terms">Terms of Use</a><a href="/disclaimer">Tax Disclaimer</a><a href="/contact">Contact</a></footer>`;
 }
 
 function buildBodyContent(route) {
@@ -248,10 +275,10 @@ function buildBodyContent(route) {
   const safeDesc = escapeAttr(route.description);
 
   const crumbHtml = route.breadcrumbs
-    ? `<nav aria-label="Breadcrumb"><ol>${route.breadcrumbs
+    ? `<nav aria-label="Breadcrumb"><ol class="ssr-crumb">${route.breadcrumbs
         .map((b, idx) =>
           idx < route.breadcrumbs.length - 1
-            ? `<li><a href="${b.path}">${escapeAttr(b.name)}</a></li>`
+            ? `<li><a href="${b.path}">${escapeAttr(b.name)}</a> ›</li>`
             : `<li>${escapeAttr(b.name)}</li>`
         )
         .join('')}</ol></nav>`
@@ -265,34 +292,31 @@ function buildBodyContent(route) {
     const postLinks = blogRoutes
       .map((p) => `<li><a href="${p.path}">${escapeAttr(p.heading)}</a></li>`)
       .join('');
-    extra = `<section><h2>Popular California Salaries (2026)</h2><ul>${salLinks}</ul></section><section><h2>Latest California Paycheck Guides</h2><ul>${postLinks}</ul></section>`;
+    extra = `<section class="ssr-card"><h2>Popular California Salaries (2026)</h2><ul class="ssr-grid">${salLinks}</ul></section><section class="ssr-card"><h2>Latest California Paycheck Guides</h2><ul class="ssr-grid">${postLinks}</ul></section>`;
   } else if (route.path === '/salaries') {
-    extra = `<ul>${salaries
-      .map((amt) => `<li><a href="/salary/${amt}">${fmt0(amt)} After Taxes in California (2026)</a></li>`)
-      .join('')}</ul>`;
+    extra = `<section class="ssr-card"><ul class="ssr-grid">${salaries
+      .map((amt) => `<li><a href="/salary/${amt}">${fmt0(amt)} After Taxes (2026)</a></li>`)
+      .join('')}</ul></section>`;
   } else if (route.path === '/blog') {
-    extra = `<ul>${blogRoutes
-      .map(
-        (p) =>
-          `<li><a href="${p.path}">${escapeAttr(p.heading)}</a> — ${escapeAttr(p.description)}</li>`
-      )
-      .join('')}</ul>`;
+    extra = `<section class="ssr-card"><ul class="ssr-grid">${blogRoutes
+      .map((p) => `<li><a href="${p.path}">${escapeAttr(p.heading)}</a></li>`)
+      .join('')}</ul></section>`;
   } else if (route.type === 'article') {
     const author = authorBios[route.author] || { name: route.author, role: 'Editorial Contributor', bio: '' };
-    extra = `<p><strong>Quick answer:</strong> ${escapeAttr(route.quickAnswer)}</p><p>By ${escapeAttr(author.name)}, ${escapeAttr(author.role)}. ${escapeAttr(author.bio)}</p><p><a href="/">Open the California Paycheck Calculator</a> · <a href="/blog">Browse all guides</a></p>`;
+    extra = `<section class="ssr-card"><p style="margin:0 0 .75rem"><strong>Quick answer:</strong> ${escapeAttr(route.quickAnswer)}</p><p style="margin:0;opacity:.82;font-size:.9rem">By ${escapeAttr(author.name)}, ${escapeAttr(author.role)}. ${escapeAttr(author.bio)}</p></section>`;
   } else if (route.path === '/about') {
     const authorHtml = Object.values(authorBios)
       .map(
         (a) =>
-          `<li><strong>${escapeAttr(a.name)}</strong> (${escapeAttr(a.role)}): ${escapeAttr(a.bio)}</li>`
+          `<li><a href="/about"><strong>${escapeAttr(a.name)}</strong> — ${escapeAttr(a.role)}</a></li>`
       )
       .join('');
-    extra = `<h2>Editorial Team &amp; Contributors</h2><ul>${authorHtml}</ul>`;
+    extra = `<section class="ssr-card"><h2>Editorial Team &amp; Contributors</h2><ul class="ssr-grid">${authorHtml}</ul></section>`;
   } else if (route.salaryAmount) {
-    extra = `<p>Compare ${fmt0(route.salaryAmount)} across Single, Head of Household, and Married Filing Jointly statuses using official 2026 IRS Rev. Proc. 2025-32 federal brackets, California FTB Schedules X/Y/Z, and 1.3% uncapped CA SDI.</p><p><a href="/salaries">View all California salaries</a> · <a href="/">Open interactive calculator</a></p>`;
+    extra = `<section class="ssr-card"><p style="margin:0">Compare ${fmt0(route.salaryAmount)} across Single, Head of Household, and Married Filing Jointly statuses using official 2026 IRS Rev. Proc. 2025-32 federal brackets, California FTB Schedules X/Y/Z, and 1.3% uncapped CA SDI.</p></section>`;
   }
 
-  return `<div class="ssr-shell" style="padding:2rem 1.25rem;max-width:72rem;margin:0 auto;font-family:system-ui,sans-serif;color:#e6f3f5;">${buildNavHtml()}${crumbHtml}<main><h1>${safeHeading}</h1><p>${safeDesc}</p>${extra}</main>${buildFooterHtml()}</div>`;
+  return `<div class="ssr-shell">${buildNavHtml()}<main class="ssr-wrap">${crumbHtml}<h1>${safeHeading}</h1><p class="ssr-lead">${safeDesc}</p>${extra}</main>${buildFooterHtml()}</div>`;
 }
 
 function buildRouteHtml(route) {
@@ -399,6 +423,9 @@ function buildRouteHtml(route) {
       `  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n  </head>`
     );
   }
+
+  // Inject critical SSR styles so first paint matches CalPaycheck's Aurora glass theme cleanly
+  html = html.replace('</head>', `  ${SSR_CRITICAL_CSS}\n  </head>`);
 
   // Inject real semantic SSR-equivalent HTML directly inside #root (replaced on React mount)
   html = html.replace(

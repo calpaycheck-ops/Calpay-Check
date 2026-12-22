@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   DEFAULT_INPUT,
   FilingStatus,
@@ -14,27 +14,13 @@ import { BLOG_POSTS } from './data/blogPosts';
 import { getAuthorProfile } from './data/authors';
 import { Layout } from './components/Layout';
 import { CalculatorView, SavedScenario } from './components/CalculatorView';
+import { ComparisonDrawer } from './components/ComparisonDrawer';
+import { SalariesView } from './components/SalariesView';
+import { TaxBracketsView } from './components/TaxBracketsView';
+import { OvertimeView } from './components/OvertimeView';
+import { BlogView } from './components/BlogView';
+import { InfoPages } from './components/InfoPages';
 import { handleSpaClick } from './components/Breadcrumbs';
-
-// Lazy-load secondary routes & drawer for faster initial homepage load (< 2s)
-const ComparisonDrawer = lazy(() =>
-  import('./components/ComparisonDrawer').then((m) => ({ default: m.ComparisonDrawer }))
-);
-const SalariesView = lazy(() =>
-  import('./components/SalariesView').then((m) => ({ default: m.SalariesView }))
-);
-const TaxBracketsView = lazy(() =>
-  import('./components/TaxBracketsView').then((m) => ({ default: m.TaxBracketsView }))
-);
-const OvertimeView = lazy(() =>
-  import('./components/OvertimeView').then((m) => ({ default: m.OvertimeView }))
-);
-const BlogView = lazy(() =>
-  import('./components/BlogView').then((m) => ({ default: m.BlogView }))
-);
-const InfoPages = lazy(() =>
-  import('./components/InfoPages').then((m) => ({ default: m.InfoPages }))
-);
 
 const SCENARIOS_KEY = 'calpaycheck_scenarios_v1';
 const THEME_KEY = 'calpaycheck_theme_v1';
@@ -68,14 +54,6 @@ function normalizePath(raw: string): string {
   return cleaned === '' ? '/' : cleaned;
 }
 
-function RouteFallback() {
-  return (
-    <div className="max-w-6xl mx-auto px-5 py-16" aria-busy="true">
-      <div className="glass-panel rounded-2xl p-8 h-64 animate-pulse" />
-    </div>
-  );
-}
-
 function makeBreadcrumb(items: { name: string; path: string }[]) {
   return {
     '@type': 'BreadcrumbList',
@@ -88,6 +66,45 @@ function makeBreadcrumb(items: { name: string; path: string }[]) {
   };
 }
 
+class ErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen flex items-center justify-center px-5">
+          <div className="glass-panel rounded-2xl p-8 max-w-md text-center space-y-4">
+            <h1 className="font-serif text-2xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+              Something went wrong
+            </h1>
+            <p className="text-sm text-[#38545e] dark:text-[#9cb6bf]">
+              Please refresh the page to reload the California Paycheck Calculator.
+            </p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="px-5 py-2.5 text-sm font-semibold rounded-lg bg-[#0f4c5c] text-white dark:bg-[#2dd4bf] dark:text-[#041419] cursor-pointer"
+            >
+              Reload page
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   const [path, setPath] = useState<string>(() =>
     typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
@@ -96,6 +113,11 @@ export default function App() {
   const [scenarios, setScenarios] = useState<SavedScenario[]>(() => loadScenarios());
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [dark, setDark] = useState<boolean>(() => loadTheme());
+
+  // Clean up pre-rendered SSR inline styles once React mounts cleanly
+  useEffect(() => {
+    document.getElementById('ssr-critical-css')?.remove();
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
@@ -132,7 +154,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  // Update SEO metadata and route-level JSON-LD dynamically
   useEffect(() => {
     if (path === '/' || path === '/calculator') {
       applySeo({
@@ -456,13 +477,11 @@ export default function App() {
     }
     if (path === '/salaries') {
       return (
-        <Suspense fallback={<RouteFallback />}>
-          <SalariesView
-            selectedAmount={null}
-            onNavigate={navigate}
-            onLoadSalary={handleLoadSalary}
-          />
-        </Suspense>
+        <SalariesView
+          selectedAmount={null}
+          onNavigate={navigate}
+          onLoadSalary={handleLoadSalary}
+        />
       );
     }
     if (path.startsWith('/salary/')) {
@@ -471,35 +490,21 @@ export default function App() {
         return renderNotFound();
       }
       return (
-        <Suspense fallback={<RouteFallback />}>
-          <SalariesView
-            selectedAmount={parsed}
-            onNavigate={navigate}
-            onLoadSalary={handleLoadSalary}
-          />
-        </Suspense>
+        <SalariesView
+          selectedAmount={parsed}
+          onNavigate={navigate}
+          onLoadSalary={handleLoadSalary}
+        />
       );
     }
     if (path === '/tax-brackets') {
-      return (
-        <Suspense fallback={<RouteFallback />}>
-          <TaxBracketsView onNavigate={navigate} />
-        </Suspense>
-      );
+      return <TaxBracketsView onNavigate={navigate} />;
     }
     if (path === '/overtime') {
-      return (
-        <Suspense fallback={<RouteFallback />}>
-          <OvertimeView onNavigate={navigate} />
-        </Suspense>
-      );
+      return <OvertimeView onNavigate={navigate} />;
     }
     if (path === '/blog') {
-      return (
-        <Suspense fallback={<RouteFallback />}>
-          <BlogView slug={null} onNavigate={navigate} />
-        </Suspense>
-      );
+      return <BlogView slug={null} onNavigate={navigate} />;
     }
     if (path.startsWith('/blog/')) {
       const slug = path.replace('/blog/', '');
@@ -507,11 +512,7 @@ export default function App() {
       if (!exists) {
         return renderNotFound();
       }
-      return (
-        <Suspense fallback={<RouteFallback />}>
-          <BlogView slug={slug} onNavigate={navigate} />
-        </Suspense>
-      );
+      return <BlogView slug={slug} onNavigate={navigate} />;
     }
     if (
       path === '/about' ||
@@ -522,51 +523,47 @@ export default function App() {
       path === '/contact'
     ) {
       return (
-        <Suspense fallback={<RouteFallback />}>
-          <InfoPages
-            page={
-              path.slice(1) as
-                | 'about'
-                | 'privacy'
-                | 'terms'
-                | 'disclaimer'
-                | 'cookie-policy'
-                | 'contact'
-            }
-            onNavigate={navigate}
-          />
-        </Suspense>
+        <InfoPages
+          page={
+            path.slice(1) as
+              | 'about'
+              | 'privacy'
+              | 'terms'
+              | 'disclaimer'
+              | 'cookie-policy'
+              | 'contact'
+          }
+          onNavigate={navigate}
+        />
       );
     }
     return renderNotFound();
   };
 
   return (
-    <Layout
-      currentPath={path}
-      onNavigate={navigate}
-      onCompareClick={() => setDrawerOpen(true)}
-      dark={dark}
-      onToggleTheme={() => setDark((prev) => !prev)}
-      savedCount={scenarios.length}
-    >
-      {renderRoute()}
-      {drawerOpen && (
-        <Suspense fallback={null}>
-          <ComparisonDrawer
-            open={drawerOpen}
-            onClose={() => setDrawerOpen(false)}
-            scenarios={scenarios}
-            currentInput={input}
-            onSaveCurrent={() => handleSaveScenario()}
-            onRemove={handleRemoveScenario}
-            onLoad={(next) => {
-              setInput(next);
-              navigate('/');
-            }}
-          />
-        </Suspense>
-      )}
-    </Layout>
+    <ErrorBoundary>
+      <Layout
+        currentPath={path}
+        onNavigate={navigate}
+        onCompareClick={() => setDrawerOpen(true)}
+        dark={dark}
+        onToggleTheme={() => setDark((prev) => !prev)}
+        savedCount={scenarios.length}
+      >
+        {renderRoute()}
+        <ComparisonDrawer
+          open={drawerOpen}
+          onClose={() => setDrawerOpen(false)}
+          scenarios={scenarios}
+          currentInput={input}
+          onSaveCurrent={() => handleSaveScenario()}
+          onRemove={handleRemoveScenario}
+          onLoad={(next) => {
+            setInput(next);
+            navigate('/');
+          }}
+        />
+      </Layout>
+    </ErrorBoundary>
   );
 }
