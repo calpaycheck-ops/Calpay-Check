@@ -240,24 +240,29 @@ const SSR_CRITICAL_CSS = `<style id="ssr-critical-css">
   html.light body{background:#dff3f5;color:#072133;margin:0}
   .ssr-shell{min-height:100vh;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(60% 50% at 10% 6%,rgba(16,185,129,.28),transparent 70%),radial-gradient(55% 48% at 92% 8%,rgba(14,165,233,.32),transparent 70%),#050d1d;color:#eef6f7}
   html.light .ssr-shell{background:radial-gradient(60% 50% at 10% 8%,rgba(16,185,129,.2),transparent 70%),radial-gradient(55% 48% at 92% 10%,rgba(14,165,233,.22),transparent 70%),#dff3f5;color:#072133}
-  .ssr-header{position:sticky;top:0;border-bottom:1px solid rgba(165,243,252,.18);background:rgba(5,16,33,.72);backdrop-filter:blur(16px)}
-  html.light .ssr-header{background:rgba(235,249,252,.8);border-bottom-color:rgba(14,116,144,.16)}
+  .ssr-header{position:sticky;top:0;border-bottom:1px solid rgba(165,243,252,.18);background:rgba(5,16,33,.66);backdrop-filter:blur(20px)}
+  html.light .ssr-header{background:rgba(235,249,252,.76);border-bottom-color:rgba(14,116,144,.16)}
   .ssr-nav{max-width:72rem;margin:0 auto;padding:0 1.25rem;height:4rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
   .ssr-brand{font-family:Georgia,serif;font-size:1.35rem;font-weight:700;text-decoration:none;color:inherit}
-  .ssr-links{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:.875rem;font-weight:500}
-  .ssr-links a{color:inherit;opacity:.82;text-decoration:none}
+  .ssr-links{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.875rem;font-weight:500}
+  .ssr-links a{color:inherit;opacity:.78;text-decoration:none}
   .ssr-wrap{max-width:72rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
   .ssr-crumb{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0 0 1.25rem;font-size:.75rem;opacity:.75}
   .ssr-crumb a{color:#5eead4;text-decoration:none}
   html.light .ssr-crumb a{color:#0f4c5c}
-  .ssr-shell h1{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3.25rem);line-height:1.1;margin:0 0 .85rem;font-weight:600}
-  .ssr-lead{font-size:1.05rem;line-height:1.6;max-width:44rem;margin:0 0 2rem;opacity:.86}
+  .ssr-shell h1{font-family:Georgia,serif;font-size:clamp(2.25rem,4.5vw,3.5rem);line-height:1.06;margin:0 0 .85rem;font-weight:600}
+  .ssr-lead{font-size:1.05rem;line-height:1.6;max-width:44rem;margin:0 0 2rem;opacity:.84}
+  .ssr-wb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.75rem;margin-bottom:3rem}
+  .ssr-col-5{grid-column:span 5/span 5}
+  .ssr-col-7{grid-column:span 7/span 7}
+  @media(max-width:900px){.ssr-col-5,.ssr-col-7{grid-column:span 12/span 12}}
   .ssr-card{border:1px solid rgba(165,243,252,.2);border-radius:1rem;background:rgba(13,35,62,.52);padding:1.5rem;margin-top:1.5rem}
   html.light .ssr-card{background:rgba(255,255,255,.72);border-color:rgba(14,116,144,.18)}
-  .ssr-card h2{font-family:Georgia,serif;font-size:1.35rem;margin:0 0 1rem}
-  .ssr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.65rem;list-style:none;padding:0;margin:0}
-  .ssr-grid a{display:block;padding:.6rem .8rem;border-radius:.6rem;border:1px solid rgba(165,243,252,.16);background:rgba(4,14,29,.35);color:#e6f3f5;text-decoration:none;font-size:.875rem;line-height:1.35}
-  html.light .ssr-grid a{background:rgba(255,255,255,.8);border-color:rgba(14,116,144,.16);color:#0c222b}
+  .ssr-hero-band{border-radius:1rem 1rem 0 0;background:linear-gradient(125deg,rgba(2,132,199,.86),rgba(16,185,129,.76) 52%,rgba(234,88,12,.72));padding:1.5rem;color:#f4fbfc}
+  .ssr-card h2{font-family:Georgia,serif;font-size:1.25rem;margin:0 0 .85rem}
+  .ssr-bar{height:2.4rem;border-radius:.5rem;background:rgba(165,243,252,.08);margin:.65rem 0}
+  .ssr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.5rem;list-style:none;padding:0;margin:0}
+  .ssr-grid a{display:block;padding:.45rem .65rem;border-radius:.5rem;color:inherit;opacity:.8;text-decoration:none;font-size:.82rem;line-height:1.35}
   .ssr-footer{max-width:72rem;margin:0 auto;padding:1.5rem 1.25rem 2.5rem;border-top:1px solid rgba(165,243,252,.14);font-size:.8rem;display:flex;flex-wrap:wrap;gap:1rem}
   .ssr-footer a{color:inherit;opacity:.72;text-decoration:none}
 </style>`;
@@ -292,7 +297,7 @@ function buildBodyContent(route) {
     const postLinks = blogRoutes
       .map((p) => `<li><a href="${p.path}">${escapeAttr(p.heading)}</a></li>`)
       .join('');
-    extra = `<section class="ssr-card"><h2>Popular California Salaries (2026)</h2><ul class="ssr-grid">${salLinks}</ul></section><section class="ssr-card"><h2>Latest California Paycheck Guides</h2><ul class="ssr-grid">${postLinks}</ul></section>`;
+    extra = `<div class="ssr-wb"><div class="ssr-card ssr-col-5" style="margin-top:0"><h2>Your Pay Details</h2><div class="ssr-bar"></div><div class="ssr-bar"></div><div class="ssr-bar"></div><div class="ssr-bar"></div></div><div class="ssr-card ssr-col-7" style="margin-top:0;padding:0;overflow:hidden"><div class="ssr-hero-band"><div style="font-size:.75rem;opacity:.9">Estimated take-home pay · Biweekly</div><div style="font-family:ui-monospace,monospace;font-size:2.4rem;font-weight:600;margin-top:.4rem">$2,228.94</div><div style="font-size:.75rem;opacity:.88;margin-top:.3rem">Annual net $57,952 · Total tax rate 22.7%</div></div><div style="padding:1.5rem"><div class="ssr-bar"></div><div class="ssr-bar"></div><div class="ssr-bar"></div></div></div></div><section class="ssr-card"><h2>Popular California Salaries (2026)</h2><ul class="ssr-grid">${salLinks}</ul></section><section class="ssr-card"><h2>Latest California Paycheck Guides</h2><ul class="ssr-grid">${postLinks}</ul></section>`;
   } else if (route.path === '/salaries') {
     extra = `<section class="ssr-card"><ul class="ssr-grid">${salaries
       .map((amt) => `<li><a href="/salary/${amt}">${fmt0(amt)} After Taxes (2026)</a></li>`)

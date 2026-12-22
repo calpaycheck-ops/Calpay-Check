@@ -381,13 +381,13 @@ export function CalculatorView({
                 </div>
                 <p className="text-xs text-[#38545e] dark:text-[#9cb6bf]">
                   California triggers 1.5× after 8 hrs/day. Need day-by-day math?{' '}
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('/overtime')}
-                    className="text-[#0f4c5c] dark:text-[#5eead4] underline cursor-pointer"
+                  <a
+                    href="/overtime"
+                    onClick={(e) => handleSpaClick(e, '/overtime', onNavigate)}
+                    className="text-[#0f4c5c] dark:text-[#5eead4] underline"
                   >
                     Open Daily Overtime Tool
-                  </button>
+                  </a>
                   .
                 </p>
               </div>
