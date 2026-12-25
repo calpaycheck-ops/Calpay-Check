@@ -252,7 +252,7 @@ export default function App() {
       applySeo({
         title: 'California Paycheck Blog (2026) | CalPaycheck',
         description:
-          'Browse 14 California paycheck guides covering 2026 tax brackets, hourly pay, bonus withholding, SDI rates, overtime, and W-4 vs DE 4 forms.',
+          'Browse 15 California paycheck guides covering 2026 tax brackets, 2027 changes, hourly pay, bonus withholding, SDI rates, overtime, and W-4 vs DE 4 forms.',
         path: '/blog',
         jsonLd: makeBreadcrumb([
           { name: 'California Paycheck Calculator', path: '/' },

@@ -8,7 +8,7 @@ const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const SITE = 'https://calpaycheck.online';
-const TODAY = '2026-12-21';
+const TODAY = '2026-12-25';
 
 const templatePath = path.join(DIST, 'index.html');
 if (!fs.existsSync(templatePath)) {
@@ -131,7 +131,7 @@ const staticRoutes = [
     path: '/blog',
     title: 'California Paycheck Blog (2026) | CalPaycheck',
     description:
-      'Browse 14 California paycheck guides covering 2026 tax brackets, hourly pay, bonus withholding, SDI rates, overtime, and W-4 vs DE 4 forms.',
+      'Browse 15 California paycheck guides covering 2026 tax brackets, 2027 changes, hourly pay, bonus withholding, SDI rates, overtime, and W-4 vs DE 4 forms.',
     heading: 'California Paycheck Blog',
     type: 'website',
     priority: '0.9',

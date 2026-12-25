@@ -9,10 +9,17 @@ export interface BlogSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  orderedList?: string[];
   table?: {
     headers: string[];
     rows: string[][];
   };
+  afterTableParagraphs?: string[];
+  faqs?: {
+    question: string;
+    answer: string;
+  }[];
+  disclaimer?: string;
   tip?: string;
 }
 
@@ -30,6 +37,10 @@ export interface BlogPost {
   keywords: string[];
   featured?: boolean;
   quickAnswer: string;
+  introTable?: {
+    headers: string[];
+    rows: string[][];
+  };
   sections: BlogSection[];
   relatedSalary?: number;
 }
@@ -43,6 +54,114 @@ export const BLOG_CATEGORIES: ('All' | BlogCategory)[] = [
 ];
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: 'california-paycheck-changes-2027',
+    title: 'California Paycheck Changes 2027: What Is Different From January',
+    seoTitle: 'California Paycheck Changes 2027: SDI, Wages & Limits',
+    excerpt:
+      'See what changes on California paychecks in 2027: 1.4% SDI, $17.40 minimum wage, new Social Security wage base and 401(k) limit.',
+    category: 'Forms & Planning',
+    published: 'December 25, 2026',
+    updated: 'December 25, 2026',
+    readTime: '5 min read',
+    author: 'Elena Morales',
+    authorRole: 'Payroll & Tax Research Editor',
+    keywords: [
+      'California paycheck changes 2027',
+      'California SDI 2027',
+      'California minimum wage 2027',
+      '2027 paycheck taxes',
+    ],
+    featured: true,
+    quickAnswer:
+      'Your California paycheck may look different in January 2027, even if your salary stays the same. The biggest change for most workers is State Disability Insurance (SDI), which goes from 1.3% to 1.4%.',
+    introTable: {
+      headers: ['Item', '2026', '2027'],
+      rows: [
+        ['California SDI rate', '1.3%', '1.4%'],
+        ['State minimum wage, per hour', '$16.90', '$17.40'],
+        ['Minimum salary for exempt employees, per year', '$70,304', '$72,384'],
+        ['Social Security wage base', '$184,500', '$192,300'],
+        ['401(k) employee limit', '$24,500', '$25,500'],
+      ],
+    },
+    sections: [
+      {
+        id: 'sdi-tax-2027',
+        heading: 'SDI tax goes up to 1.4%',
+        paragraphs: [
+          'SDI pays for disability insurance and paid family leave. You pay it on all your wages, because there is [no wage limit](https://edd.ca.gov/en/Payroll_taxes/Rates_and_withholding).',
+          'The extra cost is $1 for every $1,000 you earn.',
+        ],
+        table: {
+          headers: ['Yearly salary', 'SDI in 2026', 'SDI in 2027', 'Extra per biweekly check'],
+          rows: [
+            ['$50,000', '$650', '$700', '$1.92'],
+            ['$75,000', '$975', '$1,050', '$2.88'],
+            ['$100,000', '$1,300', '$1,400', '$3.85'],
+            ['$200,000', '$2,600', '$2,800', '$7.69'],
+          ],
+        },
+        afterTableParagraphs: [
+          'These examples assume all your salary is subject to SDI. Learn more in our [California SDI tax guide](/blog/california-sdi-tax-2026-rate-and-2027-increase).',
+        ],
+      },
+      {
+        id: 'minimum-wage-2027',
+        heading: 'Minimum wage rises to $17.40',
+        paragraphs: [
+          'The state minimum wage becomes [$17.40 per hour on January 1, 2027](https://dir.ca.gov/DIRNews/2026/2026-66.html). For a full-time worker (40 hours a week, 52 weeks), that is $36,192 a year before taxes. It is $1,040 more than in 2026, or $40 more per biweekly check.',
+          'Some cities and industries have higher rates, so check the rule where you work.',
+          'The minimum salary for exempt employees also rises to $72,384. Salary alone does not make you exempt. Your job duties must also qualify.',
+        ],
+      },
+      {
+        id: 'social-security-401k-2027',
+        heading: 'Social Security and 401(k) limits',
+        paragraphs: [
+          '**Social Security:** You pay 6.2% on wages up to [$192,300 in 2027](https://public-inspection.federalregister.gov/2026-21796.pdf). If you earn $184,500 or less, this change does not affect you. If you earn $192,300 or more, you can pay up to $483.60 extra for the year.',
+          '**401(k):** You can put in up to [$25,500 in 2027](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500). People aged 50 or older can generally add $8,500 more. For ages 60 to 63, the extra amount is $11,750.',
+          'To reach $25,500 with 26 paychecks, you need to save about $981 from each check. Your employer’s plan may have its own rules. See [how pre-tax deductions lower your taxes](/blog/401k-hsa-health-premiums-lower-ca-taxes).',
+        ],
+      },
+      {
+        id: 'first-2027-paycheck-checklist',
+        heading: 'What to check on your first 2027 paycheck',
+        paragraphs: [
+          'Tax rates usually follow your pay date. So a check paid in January can use 2027 rates, even if you did the work in December. The new minimum wage applies to work done from January 1.',
+        ],
+        orderedList: [
+          'Check that SDI is 1.4% of your SDI wages.',
+          'Check that your hourly rate meets the new state or local minimum.',
+          'Review your 401(k) amount if you want to reach the new limit.',
+          'Compare federal and state tax withholding with your December check. California has [new 2027 withholding schedules](https://edd.ca.gov/en/Payroll_taxes/Rates_and_withholding).',
+          'Ask your payroll team about anything that looks wrong.',
+        ],
+      },
+      {
+        id: 'common-questions-2027',
+        heading: 'Common questions',
+        paragraphs: [],
+        faqs: [
+          {
+            question: 'Will my take-home pay go down in 2027?',
+            answer:
+              'Not always. Higher SDI lowers it a little, but a raise or a change in tax withholding can move it the other way.',
+          },
+          {
+            question: 'Is there a limit on SDI tax?',
+            answer: 'No. SDI applies to all covered wages.',
+          },
+          {
+            question: 'Where can I estimate my pay?',
+            answer:
+              'Use the [CalPaycheck California paycheck calculator](/). Check which tax year it shows before you rely on the result.',
+          },
+        ],
+        disclaimer: 'This article is general information, not tax or legal advice.',
+      },
+    ],
+  },
   {
     slug: 'california-paycheck-calculator-after-taxes-2026-examples',
     title: 'California Paycheck Calculator After Taxes: Real 2026 Take-Home Pay Examples',

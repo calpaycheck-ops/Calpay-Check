@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ArrowUpRight, Search, Calculator } from 'lucide-react';
 import { BLOG_CATEGORIES, BLOG_POSTS, BlogCategory, BlogPost } from '../data/blogPosts';
 import { getAuthorProfile } from '../data/authors';
@@ -9,6 +9,84 @@ import { ScrollReveal } from './ScrollEffects';
 interface BlogViewProps {
   slug: string | null;
   onNavigate: (path: string) => void;
+}
+
+function renderRichText(text: string, onNavigate: (path: string) => void): React.ReactNode[] {
+  const tokenRegex = /(\*\*[^*]+\*\*|\[[^\]]+\]\((?:https?:\/\/|\/)[^)]*\))/g;
+  const parts = text.split(tokenRegex);
+
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={idx} className="font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    const linkMatch = part.match(/^\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)]*)\)$/);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      const isInternal = href.startsWith('/');
+      if (isInternal) {
+        return (
+          <a
+            key={idx}
+            href={href}
+            onClick={(e) => handleSpaClick(e, href, onNavigate)}
+            className="font-medium text-[#0f4c5c] dark:text-[#5eead4] underline decoration-[#0f4c5c]/40 dark:decoration-[#5eead4]/40 underline-offset-2 hover:decoration-current"
+          >
+            {label}
+          </a>
+        );
+      }
+      return (
+        <a
+          key={idx}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-[#0f4c5c] dark:text-[#5eead4] underline decoration-[#0f4c5c]/40 dark:decoration-[#5eead4]/40 underline-offset-2 hover:decoration-current"
+        >
+          {label}
+        </a>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
+function renderDataTable(table: { headers: string[]; rows: string[][] }) {
+  return (
+    <div className="glass-panel rounded-xl overflow-x-auto my-5">
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="text-xs text-[#4a656e] dark:text-[#84a2ab] border-b border-[#0f4c5c]/15 dark:border-white/10 bg-[#0f4c5c]/5 dark:bg-white/5">
+            {table.headers.map((h) => (
+              <th key={h} className="text-left font-semibold py-2.5 px-3.5">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-[#0f4c5c]/10 dark:divide-white/8">
+          {table.rows.map((r, rIdx) => (
+            <tr key={rIdx}>
+              {r.map((cell, cIdx) => (
+                <td
+                  key={cIdx}
+                  className={`py-2.5 px-3.5 ${
+                    cIdx > 0 ? 'font-mono text-xs sm:text-sm tabular-nums' : 'font-medium'
+                  }`}
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 }
 
 function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: string) => void }) {
@@ -64,9 +142,13 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
               Quick answer
             </p>
             <p className="text-sm sm:text-base text-[#0c222b] dark:text-[#e8f5f7] leading-relaxed">
-              {post.quickAnswer}
+              {renderRichText(post.quickAnswer, onNavigate)}
             </p>
           </div>
+
+          {post.introTable && (
+            <div className="mb-8 max-w-prose">{renderDataTable(post.introTable)}</div>
+          )}
 
           <nav
             aria-label="Article table of contents"
@@ -101,51 +183,55 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
                       key={pIdx}
                       className="text-[16px] leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]"
                     >
-                      {p}
+                      {renderRichText(p, onNavigate)}
                     </p>
                   ))}
                   {sec.bullets && (
                     <ul className="space-y-2 list-disc list-inside text-[15px] leading-relaxed text-[#223c45] dark:text-[#cbe0e4]">
                       {sec.bullets.map((b, bIdx) => (
-                        <li key={bIdx}>{b}</li>
+                        <li key={bIdx}>{renderRichText(b, onNavigate)}</li>
                       ))}
                     </ul>
                   )}
-                  {sec.table && (
-                    <div className="glass-panel rounded-xl overflow-x-auto my-5">
-                      <table className="w-full text-sm">
-                        <thead>
-                          <tr className="text-xs text-[#4a656e] dark:text-[#84a2ab] border-b border-[#0f4c5c]/15 dark:border-white/10 bg-[#0f4c5c]/5 dark:bg-white/5">
-                            {sec.table.headers.map((h) => (
-                              <th key={h} className="text-left font-semibold py-2.5 px-3.5">
-                                {h}
-                              </th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-[#0f4c5c]/10 dark:divide-white/8">
-                          {sec.table.rows.map((r, rIdx) => (
-                            <tr key={rIdx}>
-                              {r.map((cell, cIdx) => (
-                                <td
-                                  key={cIdx}
-                                  className={`py-2.5 px-3.5 ${
-                                    cIdx > 0 ? 'font-mono text-xs sm:text-sm tabular-nums' : 'font-medium'
-                                  }`}
-                                >
-                                  {cell}
-                                </td>
-                              ))}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                  {sec.orderedList && (
+                    <ol className="space-y-2 list-decimal list-inside text-[15px] leading-relaxed text-[#223c45] dark:text-[#cbe0e4]">
+                      {sec.orderedList.map((item, oIdx) => (
+                        <li key={oIdx}>{renderRichText(item, onNavigate)}</li>
+                      ))}
+                    </ol>
+                  )}
+                  {sec.table && renderDataTable(sec.table)}
+                  {sec.afterTableParagraphs?.map((p, pIdx) => (
+                    <p
+                      key={`after-${pIdx}`}
+                      className="text-[16px] leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]"
+                    >
+                      {renderRichText(p, onNavigate)}
+                    </p>
+                  ))}
+                  {sec.faqs && (
+                    <div className="space-y-5 pt-1">
+                      {sec.faqs.map((faq) => (
+                        <div key={faq.question} className="space-y-1.5">
+                          <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                            {faq.question}
+                          </h3>
+                          <p className="text-[16px] leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+                            {renderRichText(faq.answer, onNavigate)}
+                          </p>
+                        </div>
+                      ))}
                     </div>
+                  )}
+                  {sec.disclaimer && (
+                    <p className="pt-2 text-sm italic text-[#4a656e] dark:text-[#8faab3]">
+                      {sec.disclaimer}
+                    </p>
                   )}
                   {sec.tip && (
                     <p className="text-sm leading-relaxed text-[#2c4a54] dark:text-[#d1e5e8] bg-[#f59e0b]/12 border border-[#f59e0b]/30 rounded-xl p-4">
                       <strong className="text-[#b45309] dark:text-[#fbbf24]">Note: </strong>
-                      {sec.tip}
+                      {renderRichText(sec.tip, onNavigate)}
                     </p>
                   )}
 
