@@ -10,6 +10,7 @@ export interface BlogSection {
   paragraphs: string[];
   bullets?: string[];
   orderedList?: string[];
+  tableCaption?: string;
   table?: {
     headers: string[];
     rows: string[][];
@@ -54,6 +55,132 @@ export const BLOG_CATEGORIES: ('All' | BlogCategory)[] = [
 ];
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: 'california-paycheck-calculator-2027',
+    title: 'California Paycheck Calculator 2027: How to Estimate Your Take-Home Pay',
+    seoTitle: 'California Paycheck Calculator 2027: Take-Home Pay Guide',
+    excerpt:
+      'Learn how to use a California paycheck calculator in 2027, with gross pay, SDI, Social Security and Medicare explained in simple steps.',
+    category: 'Take-Home',
+    published: 'December 27, 2026',
+    updated: 'December 27, 2026',
+    readTime: '5 min read',
+    author: 'Elena Morales',
+    authorRole: 'Payroll & Tax Research Editor',
+    keywords: [
+      'California paycheck calculator 2027',
+      'California take-home pay 2027',
+      'California SDI 1.4%',
+      '2027 paycheck deductions',
+    ],
+    featured: true,
+    relatedSalary: 75000,
+    quickAnswer:
+      'A California paycheck calculator shows how much money may reach your bank account after taxes and other deductions. You enter your pay, how often you are paid and your tax details. The result is an estimate, so your real paycheck can differ.',
+    sections: [
+      {
+        id: 'start-with-gross-pay',
+        heading: 'Start with your gross pay',
+        paragraphs: [
+          'Gross pay is the money you earn before anything is taken out.',
+        ],
+        bullets: [
+          '**Salary:** divide your yearly salary by the number of paychecks.',
+          '**Hourly:** multiply your hourly rate by your regular hours, then add overtime.',
+        ],
+        tableCaption: 'Here is how a $75,000 salary looks on different pay schedules.',
+        table: {
+          headers: ['Pay schedule', 'Paychecks per year', 'Gross pay per check'],
+          rows: [
+            ['Weekly', '52', '$1,442.31'],
+            ['Biweekly (every two weeks)', '26', '$2,884.62'],
+            ['Semimonthly (twice a month)', '24', '$3,125.00'],
+            ['Monthly', '12', '$6,250.00'],
+          ],
+        },
+      },
+      {
+        id: 'what-comes-out-2027',
+        heading: 'What comes out of your paycheck in 2027',
+        paragraphs: [],
+        table: {
+          headers: ['Deduction', '2027 rule'],
+          rows: [
+            ['Federal income tax', 'Depends on your pay and Form W-4'],
+            ['California income tax', 'Depends on your pay and Form DE 4'],
+            [
+              'Social Security',
+              '6.2% on wages up to [$192,300](https://public-inspection.federalregister.gov/2026-21796.pdf)',
+            ],
+            ['Medicare', '1.45%, plus 0.9% on wages above $200,000'],
+            [
+              'California SDI',
+              '[1.4% with no wage limit](https://edd.ca.gov/en/Payroll_taxes/Rates_and_withholding)',
+            ],
+          ],
+        },
+        afterTableParagraphs: [
+          'Your employer may also take money for health insurance, a 401(k) or other benefits.',
+        ],
+      },
+      {
+        id: 'example-75000-biweekly',
+        heading: 'Example: $75,000 salary, paid every two weeks',
+        paragraphs: ['This example has no benefit deductions.'],
+        table: {
+          headers: ['Step', 'Amount per check'],
+          rows: [
+            ['Gross pay', '$2,884.62'],
+            ['Social Security (6.2%)', 'minus $178.85'],
+            ['Medicare (1.45%)', 'minus $41.83'],
+            ['California SDI (1.4%)', 'minus $40.38'],
+            ['Left before income taxes', '$2,623.56'],
+          ],
+        },
+        afterTableParagraphs: [
+          'This is **not** your final take-home pay. Federal and California income taxes still come out. Enter your details in the [CalPaycheck California paycheck calculator](/) to estimate them, and check which tax year it uses.',
+        ],
+      },
+      {
+        id: 'mistakes-that-change-result',
+        heading: 'Mistakes that change your result',
+        paragraphs: [],
+        bullets: [
+          'Choosing semimonthly when you are paid biweekly.',
+          'Forgetting overtime, bonuses or tips.',
+          'Using a filing status that does not match your W-4 or DE 4.',
+          'Leaving out your 401(k) or health insurance.',
+          'Using 2026 rates for a 2027 paycheck.',
+        ],
+        afterTableParagraphs: [
+          'If your estimate and paystub do not match, read [why calculator results differ from a real paystub](/blog/california-paycheck-calculator-vs-actual-paystub-2026).',
+        ],
+      },
+      {
+        id: 'common-questions-2027-guide',
+        heading: 'Common questions',
+        paragraphs: [],
+        faqs: [
+          {
+            question: 'Is a California paycheck calculator exact?',
+            answer:
+              'No. It gives an estimate. Your employer’s payroll settings decide the final amount.',
+          },
+          {
+            question: 'Does California have city income tax on paychecks?',
+            answer:
+              'California workers do not have a city or county income tax taken from their pay.',
+          },
+          {
+            question: 'What is the minimum wage in 2027?',
+            answer:
+              'The state rate is [$17.40 per hour](https://dir.ca.gov/DIRNews/2026/2026-66.html). Some cities and industries pay more.',
+          },
+        ],
+        disclaimer: 'This article is general information, not tax or legal advice.',
+      },
+    ],
+  },
   {
     slug: 'california-paycheck-changes-2027',
     title: 'California Paycheck Changes 2027: What Is Different From January',

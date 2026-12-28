@@ -55,7 +55,10 @@ function renderRichText(text: string, onNavigate: (path: string) => void): React
   });
 }
 
-function renderDataTable(table: { headers: string[]; rows: string[][] }) {
+function renderDataTable(
+  table: { headers: string[]; rows: string[][] },
+  onNavigate: (path: string) => void
+) {
   return (
     <div className="glass-panel rounded-xl overflow-x-auto my-5">
       <table className="w-full text-sm">
@@ -71,16 +74,23 @@ function renderDataTable(table: { headers: string[]; rows: string[][] }) {
         <tbody className="divide-y divide-[#0f4c5c]/10 dark:divide-white/8">
           {table.rows.map((r, rIdx) => (
             <tr key={rIdx}>
-              {r.map((cell, cIdx) => (
-                <td
-                  key={cIdx}
-                  className={`py-2.5 px-3.5 ${
-                    cIdx > 0 ? 'font-mono text-xs sm:text-sm tabular-nums' : 'font-medium'
-                  }`}
-                >
-                  {cell}
-                </td>
-              ))}
+              {r.map((cell, cIdx) => {
+                const isNumeric = /^(?:minus\s+)?(?:\$[\d,.]+|\d[\d,.]*%?)$/.test(cell.trim());
+                return (
+                  <td
+                    key={cIdx}
+                    className={`py-2.5 px-3.5 ${
+                      cIdx > 0 && isNumeric
+                        ? 'font-mono text-xs sm:text-sm tabular-nums'
+                        : cIdx === 0
+                        ? 'font-medium'
+                        : ''
+                    }`}
+                  >
+                    {renderRichText(cell, onNavigate)}
+                  </td>
+                );
+              })}
             </tr>
           ))}
         </tbody>
@@ -147,7 +157,7 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
           </div>
 
           {post.introTable && (
-            <div className="mb-8 max-w-prose">{renderDataTable(post.introTable)}</div>
+            <div className="mb-8 max-w-prose">{renderDataTable(post.introTable, onNavigate)}</div>
           )}
 
           <nav
@@ -200,7 +210,12 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
                       ))}
                     </ol>
                   )}
-                  {sec.table && renderDataTable(sec.table)}
+                  {sec.tableCaption && (
+                    <p className="text-[16px] leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+                      {renderRichText(sec.tableCaption, onNavigate)}
+                    </p>
+                  )}
+                  {sec.table && renderDataTable(sec.table, onNavigate)}
                   {sec.afterTableParagraphs?.map((p, pIdx) => (
                     <p
                       key={`after-${pIdx}`}
