@@ -8,7 +8,7 @@ const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const SITE = 'https://calpaycheck.online';
-const TODAY = '2026-12-27';
+const TODAY = '2026-12-31';
 
 const templatePath = path.join(DIST, 'index.html');
 if (!fs.existsSync(templatePath)) {
@@ -185,16 +185,16 @@ const staticRoutes = [
   },
   {
     path: '/terms',
-    title: 'Terms of Use | CalPaycheck',
+    title: 'Terms & Conditions | CalPaycheck',
     description:
-      'Terms of use and tax estimation disclaimer for CalPaycheck (calpaycheck.online).',
-    heading: 'Terms of Use & Disclaimer',
+      'Terms and conditions and tax estimation disclaimer for CalPaycheck (calpaycheck.online).',
+    heading: 'Terms & Conditions',
     type: 'website',
     priority: '0.4',
     changefreq: 'yearly',
     breadcrumbs: [
       { name: 'California Paycheck Calculator', path: '/' },
-      { name: 'Terms of Use', path: '/terms' },
+      { name: 'Terms & Conditions', path: '/terms' },
     ],
   },
   {
@@ -212,17 +212,45 @@ const staticRoutes = [
     ],
   },
   {
-    path: '/contact',
-    title: 'Contact | CalPaycheck',
+    path: '/editorial-policy',
+    title: 'Editorial Policy & Methodology | CalPaycheck',
     description:
-      'Contact the CalPaycheck editorial team for updates, questions, or payroll table feedback.',
+      'How CalPaycheck verifies California paycheck formulas, cites IRS, SSA, FTB, EDD, and DIR sources, and handles corrections.',
+    heading: 'Editorial Policy & Methodology',
+    type: 'website',
+    priority: '0.5',
+    changefreq: 'yearly',
+    breadcrumbs: [
+      { name: 'California Paycheck Calculator', path: '/' },
+      { name: 'Editorial Policy', path: '/editorial-policy' },
+    ],
+  },
+  {
+    path: '/advertising-disclosure',
+    title: 'Advertising Disclosure | CalPaycheck',
+    description:
+      'How CalPaycheck stays free through Google AdSense advertising while keeping editorial guides and calculators independent.',
+    heading: 'Advertising Disclosure',
+    type: 'website',
+    priority: '0.4',
+    changefreq: 'yearly',
+    breadcrumbs: [
+      { name: 'California Paycheck Calculator', path: '/' },
+      { name: 'Advertising Disclosure', path: '/advertising-disclosure' },
+    ],
+  },
+  {
+    path: '/contact',
+    title: 'Contact Us | CalPaycheck',
+    description:
+      'Contact the CalPaycheck editorial team for updates, questions, privacy requests, or payroll table feedback.',
     heading: 'Contact CalPaycheck',
     type: 'website',
     priority: '0.5',
     changefreq: 'yearly',
     breadcrumbs: [
       { name: 'California Paycheck Calculator', path: '/' },
-      { name: 'Contact', path: '/contact' },
+      { name: 'Contact Us', path: '/contact' },
     ],
   },
 ];
@@ -272,7 +300,7 @@ function buildNavHtml() {
 }
 
 function buildFooterHtml() {
-  return `<footer class="ssr-footer"><a href="/about">About</a><a href="/privacy">Privacy Policy</a><a href="/cookie-policy">Cookie Policy</a><a href="/terms">Terms of Use</a><a href="/disclaimer">Tax Disclaimer</a><a href="/contact">Contact</a></footer>`;
+  return `<footer class="ssr-footer"><a href="/about">About Us</a><a href="/contact">Contact Us</a><a href="/privacy">Privacy Policy</a><a href="/cookie-policy">Cookie Policy</a><a href="/terms">Terms &amp; Conditions</a><a href="/disclaimer">Tax Disclaimer</a><a href="/editorial-policy">Editorial Policy</a><a href="/advertising-disclosure">Advertising Disclosure</a></footer>`;
 }
 
 function buildBodyContent(route) {

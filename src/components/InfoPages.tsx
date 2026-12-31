@@ -1,33 +1,69 @@
 import React, { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { Check, Copy, Mail, ShieldCheck, SlidersHorizontal } from 'lucide-react';
 import { AUTHORS } from '../data/authors';
 import { Breadcrumbs, handleSpaClick } from './Breadcrumbs';
 
+export type InfoPageType =
+  | 'about'
+  | 'privacy'
+  | 'terms'
+  | 'contact'
+  | 'disclaimer'
+  | 'cookie-policy'
+  | 'editorial-policy'
+  | 'advertising-disclosure';
+
 interface InfoPageProps {
-  page: 'about' | 'privacy' | 'terms' | 'contact' | 'disclaimer' | 'cookie-policy';
+  page: InfoPageType;
   onNavigate: (path: string) => void;
+  onOpenCookiePrefs?: () => void;
 }
 
-const PAGE_LABELS: Record<InfoPageProps['page'], string> = {
-  about: 'About',
+const PAGE_LABELS: Record<InfoPageType, string> = {
+  about: 'About Us',
   privacy: 'Privacy Policy',
-  terms: 'Terms of Use',
+  terms: 'Terms & Conditions',
   disclaimer: 'Tax Disclaimer',
   'cookie-policy': 'Cookie Policy',
-  contact: 'Contact',
+  'editorial-policy': 'Editorial Policy',
+  'advertising-disclosure': 'Advertising Disclosure',
+  contact: 'Contact Us',
 };
 
-export function InfoPages({ page, onNavigate }: InfoPageProps) {
+const CONTACT_EMAIL = 'hello@calpaycheck.online';
+const UPDATED_DATE = 'December 31, 2026';
+
+export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [topic, setTopic] = useState('General Question');
   const [message, setMessage] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const handleContact = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim() || !message.trim()) return;
-    setSubmitted(true);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   };
+
+  const mailtoHref = (() => {
+    const subject = `[CalPaycheck] ${topic}`;
+    const bodyLines = [
+      name.trim() ? `Name: ${name.trim()}` : null,
+      email.trim() ? `Reply email: ${email.trim()}` : null,
+      `Topic: ${topic}`,
+      '',
+      message.trim(),
+    ].filter((line): line is string => line !== null);
+    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+  })();
+
+  const linkClass =
+    'font-medium text-[#0f4c5c] dark:text-[#5eead4] underline decoration-[#0f4c5c]/40 dark:decoration-[#5eead4]/40 underline-offset-2 hover:decoration-current';
 
   return (
     <div className="max-w-3xl mx-auto px-5 pt-8">
@@ -39,28 +75,129 @@ export function InfoPages({ page, onNavigate }: InfoPageProps) {
         {page === 'about' && (
           <>
             <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
-              About calpaycheck.online
+              About calpaycheck.online · Updated {UPDATED_DATE}
             </p>
             <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
-              Independent California Paycheck Research
+              About CalPaycheck
             </h1>
-            <div className="space-y-4 text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
               <p>
-                CalPaycheck was built to give California workers, job seekers, and small-business
-                hiring managers a fast, accurate, and privacy-respecting way to estimate net
-                take-home pay without creating an account or handing over personal income data.
+                CalPaycheck (<strong>calpaycheck.online</strong>) is an independent California
+                paycheck calculator and payroll education site built for California employees, job
+                seekers, freelancers transitioning to W-2 roles, and small-business hiring managers.
+                Our mission is to make California take-home pay clear, transparent, and private—with
+                no account signup and no paywall.
               </p>
-              <p>
-                Every formula in our 2026 calculation engine is maintained directly from published
-                primary sources: IRS Revenue Procedure 2025-32 federal brackets and standard
-                deductions, the Social Security Administration 2026 wage base ($184,500), the
-                California Franchise Tax Board 2026 rate schedules (X, Y, and Z), and the California
-                EDD 2026 SDI rate (1.3% uncapped).
-              </p>
-              <p>
-                All calculations run locally in your browser. We never log or transmit the salaries,
-                hourly rates, or dependent details you type into the calculator.
-              </p>
+
+              <section className="space-y-2.5">
+                <h2 className="font-serif text-2xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  How our calculations stay accurate
+                </h2>
+                <p>
+                  Every rate and threshold inside our calculator and guides is checked against
+                  primary government publications rather than third-party summaries:
+                </p>
+                <ul className="list-disc list-inside space-y-1.5">
+                  <li>
+                    <a
+                      href="https://www.irs.gov/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      IRS
+                    </a>{' '}
+                    Revenue Procedure 2025-32 federal income tax brackets, standard deductions, and
+                    Publication 15-T withholding methods, plus 2027{' '}
+                    <a
+                      href="https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      401(k) contribution limits ($25,500)
+                    </a>
+                    .
+                  </li>
+                  <li>
+                    Social Security wage base thresholds ($184,500 in 2026;{' '}
+                    <a
+                      href="https://public-inspection.federalregister.gov/2026-21796.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      $192,300 in 2027
+                    </a>
+                    ).
+                  </li>
+                  <li>
+                    California Franchise Tax Board (FTB) Schedules X, Y, and Z, standard deductions,
+                    exemption credits, and HSA non-conformity rules.
+                  </li>
+                  <li>
+                    <a
+                      href="https://edd.ca.gov/en/Payroll_taxes/Rates_and_withholding"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      California EDD
+                    </a>{' '}
+                    SDI rates (1.3% uncapped in 2026; 1.4% starting January 1, 2027).
+                  </li>
+                  <li>
+                    <a
+                      href="https://dir.ca.gov/DIRNews/2026/2026-66.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      California DIR
+                    </a>{' '}
+                    statewide minimum wage and Labor Code § 510 overtime rules.
+                  </li>
+                </ul>
+              </section>
+
+              <section className="space-y-2.5">
+                <h2 className="font-serif text-2xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  Privacy-first by design
+                </h2>
+                <p>
+                  Every paycheck, overtime, and tax-bracket calculation runs 100% locally in your
+                  web browser. We never send, log, or store the salaries, hourly wages, or dependent
+                  counts you enter. Saved comparison snapshots stay exclusively on your own device.
+                </p>
+              </section>
+
+              <section className="space-y-2.5">
+                <h2 className="font-serif text-2xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  How CalPaycheck is funded
+                </h2>
+                <p>
+                  To keep every calculator and guide free, CalPaycheck is supported by display
+                  advertising such as Google AdSense. Advertisements never influence our tax
+                  formulas, salary breakdowns, or editorial guides. Learn more in our{' '}
+                  <a
+                    href="/advertising-disclosure"
+                    onClick={(e) => handleSpaClick(e, '/advertising-disclosure', onNavigate)}
+                    className={linkClass}
+                  >
+                    Advertising Disclosure
+                  </a>{' '}
+                  and{' '}
+                  <a
+                    href="/editorial-policy"
+                    onClick={(e) => handleSpaClick(e, '/editorial-policy', onNavigate)}
+                    className={linkClass}
+                  >
+                    Editorial Policy
+                  </a>
+                  .
+                </p>
+              </section>
+
               <section className="pt-4 border-t border-[#0f4c5c]/15 dark:border-white/10 space-y-4">
                 <h2 className="font-serif text-2xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
                   Editorial Team &amp; Contributors
@@ -90,14 +227,15 @@ export function InfoPages({ page, onNavigate }: InfoPageProps) {
                   ))}
                 </div>
               </section>
+
               <p className="pt-2">
-                Ready to run an estimate?{' '}
+                Questions or corrections?{' '}
                 <a
-                  href="/"
-                  onClick={(e) => handleSpaClick(e, '/', onNavigate)}
-                  className="text-[#0f4c5c] dark:text-[#5eead4] font-semibold hover:underline"
+                  href="/contact"
+                  onClick={(e) => handleSpaClick(e, '/contact', onNavigate)}
+                  className={linkClass}
                 >
-                  Return to the California Paycheck Calculator →
+                  Contact our editorial team →
                 </a>
               </p>
             </div>
@@ -107,47 +245,279 @@ export function InfoPages({ page, onNavigate }: InfoPageProps) {
         {page === 'privacy' && (
           <>
             <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
-              Last updated: December 21, 2026
+              Last updated: {UPDATED_DATE}
             </p>
             <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
               Privacy Policy
             </h1>
             <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
               <p>
-                At CalPaycheck (<strong>calpaycheck.online</strong>), your financial privacy
-                matters. All paycheck, overtime, and tax-bracket calculations execute strictly on
-                your device inside your web browser. We do not send or store your salary inputs on
-                our servers.
+                CalPaycheck (<strong>https://calpaycheck.online</strong>) respects your privacy.
+                This Privacy Policy explains what information is processed when you visit our site,
+                how advertising cookies work when enabled, and how you can exercise your privacy
+                rights under California law (CCPA/CPRA) and European/UK law (GDPR).
               </p>
+
               <section className="space-y-2">
                 <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
-                  Local storage
+                  1. Calculator inputs stay on your device
                 </h2>
                 <p>
-                  If you save comparison scenarios or select a theme preference, those settings are
-                  saved solely in your browser’s localStorage so they remain available on your next
-                  visit. You may clear them anytime via your browser settings.
+                  All paycheck, salary, hourly, overtime, and tax-bracket calculations run entirely
+                  in your browser using client-side JavaScript. We do not collect, transmit, store,
+                  or sell your income figures, filing status, 401(k) deferrals, or dependent details.
                 </p>
               </section>
+
               <section className="space-y-2">
                 <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
-                  Google AdSense &amp; advertising cookies
+                  2. Local browser storage (localStorage)
                 </h2>
                 <p>
-                  Third-party vendors, including Google, may use cookies to serve ads based on a
-                  user’s prior visits to this website or other websites. Google’s use of advertising
-                  cookies enables it and its partners to serve ads to users based on their visit to{' '}
-                  <strong>calpaycheck.online</strong> and/or other sites on the Internet. Users may
-                  opt out of personalized advertising by visiting Google Ads Settings.
+                  We use essential browser storage solely to remember your light/dark display theme,
+                  optional paycheck comparison snapshots you save, and your cookie consent choice.
+                  You can clear this data at any time through your browser settings.
                 </p>
               </section>
+
               <section className="space-y-2">
                 <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
-                  Contact regarding privacy
+                  3. Standard web server logs
                 </h2>
                 <p>
-                  Questions about this policy can be sent to{' '}
-                  <span className="font-mono text-sm">hello@calpaycheck.online</span>.
+                  Like most websites, our hosting provider automatically records standard technical
+                  request data (such as IP address, browser type, referring URL, date/time, and
+                  requested page path) for security, reliability, and abuse prevention. We do not
+                  combine these logs with calculator inputs.
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  4. Google AdSense &amp; third-party advertising cookies
+                </h2>
+                <p>
+                  CalPaycheck may use Google AdSense to display advertisements. Third-party vendors,
+                  including Google, use cookies to serve ads based on a user’s prior visits to this
+                  website or other websites. Google’s use of advertising cookies enables it and its
+                  partners to serve ads based on your visit to <strong>calpaycheck.online</strong>{' '}
+                  and/or other sites on the Internet.
+                </p>
+                <p>
+                  We use Google Consent Mode v2 so advertising cookies default to{' '}
+                  <strong>denied</strong> until you choose to accept them in our cookie banner. You
+                  can opt out of personalized advertising anytime through{' '}
+                  <a
+                    href="https://adssettings.google.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    Google Ads Settings
+                  </a>
+                  , review how Google uses data at{' '}
+                  <a
+                    href="https://policies.google.com/technologies/ads"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    Google Advertising Policies
+                  </a>
+                  , or opt out of participating third-party ad networks at{' '}
+                  <a
+                    href="https://optout.aboutads.info/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    aboutads.info
+                  </a>
+                  .
+                </p>
+                {onOpenCookiePrefs && (
+                  <button
+                    type="button"
+                    onClick={onOpenCookiePrefs}
+                    className="mt-1 inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg border border-[#0f4c5c]/25 dark:border-[#2dd4bf]/35 text-[#0f4c5c] dark:text-[#5eead4] hover:bg-[#0f4c5c]/8 dark:hover:bg-[#2dd4bf]/10 cursor-pointer"
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5" />
+                    Manage Cookie Preferences
+                  </button>
+                )}
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  5. California Privacy Rights (CCPA / CPRA)
+                </h2>
+                <p>
+                  California residents have the right to know what personal information is
+                  collected, request deletion of personal information we hold (if any, such as an
+                  email you send us), opt out of the “sale” or “sharing” of personal information for
+                  cross-context behavioral advertising (via Cookie Preferences above), and not be
+                  discriminated against for exercising these rights.
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  6. EEA &amp; UK Privacy Rights (GDPR)
+                </h2>
+                <p>
+                  If you visit from the European Economic Area, United Kingdom, or Switzerland,
+                  advertising cookies are only placed with your explicit consent. You may withdraw
+                  or change your consent anytime using the “Cookie Preferences” control in our
+                  footer, and you have the right to access, rectify, or erase any personal data you
+                  send us by email.
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  7. Children’s privacy (COPPA)
+                </h2>
+                <p>
+                  CalPaycheck is intended for working adults and general audiences aged 13 and
+                  older. We do not knowingly collect personal information from children under 13.
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  8. External links, policy updates &amp; contact
+                </h2>
+                <p>
+                  Our guides link to official government sources (such as IRS, SSA, FTB, EDD, and
+                  DIR). We are not responsible for the privacy practices of external websites. If we
+                  update this Privacy Policy, we will revise the “Last updated” date at the top of
+                  this page.
+                </p>
+                <p>
+                  For privacy inquiries or data requests, email{' '}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
+                    {CONTACT_EMAIL}
+                  </a>
+                  .
+                </p>
+              </section>
+            </div>
+          </>
+        )}
+
+        {page === 'cookie-policy' && (
+          <>
+            <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
+              Last updated: {UPDATED_DATE}
+            </p>
+            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
+              Cookie Policy
+            </h1>
+            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+              <p>
+                This Cookie Policy explains how <strong>calpaycheck.online</strong> uses local
+                browser storage and cookies, including how Google AdSense advertising cookies
+                operate when enabled and how you can control them at any time.
+              </p>
+
+              <section className="space-y-3">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  Storage &amp; cookies used on CalPaycheck
+                </h2>
+                <div className="rounded-xl border border-[#0f4c5c]/15 dark:border-white/12 overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="text-xs text-[#4a656e] dark:text-[#8faab3] border-b border-[#0f4c5c]/15 dark:border-white/10 bg-[#0f4c5c]/5 dark:bg-white/5">
+                        <th className="text-left font-semibold py-2.5 px-3.5">Name / Provider</th>
+                        <th className="text-left font-semibold py-2.5 px-3.5">Category</th>
+                        <th className="text-left font-semibold py-2.5 px-3.5">Purpose</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#0f4c5c]/10 dark:divide-white/8 text-xs sm:text-sm">
+                      <tr>
+                        <td className="py-2.5 px-3.5 font-mono text-xs">calpaycheck_theme_v1</td>
+                        <td className="py-2.5 px-3.5">Essential (localStorage)</td>
+                        <td className="py-2.5 px-3.5">Remembers Pacific Dark or Frost Light mode</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2.5 px-3.5 font-mono text-xs">calpaycheck_scenarios_v1</td>
+                        <td className="py-2.5 px-3.5">Essential (localStorage)</td>
+                        <td className="py-2.5 px-3.5">Stores up to 3 comparison snapshots locally</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2.5 px-3.5 font-mono text-xs">
+                          calpaycheck_cookie_consent_v1
+                        </td>
+                        <td className="py-2.5 px-3.5">Essential (localStorage)</td>
+                        <td className="py-2.5 px-3.5">Saves your cookie consent choice</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2.5 px-3.5">Google AdSense / DoubleClick</td>
+                        <td className="py-2.5 px-3.5">Advertising (optional)</td>
+                        <td className="py-2.5 px-3.5">
+                          Serves and measures ads when advertising consent is granted
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section className="space-y-2.5">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  How to manage or withdraw your consent
+                </h2>
+                <p>
+                  Advertising cookies remain turned off by default via Google Consent Mode v2 until
+                  you accept them. You can update your choice at any time using the button below or
+                  the “Cookie Preferences” link in the website footer.
+                </p>
+                {onOpenCookiePrefs && (
+                  <button
+                    type="button"
+                    onClick={onOpenCookiePrefs}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-lg bg-[#0f4c5c] text-white hover:bg-[#0a3642] dark:bg-[#2dd4bf] dark:text-[#041419] cursor-pointer"
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5" />
+                    Manage Cookie Preferences
+                  </button>
+                )}
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  Opt-out links &amp; browser controls
+                </h2>
+                <p>
+                  You can also block or delete cookies in Chrome, Safari, Firefox, or Edge settings,
+                  or manage personalized ads directly via{' '}
+                  <a
+                    href="https://adssettings.google.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    Google Ads Settings
+                  </a>
+                  ,{' '}
+                  <a
+                    href="https://optout.networkadvertising.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    Network Advertising Initiative
+                  </a>
+                  , and{' '}
+                  <a
+                    href="https://optout.aboutads.info/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    Digital Advertising Alliance
+                  </a>
+                  .
                 </p>
               </section>
             </div>
@@ -157,24 +527,88 @@ export function InfoPages({ page, onNavigate }: InfoPageProps) {
         {page === 'terms' && (
           <>
             <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
-              Last updated: December 21, 2026
+              Last updated: {UPDATED_DATE}
             </p>
             <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
-              Terms of Use &amp; Disclaimer
+              Terms &amp; Conditions
             </h1>
-            <div className="space-y-4 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
-              <p>
-                CalPaycheck provides informational paycheck, tax-bracket, and overtime estimates
-                only. Nothing published on <strong>calpaycheck.online</strong> constitutes legal,
-                accounting, payroll, or tax advice.
-              </p>
-              <p>
-                While we update our tax tables promptly whenever the IRS, Social Security
-                Administration, California Franchise Tax Board, or EDD issue new rates, actual
-                withholding on your paycheck depends on your employer’s payroll system, W-4 and DE 4
-                elections, bonus methods, and individual tax circumstances. Consult a licensed CPA
-                or qualified tax professional before making financial or filing decisions.
-              </p>
+            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  1. Acceptance of terms
+                </h2>
+                <p>
+                  By accessing or using <strong>calpaycheck.online</strong> (CalPaycheck), you agree
+                  to these Terms &amp; Conditions. If you do not agree with any part of these terms,
+                  please discontinue using the site.
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  2. Informational estimates only
+                </h2>
+                <p>
+                  CalPaycheck provides paycheck, overtime, tax-bracket, and salary-comparison
+                  estimates for general educational use only. Nothing on this site constitutes legal,
+                  accounting, tax, financial, or payroll advice. Always verify actual withholding
+                  and tax filings with your employer’s payroll department, the IRS, the California
+                  FTB/EDD, or a licensed CPA.
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  3. Intellectual property &amp; acceptable use
+                </h2>
+                <p>
+                  The site’s design, written guides, tables, and original code are owned by
+                  CalPaycheck and protected by applicable copyright laws. You may use the
+                  calculators for personal or internal workplace planning and quote short excerpts
+                  with attribution and a link back to calpaycheck.online. You may not scrape,
+                  republish full articles without permission, disrupt service availability, or
+                  attempt unauthorized access.
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  4. Third-party links &amp; advertisements
+                </h2>
+                <p>
+                  Our pages link to government publications and may display third-party
+                  advertisements such as Google AdSense. We do not endorse and are not responsible
+                  for the content, offers, or privacy practices of external websites or advertisers.
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  5. Disclaimer of warranties &amp; limitation of liability
+                </h2>
+                <p>
+                  CalPaycheck is provided on an “as is” and “as available” basis without warranties
+                  of any kind, express or implied, including accuracy, completeness, or fitness for
+                  a particular purpose. To the fullest extent permitted by law, CalPaycheck shall not
+                  be liable for any direct, indirect, incidental, or consequential damages arising
+                  from your use of the calculators, articles, or estimates.
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  6. Governing law &amp; updates
+                </h2>
+                <p>
+                  These terms are governed by the laws of the State of California, United States,
+                  without regard to conflict-of-law principles. We may revise these Terms &amp;
+                  Conditions at any time by updating this page. Questions can be sent to{' '}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
+                    {CONTACT_EMAIL}
+                  </a>
+                  .
+                </p>
+              </section>
             </div>
           </>
         )}
@@ -182,74 +616,223 @@ export function InfoPages({ page, onNavigate }: InfoPageProps) {
         {page === 'disclaimer' && (
           <>
             <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
-              Last updated: December 21, 2026
+              Last updated: {UPDATED_DATE}
             </p>
             <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
               Tax &amp; Editorial Disclaimer
             </h1>
-            <div className="space-y-4 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
               <p>
-                All tools, tables, salary breakdowns, and blog articles on{' '}
+                All tools, tables, salary breakdowns, and articles on{' '}
                 <strong>calpaycheck.online</strong> are provided strictly for general educational
-                and informational purposes. CalPaycheck is not a CPA firm, law firm, financial
-                advisor, or payroll processor, and is not affiliated with the IRS, Social Security
-                Administration, California Franchise Tax Board (FTB), or Employment Development
-                Department (EDD).
+                and informational purposes.
               </p>
-              <p>
-                While our 2026 California Paycheck Calculator models published federal and state
-                rate schedules closely, individual results vary based on W-4/DE 4 elections,
-                mid-year hires, bonus supplemental withholding, garnishments, and employer-specific
-                benefit coding. Always verify final paystub and tax-return figures with your HR
-                department or a licensed tax advisor.
-              </p>
-              <p>
-                This site may display third-party advertising (such as Google AdSense) to keep all
-                calculator tools free. Advertisements do not constitute editorial endorsements.
-              </p>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  No tax, legal, or financial advice
+                </h2>
+                <p>
+                  CalPaycheck is not a CPA firm, law firm, financial advisor, or payroll processor.
+                  You should not rely on this site as a substitute for advice from a qualified
+                  professional familiar with your individual tax situation.
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  Not affiliated with government agencies
+                </h2>
+                <p>
+                  CalPaycheck is an independent website and is not endorsed by, sponsored by, or
+                  affiliated with the Internal Revenue Service (IRS), Social Security Administration
+                  (SSA), California Franchise Tax Board (FTB), California Employment Development
+                  Department (EDD), or California Department of Industrial Relations (DIR).
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  Why your real paystub may differ
+                </h2>
+                <p>
+                  Our calculators model published federal and California rate schedules closely,
+                  but real paychecks vary based on exact W-4 and DE 4 elections, mid-year job
+                  changes, supplemental bonus withholding, imputed income, garnishments, and local
+                  city minimum wage rules. Always confirm official figures with HR or a licensed
+                  tax advisor.
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  Advertising disclosure
+                </h2>
+                <p>
+                  This website may display third-party advertisements (such as Google AdSense) to
+                  keep our tools free. Ads are clearly labeled and do not constitute endorsements.
+                  Read our full{' '}
+                  <a
+                    href="/advertising-disclosure"
+                    onClick={(e) => handleSpaClick(e, '/advertising-disclosure', onNavigate)}
+                    className={linkClass}
+                  >
+                    Advertising Disclosure
+                  </a>
+                  .
+                </p>
+              </section>
             </div>
           </>
         )}
 
-        {page === 'cookie-policy' && (
+        {page === 'editorial-policy' && (
           <>
             <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
-              Last updated: December 21, 2026
+              Last updated: {UPDATED_DATE}
             </p>
             <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
-              Cookie Policy
+              Editorial Policy &amp; Methodology
             </h1>
-            <div className="space-y-4 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
               <p>
-                This Cookie Policy explains how <strong>calpaycheck.online</strong> uses cookies
-                and browser storage technologies to deliver our free California Paycheck Calculator
-                and keep it supported by advertising.
+                Because paycheck and tax information directly affects personal finances, CalPaycheck
+                follows strict sourcing, review, and labeling standards across every tool and blog
+                guide published on <strong>calpaycheck.online</strong>.
               </p>
+
               <section className="space-y-2">
                 <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
-                  Essential browser storage
+                  Primary government sources only
                 </h2>
                 <p>
-                  We use local browser storage (localStorage) solely to remember your display theme
-                  (Pacific Dark or Frost Light) and any paycheck comparison snapshots you choose to
-                  save. Salary values never leave your device.
+                  Every tax bracket, deduction, SDI percentage, Social Security wage base, 401(k)
+                  limit, and minimum wage cited on CalPaycheck is verified against official
+                  publications from the IRS, Social Security Administration, Federal Register,
+                  California FTB, California EDD, and California DIR—and linked directly inside
+                  our guides so readers can verify every number themselves.
                 </p>
               </section>
+
               <section className="space-y-2">
                 <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
-                  Third-party advertising cookies (Google AdSense)
+                  Clear tax-year labeling &amp; updates
                 </h2>
                 <p>
-                  When Google AdSense serves ads on CalPaycheck, Google and its partners may place
-                  or read cookies (including the DoubleClick/advertising cookie) or use web beacons
-                  to serve ads based on your prior visits to this site and other websites.
+                  We label the exact tax year on every page, table, and calculator example (for
+                  instance, distinguishing 2026 rates such as 1.3% SDI and $16.90 minimum wage from
+                  2027 updates such as 1.4% SDI and $17.40 minimum wage). When agencies publish
+                  mid-year notices or annual adjustments, we update the affected guides and revise
+                  their “Updated” date.
                 </p>
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  Editorial independence
+                </h2>
                 <p>
-                  California residents (under CCPA/CPRA) and global visitors may manage or opt out
-                  of personalized advertising anytime via{' '}
-                  <span className="font-mono text-sm">adssettings.google.com</span> or your
-                  browser’s cookie settings.
+                  Advertising never determines what we write or how our formulas work. We do not
+                  accept payment to alter tax guides, promote payroll vendors, or publish sponsored
+                  rankings.
                 </p>
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  Corrections &amp; reader feedback
+                </h2>
+                <p>
+                  If you spot an outdated city wage floor, broken link, or calculation discrepancy,
+                  please report it via{' '}
+                  <a
+                    href="/contact"
+                    onClick={(e) => handleSpaClick(e, '/contact', onNavigate)}
+                    className={linkClass}
+                  >
+                    our Contact page
+                  </a>{' '}
+                  or email{' '}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
+                    {CONTACT_EMAIL}
+                  </a>
+                  . Verified errors are corrected promptly.
+                </p>
+              </section>
+            </div>
+          </>
+        )}
+
+        {page === 'advertising-disclosure' && (
+          <>
+            <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
+              Last updated: {UPDATED_DATE}
+            </p>
+            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
+              Advertising Disclosure
+            </h1>
+            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+              <p>
+                CalPaycheck is free for everyone to use. To cover hosting, research, and ongoing
+                tax-table maintenance on <strong>calpaycheck.online</strong>, we may display
+                third-party advertising served through Google AdSense.
+              </p>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  Clear separation between ads and content
+                </h2>
+                <p>
+                  All advertisements are clearly labeled with an “Advertisement” heading and kept
+                  visually distinct from calculator controls, buttons, and editorial text so
+                  visitors never confuse an ad with navigation or a tax recommendation.
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  No endorsement or editorial bias
+                </h2>
+                <p>
+                  Display ads are selected automatically by Google’s ad systems—not by CalPaycheck
+                  editors. The appearance of an ad does not constitute an endorsement, warranty, or
+                  recommendation of any financial product, tax software, or service.
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  Your ad privacy controls
+                </h2>
+                <p>
+                  Learn how advertising cookies work in our{' '}
+                  <a
+                    href="/cookie-policy"
+                    onClick={(e) => handleSpaClick(e, '/cookie-policy', onNavigate)}
+                    className={linkClass}
+                  >
+                    Cookie Policy
+                  </a>{' '}
+                  and{' '}
+                  <a
+                    href="/privacy"
+                    onClick={(e) => handleSpaClick(e, '/privacy', onNavigate)}
+                    className={linkClass}
+                  >
+                    Privacy Policy
+                  </a>
+                  , or update your consent choice anytime below.
+                </p>
+                {onOpenCookiePrefs && (
+                  <button
+                    type="button"
+                    onClick={onOpenCookiePrefs}
+                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg border border-[#0f4c5c]/25 dark:border-[#2dd4bf]/35 text-[#0f4c5c] dark:text-[#5eead4] hover:bg-[#0f4c5c]/8 dark:hover:bg-[#2dd4bf]/10 cursor-pointer"
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5" />
+                    Manage Cookie Preferences
+                  </button>
+                )}
               </section>
             </div>
           </>
@@ -262,90 +845,125 @@ export function InfoPages({ page, onNavigate }: InfoPageProps) {
               Contact CalPaycheck
             </h1>
             <p className="text-base text-[#2c4a54] dark:text-[#a8c3cb] leading-relaxed">
-              Spotted a local city minimum wage update, have a question about a guide, or want to
-              report a calculation discrepancy? Reach us at{' '}
-              <span className="font-mono text-sm font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
-                hello@calpaycheck.online
-              </span>{' '}
-              or leave a note below.
+              Spotted a local city minimum wage update, have a question about a guide, want to send
+              a privacy request, or report a calculation discrepancy? Our editorial team responds
+              within <strong>1–2 business days</strong>.
             </p>
 
-            {submitted ? (
-              <div className="bg-[#2dd4bf]/12 border border-[#2dd4bf]/30 rounded-xl p-6 flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[#0f4c5c] dark:text-[#2dd4bf] shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-semibold text-sm text-[#0c222b] dark:text-[#f4fbfc]">
-                    Thank you—your draft message is ready.
-                  </p>
-                  <p className="text-xs text-[#2c4a54] dark:text-[#cbe0e4] mt-1">
-                    Because this calculator runs purely in your browser without a backend mail
-                    server, please email <span className="font-mono">hello@calpaycheck.online</span>{' '}
-                    directly so our editorial team receives it.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setName('');
-                      setEmail('');
-                      setMessage('');
-                    }}
-                    className="mt-3 text-xs font-semibold text-[#0f4c5c] dark:text-[#5eead4] underline cursor-pointer"
+            <div className="rounded-xl border border-[#0f4c5c]/15 dark:border-white/12 bg-white/40 dark:bg-white/5 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#0f4c5c]/10 dark:bg-[#2dd4bf]/15 text-[#0f4c5c] dark:text-[#5eead4] shrink-0">
+                  <Mail className="w-4 h-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs text-[#4a656e] dark:text-[#8faab3]">Direct editorial email</p>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="font-mono text-sm font-semibold text-[#0c222b] dark:text-[#f4fbfc] hover:underline break-all"
                   >
-                    Send another note
-                  </button>
+                    {CONTACT_EMAIL}
+                  </a>
                 </div>
               </div>
-            ) : (
-              <form onSubmit={handleContact} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="c-name" className="block text-xs font-semibold mb-1.5">
-                      Name (optional)
-                    </label>
-                    <input
-                      id="c-name"
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="w-full px-3 py-2 text-sm rounded-lg glass-input"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="c-email" className="block text-xs font-semibold mb-1.5">
-                      Email address
-                    </label>
-                    <input
-                      id="c-email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-3 py-2 text-sm rounded-lg glass-input"
-                    />
-                  </div>
-                </div>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border border-[#0f4c5c]/20 dark:border-white/15 text-[#0c222b] dark:text-[#eef6f7] hover:bg-[#0f4c5c]/8 dark:hover:bg-white/10 cursor-pointer shrink-0"
+              >
+                {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? 'Copied' : 'Copy email'}
+              </button>
+            </div>
+
+            <div className="rounded-xl border border-[#f59e0b]/30 bg-[#f59e0b]/10 p-3.5 text-xs text-[#2c4a54] dark:text-[#d8e8ec] flex items-start gap-2.5">
+              <ShieldCheck className="w-4 h-4 text-[#b45309] dark:text-[#fbbf24] shrink-0 mt-0.5" />
+              <p>
+                <strong>Privacy reminder:</strong> Please do not send Social Security numbers, bank
+                account numbers, W-2 forms, or tax returns by email.
+              </p>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!message.trim()) return;
+                window.location.href = mailtoHref;
+              }}
+              className="space-y-4 pt-1"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="c-msg" className="block text-xs font-semibold mb-1.5">
-                    Message
+                  <label htmlFor="c-name" className="block text-xs font-semibold mb-1.5">
+                    Name (optional)
                   </label>
-                  <textarea
-                    id="c-msg"
-                    rows={4}
-                    required
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
+                  <input
+                    id="c-name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your name"
                     className="w-full px-3 py-2 text-sm rounded-lg glass-input"
                   />
                 </div>
+                <div>
+                  <label htmlFor="c-email" className="block text-xs font-semibold mb-1.5">
+                    Reply email
+                  </label>
+                  <input
+                    id="c-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="w-full px-3 py-2 text-sm rounded-lg glass-input"
+                  />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="c-topic" className="block text-xs font-semibold mb-1.5">
+                  Topic
+                </label>
+                <select
+                  id="c-topic"
+                  value={topic}
+                  onChange={(e) => setTopic(e.target.value)}
+                  className="w-full px-3 py-2 text-sm rounded-lg glass-input"
+                >
+                  <option>General Question</option>
+                  <option>Tax Rate or Calculation Correction</option>
+                  <option>Local Minimum Wage Update</option>
+                  <option>Privacy or Cookie Request</option>
+                  <option>Advertising / Partnership</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="c-msg" className="block text-xs font-semibold mb-1.5">
+                  Message
+                </label>
+                <textarea
+                  id="c-msg"
+                  rows={4}
+                  required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="How can our team help?"
+                  className="w-full px-3 py-2 text-sm rounded-lg glass-input"
+                />
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="submit"
-                  className="px-5 py-2.5 text-sm font-semibold rounded-lg bg-[#0f4c5c] text-white hover:bg-[#0a3642] dark:bg-[#2dd4bf] dark:text-[#041419] cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg bg-[#0f4c5c] text-white hover:bg-[#0a3642] dark:bg-[#2dd4bf] dark:text-[#041419] cursor-pointer"
                 >
-                  Submit Inquiry
+                  <Mail className="w-4 h-4" />
+                  Open in Email App
                 </button>
-              </form>
-            )}
+                <span className="text-xs text-[#4a656e] dark:text-[#8faab3]">
+                  Pre-fills your message to {CONTACT_EMAIL}
+                </span>
+              </div>
+            </form>
           </>
         )}
       </div>

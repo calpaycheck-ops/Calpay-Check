@@ -8,6 +8,7 @@ export interface LayoutProps {
   onCompareClick: () => void;
   dark: boolean;
   onToggleTheme: () => void;
+  onOpenCookiePrefs?: () => void;
   savedCount: number;
   children: React.ReactNode;
 }
@@ -26,6 +27,7 @@ export function Layout({
   onCompareClick,
   dark,
   onToggleTheme,
+  onOpenCookiePrefs,
   savedCount,
   children,
 }: LayoutProps) {
@@ -334,7 +336,12 @@ export function Layout({
               <ul className="space-y-2 text-sm text-[#38545e] dark:text-[#9cb6bf]">
                 <li>
                   <a href="/about" onClick={(e) => handleLink(e, '/about')} className="hover:text-[#0f4c5c] dark:hover:text-[#5eead4]">
-                    About
+                    About Us
+                  </a>
+                </li>
+                <li>
+                  <a href="/contact" onClick={(e) => handleLink(e, '/contact')} className="hover:text-[#0f4c5c] dark:hover:text-[#5eead4]">
+                    Contact Us
                   </a>
                 </li>
                 <li>
@@ -343,8 +350,13 @@ export function Layout({
                   </a>
                 </li>
                 <li>
+                  <a href="/cookie-policy" onClick={(e) => handleLink(e, '/cookie-policy')} className="hover:text-[#0f4c5c] dark:hover:text-[#5eead4]">
+                    Cookie Policy
+                  </a>
+                </li>
+                <li>
                   <a href="/terms" onClick={(e) => handleLink(e, '/terms')} className="hover:text-[#0f4c5c] dark:hover:text-[#5eead4]">
-                    Terms of Use
+                    Terms &amp; Conditions
                   </a>
                 </li>
                 <li>
@@ -353,15 +365,26 @@ export function Layout({
                   </a>
                 </li>
                 <li>
-                  <a href="/cookie-policy" onClick={(e) => handleLink(e, '/cookie-policy')} className="hover:text-[#0f4c5c] dark:hover:text-[#5eead4]">
-                    Cookie Policy
+                  <a href="/editorial-policy" onClick={(e) => handleLink(e, '/editorial-policy')} className="hover:text-[#0f4c5c] dark:hover:text-[#5eead4]">
+                    Editorial Policy
                   </a>
                 </li>
                 <li>
-                  <a href="/contact" onClick={(e) => handleLink(e, '/contact')} className="hover:text-[#0f4c5c] dark:hover:text-[#5eead4]">
-                    Contact
+                  <a href="/advertising-disclosure" onClick={(e) => handleLink(e, '/advertising-disclosure')} className="hover:text-[#0f4c5c] dark:hover:text-[#5eead4]">
+                    Advertising Disclosure
                   </a>
                 </li>
+                {onOpenCookiePrefs && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={onOpenCookiePrefs}
+                      className="text-left hover:text-[#0f4c5c] dark:hover:text-[#5eead4] cursor-pointer"
+                    >
+                      Cookie Preferences
+                    </button>
+                  </li>
+                )}
               </ul>
             </div>
           </div>

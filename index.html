@@ -10,6 +10,26 @@
           document.documentElement.classList.add('light');
         }
       } catch (e) {}
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500
+      });
+      try {
+        var c = JSON.parse(localStorage.getItem('calpaycheck_cookie_consent_v1') || 'null');
+        if (c && c.advertising === true) {
+          gtag('consent', 'update', {
+            ad_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted',
+            analytics_storage: 'granted'
+          });
+        }
+      } catch (e) {}
     </script>
     <title>California Paycheck Calculator (2026) | CalPaycheck</title>
     <meta
@@ -61,7 +81,8 @@
       rel="stylesheet"
     />
 
-    <!-- Google AdSense Snippet Slot: Paste your approved AdSense <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script> right below once approved -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2709872810064591"
+         crossorigin="anonymous"></script>
 
     <!-- Structured Data: Organization -->
     <script type="application/ld+json">

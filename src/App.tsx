@@ -19,7 +19,8 @@ import { SalariesView } from './components/SalariesView';
 import { TaxBracketsView } from './components/TaxBracketsView';
 import { OvertimeView } from './components/OvertimeView';
 import { BlogView } from './components/BlogView';
-import { InfoPages } from './components/InfoPages';
+import { InfoPages, InfoPageType } from './components/InfoPages';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { handleSpaClick } from './components/Breadcrumbs';
 
 const SCENARIOS_KEY = 'calpaycheck_scenarios_v1';
@@ -112,6 +113,7 @@ export default function App() {
   const [input, setInput] = useState<PaycheckInput>(DEFAULT_INPUT);
   const [scenarios, setScenarios] = useState<SavedScenario[]>(() => loadScenarios());
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [cookiePrefsOpen, setCookiePrefsOpen] = useState(false);
   const [dark, setDark] = useState<boolean>(() => loadTheme());
 
   // Clean up pre-rendered SSR inline styles once React mounts cleanly
@@ -333,13 +335,13 @@ export default function App() {
       });
     } else if (path === '/terms') {
       applySeo({
-        title: 'Terms of Use | CalPaycheck',
+        title: 'Terms & Conditions | CalPaycheck',
         description:
-          'Terms of use and tax estimation disclaimer for CalPaycheck (calpaycheck.online).',
+          'Terms and conditions and tax estimation disclaimer for CalPaycheck (calpaycheck.online).',
         path: '/terms',
         jsonLd: makeBreadcrumb([
           { name: 'California Paycheck Calculator', path: '/' },
-          { name: 'Terms of Use', path: '/terms' },
+          { name: 'Terms & Conditions', path: '/terms' },
         ]),
       });
     } else if (path === '/disclaimer') {
@@ -364,15 +366,37 @@ export default function App() {
           { name: 'Cookie Policy', path: '/cookie-policy' },
         ]),
       });
+    } else if (path === '/editorial-policy') {
+      applySeo({
+        title: 'Editorial Policy & Methodology | CalPaycheck',
+        description:
+          'How CalPaycheck verifies California paycheck formulas, cites IRS, SSA, FTB, EDD, and DIR sources, and handles corrections.',
+        path: '/editorial-policy',
+        jsonLd: makeBreadcrumb([
+          { name: 'California Paycheck Calculator', path: '/' },
+          { name: 'Editorial Policy', path: '/editorial-policy' },
+        ]),
+      });
+    } else if (path === '/advertising-disclosure') {
+      applySeo({
+        title: 'Advertising Disclosure | CalPaycheck',
+        description:
+          'How CalPaycheck stays free through Google AdSense advertising while keeping editorial guides and calculators independent.',
+        path: '/advertising-disclosure',
+        jsonLd: makeBreadcrumb([
+          { name: 'California Paycheck Calculator', path: '/' },
+          { name: 'Advertising Disclosure', path: '/advertising-disclosure' },
+        ]),
+      });
     } else if (path === '/contact') {
       applySeo({
-        title: 'Contact | CalPaycheck',
+        title: 'Contact Us | CalPaycheck',
         description:
-          'Contact the CalPaycheck editorial team for updates, questions, or payroll table feedback.',
+          'Contact the CalPaycheck editorial team for updates, questions, privacy requests, or payroll table feedback.',
         path: '/contact',
         jsonLd: makeBreadcrumb([
           { name: 'California Paycheck Calculator', path: '/' },
-          { name: 'Contact', path: '/contact' },
+          { name: 'Contact Us', path: '/contact' },
         ]),
       });
     } else {
@@ -520,20 +544,15 @@ export default function App() {
       path === '/terms' ||
       path === '/disclaimer' ||
       path === '/cookie-policy' ||
+      path === '/editorial-policy' ||
+      path === '/advertising-disclosure' ||
       path === '/contact'
     ) {
       return (
         <InfoPages
-          page={
-            path.slice(1) as
-              | 'about'
-              | 'privacy'
-              | 'terms'
-              | 'disclaimer'
-              | 'cookie-policy'
-              | 'contact'
-          }
+          page={path.slice(1) as InfoPageType}
           onNavigate={navigate}
+          onOpenCookiePrefs={() => setCookiePrefsOpen(true)}
         />
       );
     }
@@ -548,6 +567,7 @@ export default function App() {
         onCompareClick={() => setDrawerOpen(true)}
         dark={dark}
         onToggleTheme={() => setDark((prev) => !prev)}
+        onOpenCookiePrefs={() => setCookiePrefsOpen(true)}
         savedCount={scenarios.length}
       >
         {renderRoute()}
@@ -562,6 +582,11 @@ export default function App() {
             setInput(next);
             navigate('/');
           }}
+        />
+        <CookieConsentBanner
+          forceOpen={cookiePrefsOpen}
+          onCloseForceOpen={() => setCookiePrefsOpen(false)}
+          onNavigate={navigate}
         />
       </Layout>
     </ErrorBoundary>
