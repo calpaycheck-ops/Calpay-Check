@@ -41,13 +41,13 @@ export function TaxBracketsView({ onNavigate }: TaxBracketsViewProps) {
           onNavigate={onNavigate}
         />
         <header className="max-w-3xl">
-        <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4] mb-2">
+        <p className="text-xs font-medium text-[#4338CA] dark:text-[#C4B5FD] mb-2">
           IRS Rev. Proc. 2025-32 &amp; CA FTB Schedules X/Y/Z
         </p>
-        <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
+        <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[#0F1435] dark:text-[#F8FAFC]">
           2026 California &amp; Federal Tax Brackets
         </h1>
-        <p className="mt-3 text-base text-[#2c4a54] dark:text-[#a8c3cb] leading-relaxed">
+        <p className="mt-3 text-base text-[#3A426E] dark:text-[#CBD5E1] leading-relaxed">
           Explore exact 2026 marginal income tax brackets, standard deductions, exemption credits,
           and payroll tax limits. Drag the income slider below to see how your dollars fill each
           bracket.
@@ -58,16 +58,16 @@ export function TaxBracketsView({ onNavigate }: TaxBracketsViewProps) {
       <section className="glass-panel rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+            <h2 className="font-serif text-2xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
               Interactive Bracket Fill Explorer
             </h2>
-            <p className="text-xs text-[#38545e] dark:text-[#9cb6bf] mt-1">
+            <p className="text-xs text-[#47507A] dark:text-[#A5B4D4] mt-1">
               Gross annual income:{' '}
-              <span className="font-mono font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+              <span className="font-mono font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                 {fmtMoney0(sampleIncome)}
               </span>{' '}
               · Effective rate:{' '}
-              <span className="font-mono font-semibold text-[#0f4c5c] dark:text-[#2dd4bf]">
+              <span className="font-mono font-semibold text-[#4338CA] dark:text-[#8B5CF6]">
                 {fmtPct(result.effectiveRate)}
               </span>
             </p>
@@ -80,8 +80,8 @@ export function TaxBracketsView({ onNavigate }: TaxBracketsViewProps) {
                 onClick={() => setStatus(st)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                   status === st
-                    ? 'bg-[#0f4c5c] text-white dark:bg-[#2dd4bf] dark:text-[#041419]'
-                    : 'text-[#38545e] dark:text-[#9cb6bf]'
+                    ? 'bg-[#4338CA] text-white dark:bg-[#8B5CF6] dark:text-[#F8FAFC]'
+                    : 'text-[#47507A] dark:text-[#A5B4D4]'
                 }`}
               >
                 {STATUS_LABELS[st].split(' ')[0]}
@@ -101,7 +101,7 @@ export function TaxBracketsView({ onNavigate }: TaxBracketsViewProps) {
             aria-label="Sample gross annual income"
             className="journal-slider"
           />
-          <div className="flex justify-between text-[11px] font-mono text-[#4a656e] dark:text-[#84a2ab] mt-1.5">
+          <div className="flex justify-between text-[11px] font-mono text-[#5B6489] dark:text-[#8E9DC0] mt-1.5">
             <span>$20k</span>
             <span>$150k</span>
             <span>$300k</span>
@@ -115,13 +115,13 @@ export function TaxBracketsView({ onNavigate }: TaxBracketsViewProps) {
             title={`Federal 2026 (${STATUS_LABELS[status]})`}
             taxableIncome={result.fedTaxable}
             slices={result.fedSlices}
-            accentColor="#38bdf8"
+            accentColor="#818CF8"
           />
           <BracketVisualizer
             title={`California 2026 (${STATUS_LABELS[status]})`}
             taxableIncome={result.caTaxable}
             slices={result.caSlices}
-            accentColor="#f59e0b"
+            accentColor="#A78BFA"
           />
         </div>
       </section>
@@ -131,10 +131,10 @@ export function TaxBracketsView({ onNavigate }: TaxBracketsViewProps) {
       <ScrollReveal>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div>
-            <h2 className="font-serif text-2xl font-semibold mb-2 text-[#0c222b] dark:text-[#f4fbfc]">
+            <h2 className="font-serif text-2xl font-semibold mb-2 text-[#0F1435] dark:text-[#F8FAFC]">
               California income tax rates (2026)
             </h2>
-            <p className="text-xs text-[#38545e] dark:text-[#9cb6bf] mb-4">
+            <p className="text-xs text-[#47507A] dark:text-[#A5B4D4] mb-4">
               Standard deduction: {fmtMoney0(TAX_2026.ca.std[status])} · Personal exemption credit:{' '}
               {fmtMoney0(TAX_2026.ca.exemption[status])} · Plus 1% Mental Health Services Tax over
               $1,000,000.
@@ -142,20 +142,20 @@ export function TaxBracketsView({ onNavigate }: TaxBracketsViewProps) {
             <div className="glass-panel rounded-2xl overflow-hidden">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-xs text-[#4a656e] dark:text-[#84a2ab] border-b border-[#0f4c5c]/15 dark:border-white/10 bg-[#0f4c5c]/5 dark:bg-white/5">
+                  <tr className="text-xs text-[#5B6489] dark:text-[#8E9DC0] border-b border-[#4338CA]/15 dark:border-white/10 bg-[#4338CA]/5 dark:bg-white/5">
                     <th className="text-left font-semibold py-3 px-4">Rate</th>
                     <th className="text-right font-semibold py-3 px-4">
                       Taxable income ({STATUS_LABELS[status]})
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#0f4c5c]/10 dark:divide-white/8">
+                <tbody className="divide-y divide-[#4338CA]/10 dark:divide-white/8">
                   {caRows.map((row, idx) => (
                     <tr key={idx}>
-                      <td className="py-2.5 px-4 font-mono font-semibold tabular-nums text-[#b45309] dark:text-[#fbbf24]">
+                      <td className="py-2.5 px-4 font-mono font-semibold tabular-nums text-[#6D28D9] dark:text-[#C4B5FD]">
                         {fmtPct(row.rate, 1)}
                       </td>
-                      <td className="py-2.5 px-4 text-right font-mono tabular-nums text-[#223c45] dark:text-[#d1e5e8]">
+                      <td className="py-2.5 px-4 text-right font-mono tabular-nums text-[#2A315A] dark:text-[#E2E8F8]">
                         {formatRange(idx === 0 ? 0 : caRows[idx - 1].cap, row.cap)}
                       </td>
                     </tr>
@@ -166,30 +166,30 @@ export function TaxBracketsView({ onNavigate }: TaxBracketsViewProps) {
           </div>
 
           <div>
-            <h2 className="font-serif text-2xl font-semibold mb-2 text-[#0c222b] dark:text-[#f4fbfc]">
+            <h2 className="font-serif text-2xl font-semibold mb-2 text-[#0F1435] dark:text-[#F8FAFC]">
               Federal income tax rates (2026)
             </h2>
-            <p className="text-xs text-[#38545e] dark:text-[#9cb6bf] mb-4">
+            <p className="text-xs text-[#47507A] dark:text-[#A5B4D4] mb-4">
               Standard deduction: {fmtMoney0(TAX_2026.fed.std[status])} · Child tax credit: $2,200 ·
               Other dependent credit: $500.
             </p>
             <div className="glass-panel rounded-2xl overflow-hidden">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-xs text-[#4a656e] dark:text-[#84a2ab] border-b border-[#0f4c5c]/15 dark:border-white/10 bg-[#0f4c5c]/5 dark:bg-white/5">
+                  <tr className="text-xs text-[#5B6489] dark:text-[#8E9DC0] border-b border-[#4338CA]/15 dark:border-white/10 bg-[#4338CA]/5 dark:bg-white/5">
                     <th className="text-left font-semibold py-3 px-4">Rate</th>
                     <th className="text-right font-semibold py-3 px-4">
                       Taxable income ({STATUS_LABELS[status]})
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#0f4c5c]/10 dark:divide-white/8">
+                <tbody className="divide-y divide-[#4338CA]/10 dark:divide-white/8">
                   {fedRows.map((row, idx) => (
                     <tr key={idx}>
-                      <td className="py-2.5 px-4 font-mono font-semibold tabular-nums text-[#0369a1] dark:text-[#38bdf8]">
+                      <td className="py-2.5 px-4 font-mono font-semibold tabular-nums text-[#4338CA] dark:text-[#818CF8]">
                         {fmtPct(row.rate, 1)}
                       </td>
-                      <td className="py-2.5 px-4 text-right font-mono tabular-nums text-[#223c45] dark:text-[#d1e5e8]">
+                      <td className="py-2.5 px-4 text-right font-mono tabular-nums text-[#2A315A] dark:text-[#E2E8F8]">
                         {formatRange(idx === 0 ? 0 : fedRows[idx - 1].cap, row.cap)}
                       </td>
                     </tr>
@@ -210,27 +210,27 @@ export function TaxBracketsView({ onNavigate }: TaxBracketsViewProps) {
             { label: '401(k) Deferral Limit', value: '$24,500', note: 'Before age 50+ catch-up' },
           ].map((item) => (
             <div key={item.label} className="glass-panel rounded-xl p-5">
-              <span className="text-xs font-medium text-[#38545e] dark:text-[#9cb6bf]">
+              <span className="text-xs font-medium text-[#47507A] dark:text-[#A5B4D4]">
                 {item.label}
               </span>
-              <div className="font-mono text-2xl font-semibold tabular-nums mt-1 text-[#0c222b] dark:text-[#f4fbfc]">
+              <div className="font-mono text-2xl font-semibold tabular-nums mt-1 text-[#0F1435] dark:text-[#F8FAFC]">
                 {item.value}
               </div>
-              <p className="text-xs text-[#4a656e] dark:text-[#84a2ab] mt-1">{item.note}</p>
+              <p className="text-xs text-[#5B6489] dark:text-[#8E9DC0] mt-1">{item.note}</p>
             </div>
           ))}
         </section>
       </ScrollReveal>
 
       <div className="glass-panel rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 text-sm">
-        <p className="text-[#2c4a54] dark:text-[#cbe0e4]">
+        <p className="text-[#3A426E] dark:text-[#CBD5E1]">
           Want to see these brackets applied to your exact paycheck?
         </p>
         <div className="flex flex-wrap gap-3">
           <a
             href="/"
             onClick={(e) => handleSpaClick(e, '/', onNavigate)}
-            className="font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline"
+            className="font-semibold text-[#4338CA] dark:text-[#C4B5FD] hover:underline"
           >
             Open Paycheck Calculator →
           </a>
@@ -239,7 +239,7 @@ export function TaxBracketsView({ onNavigate }: TaxBracketsViewProps) {
             onClick={(e) =>
               handleSpaClick(e, '/blog/california-paycheck-taxes-explained-2026', onNavigate)
             }
-            className="font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline"
+            className="font-semibold text-[#4338CA] dark:text-[#C4B5FD] hover:underline"
           >
             Read Tax Guide →
           </a>

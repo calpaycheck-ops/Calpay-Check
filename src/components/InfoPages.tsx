@@ -39,6 +39,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
   const [topic, setTopic] = useState('General Question');
   const [message, setMessage] = useState('');
   const [copied, setCopied] = useState(false);
+  const [formSubmitted, setFormSubmitted] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -63,7 +64,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
   })();
 
   const linkClass =
-    'font-medium text-[#0f4c5c] dark:text-[#5eead4] underline decoration-[#0f4c5c]/40 dark:decoration-[#5eead4]/40 underline-offset-2 hover:decoration-current';
+    'font-medium text-[#4338CA] dark:text-[#C4B5FD] underline decoration-[#4338CA]/40 dark:decoration-[#C4B5FD]/40 underline-offset-2 hover:decoration-current';
 
   return (
     <div className="max-w-3xl mx-auto px-5 pt-8">
@@ -74,13 +75,13 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
       <div className="glass-panel rounded-2xl p-7 sm:p-10 space-y-6">
         {page === 'about' && (
           <>
-            <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
+            <p className="text-xs font-medium text-[#4338CA] dark:text-[#C4B5FD]">
               About calpaycheck.online · Updated {UPDATED_DATE}
             </p>
-            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
+            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0F1435] dark:text-[#F8FAFC]">
               About CalPaycheck
             </h1>
-            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#2A315A] dark:text-[#CBD5E1]">
               <p>
                 CalPaycheck (<strong>calpaycheck.online</strong>) is an independent California
                 paycheck calculator and payroll education site built for California employees, job
@@ -90,7 +91,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </p>
 
               <section className="space-y-2.5">
-                <h2 className="font-serif text-2xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-2xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   How our calculations stay accurate
                 </h2>
                 <p>
@@ -161,7 +162,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2.5">
-                <h2 className="font-serif text-2xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-2xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   Privacy-first by design
                 </h2>
                 <p>
@@ -172,7 +173,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2.5">
-                <h2 className="font-serif text-2xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-2xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   How CalPaycheck is funded
                 </h2>
                 <p>
@@ -198,15 +199,15 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
                 </p>
               </section>
 
-              <section className="pt-4 border-t border-[#0f4c5c]/15 dark:border-white/10 space-y-4">
-                <h2 className="font-serif text-2xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+              <section className="pt-4 border-t border-[#4338CA]/15 dark:border-white/10 space-y-4">
+                <h2 className="font-serif text-2xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   Editorial Team &amp; Contributors
                 </h2>
                 <div className="space-y-4">
                   {Object.values(AUTHORS).map((author) => (
                     <div
                       key={author.slug}
-                      className="rounded-xl border border-[#0f4c5c]/15 dark:border-white/12 bg-white/30 dark:bg-white/5 p-4 flex gap-4 items-start"
+                      className="rounded-xl border border-[#4338CA]/15 dark:border-white/12 bg-white/30 dark:bg-white/5 p-4 flex gap-4 items-start"
                     >
                       <div
                         aria-hidden="true"
@@ -215,11 +216,11 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
                         {author.initials}
                       </div>
                       <div className="space-y-1 min-w-0">
-                        <h3 className="font-semibold text-[#0c222b] dark:text-[#f4fbfc] text-base">
+                        <h3 className="font-semibold text-[#0F1435] dark:text-[#F8FAFC] text-base">
                           {author.name}
                         </h3>
-                        <p className="text-xs text-[#0f4c5c] dark:text-[#5eead4]">{author.role}</p>
-                        <p className="text-sm text-[#2c4a54] dark:text-[#cbe0e4] leading-relaxed">
+                        <p className="text-xs text-[#4338CA] dark:text-[#C4B5FD]">{author.role}</p>
+                        <p className="text-sm text-[#3A426E] dark:text-[#CBD5E1] leading-relaxed">
                           {author.bio}
                         </p>
                       </div>
@@ -244,13 +245,13 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
 
         {page === 'privacy' && (
           <>
-            <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
+            <p className="text-xs font-medium text-[#4338CA] dark:text-[#C4B5FD]">
               Last updated: {UPDATED_DATE}
             </p>
-            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
+            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0F1435] dark:text-[#F8FAFC]">
               Privacy Policy
             </h1>
-            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#2A315A] dark:text-[#CBD5E1]">
               <p>
                 CalPaycheck (<strong>https://calpaycheck.online</strong>) respects your privacy.
                 This Privacy Policy explains what information is processed when you visit our site,
@@ -259,7 +260,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </p>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   1. Calculator inputs stay on your device
                 </h2>
                 <p>
@@ -270,7 +271,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   2. Local browser storage (localStorage)
                 </h2>
                 <p>
@@ -281,7 +282,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   3. Standard web server logs
                 </h2>
                 <p>
@@ -293,7 +294,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   4. Google AdSense &amp; third-party advertising cookies
                 </h2>
                 <p>
@@ -339,7 +340,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
                   <button
                     type="button"
                     onClick={onOpenCookiePrefs}
-                    className="mt-1 inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg border border-[#0f4c5c]/25 dark:border-[#2dd4bf]/35 text-[#0f4c5c] dark:text-[#5eead4] hover:bg-[#0f4c5c]/8 dark:hover:bg-[#2dd4bf]/10 cursor-pointer"
+                    className="mt-1 inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg border border-[#4338CA]/25 dark:border-[#8B5CF6]/35 text-[#4338CA] dark:text-[#C4B5FD] hover:bg-[#4338CA]/8 dark:hover:bg-[#8B5CF6]/10 cursor-pointer"
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5" />
                     Manage Cookie Preferences
@@ -348,7 +349,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   5. California Privacy Rights (CCPA / CPRA)
                 </h2>
                 <p>
@@ -361,7 +362,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   6. EEA &amp; UK Privacy Rights (GDPR)
                 </h2>
                 <p>
@@ -374,7 +375,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   7. Children’s privacy (COPPA)
                 </h2>
                 <p>
@@ -384,7 +385,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   8. External links, policy updates &amp; contact
                 </h2>
                 <p>
@@ -407,13 +408,13 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
 
         {page === 'cookie-policy' && (
           <>
-            <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
+            <p className="text-xs font-medium text-[#4338CA] dark:text-[#C4B5FD]">
               Last updated: {UPDATED_DATE}
             </p>
-            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
+            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0F1435] dark:text-[#F8FAFC]">
               Cookie Policy
             </h1>
-            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#2A315A] dark:text-[#CBD5E1]">
               <p>
                 This Cookie Policy explains how <strong>calpaycheck.online</strong> uses local
                 browser storage and cookies, including how Google AdSense advertising cookies
@@ -421,23 +422,23 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </p>
 
               <section className="space-y-3">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   Storage &amp; cookies used on CalPaycheck
                 </h2>
-                <div className="rounded-xl border border-[#0f4c5c]/15 dark:border-white/12 overflow-x-auto">
+                <div className="rounded-xl border border-[#4338CA]/15 dark:border-white/12 overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="text-xs text-[#4a656e] dark:text-[#8faab3] border-b border-[#0f4c5c]/15 dark:border-white/10 bg-[#0f4c5c]/5 dark:bg-white/5">
+                      <tr className="text-xs text-[#5B6489] dark:text-[#A5B4D4] border-b border-[#4338CA]/15 dark:border-white/10 bg-[#4338CA]/5 dark:bg-white/5">
                         <th className="text-left font-semibold py-2.5 px-3.5">Name / Provider</th>
                         <th className="text-left font-semibold py-2.5 px-3.5">Category</th>
                         <th className="text-left font-semibold py-2.5 px-3.5">Purpose</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#0f4c5c]/10 dark:divide-white/8 text-xs sm:text-sm">
+                    <tbody className="divide-y divide-[#4338CA]/10 dark:divide-white/8 text-xs sm:text-sm">
                       <tr>
                         <td className="py-2.5 px-3.5 font-mono text-xs">calpaycheck_theme_v1</td>
                         <td className="py-2.5 px-3.5">Essential (localStorage)</td>
-                        <td className="py-2.5 px-3.5">Remembers Pacific Dark or Frost Light mode</td>
+                        <td className="py-2.5 px-3.5">Remembers Indigo Dark or Pearl Light mode</td>
                       </tr>
                       <tr>
                         <td className="py-2.5 px-3.5 font-mono text-xs">calpaycheck_scenarios_v1</td>
@@ -464,7 +465,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2.5">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   How to manage or withdraw your consent
                 </h2>
                 <p>
@@ -476,7 +477,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
                   <button
                     type="button"
                     onClick={onOpenCookiePrefs}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-lg bg-[#0f4c5c] text-white hover:bg-[#0a3642] dark:bg-[#2dd4bf] dark:text-[#041419] cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-lg bg-[#4338CA] text-white hover:bg-[#3730A3] dark:bg-[#8B5CF6] dark:text-[#F8FAFC] cursor-pointer"
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5" />
                     Manage Cookie Preferences
@@ -485,7 +486,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   Opt-out links &amp; browser controls
                 </h2>
                 <p>
@@ -526,15 +527,15 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
 
         {page === 'terms' && (
           <>
-            <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
+            <p className="text-xs font-medium text-[#4338CA] dark:text-[#C4B5FD]">
               Last updated: {UPDATED_DATE}
             </p>
-            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
+            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0F1435] dark:text-[#F8FAFC]">
               Terms &amp; Conditions
             </h1>
-            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#2A315A] dark:text-[#CBD5E1]">
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   1. Acceptance of terms
                 </h2>
                 <p>
@@ -545,7 +546,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   2. Informational estimates only
                 </h2>
                 <p>
@@ -558,7 +559,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   3. Intellectual property &amp; acceptable use
                 </h2>
                 <p>
@@ -572,7 +573,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   4. Third-party links &amp; advertisements
                 </h2>
                 <p>
@@ -583,7 +584,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   5. Disclaimer of warranties &amp; limitation of liability
                 </h2>
                 <p>
@@ -596,7 +597,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   6. Governing law &amp; updates
                 </h2>
                 <p>
@@ -615,13 +616,13 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
 
         {page === 'disclaimer' && (
           <>
-            <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
+            <p className="text-xs font-medium text-[#4338CA] dark:text-[#C4B5FD]">
               Last updated: {UPDATED_DATE}
             </p>
-            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
+            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0F1435] dark:text-[#F8FAFC]">
               Tax &amp; Editorial Disclaimer
             </h1>
-            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#2A315A] dark:text-[#CBD5E1]">
               <p>
                 All tools, tables, salary breakdowns, and articles on{' '}
                 <strong>calpaycheck.online</strong> are provided strictly for general educational
@@ -629,7 +630,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </p>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   No tax, legal, or financial advice
                 </h2>
                 <p>
@@ -640,7 +641,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   Not affiliated with government agencies
                 </h2>
                 <p>
@@ -652,7 +653,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   Why your real paystub may differ
                 </h2>
                 <p>
@@ -665,7 +666,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   Advertising disclosure
                 </h2>
                 <p>
@@ -688,13 +689,13 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
 
         {page === 'editorial-policy' && (
           <>
-            <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
+            <p className="text-xs font-medium text-[#4338CA] dark:text-[#C4B5FD]">
               Last updated: {UPDATED_DATE}
             </p>
-            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
+            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0F1435] dark:text-[#F8FAFC]">
               Editorial Policy &amp; Methodology
             </h1>
-            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#2A315A] dark:text-[#CBD5E1]">
               <p>
                 Because paycheck and tax information directly affects personal finances, CalPaycheck
                 follows strict sourcing, review, and labeling standards across every tool and blog
@@ -702,7 +703,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </p>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   Primary government sources only
                 </h2>
                 <p>
@@ -715,7 +716,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   Clear tax-year labeling &amp; updates
                 </h2>
                 <p>
@@ -728,7 +729,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   Editorial independence
                 </h2>
                 <p>
@@ -739,7 +740,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   Corrections &amp; reader feedback
                 </h2>
                 <p>
@@ -765,13 +766,13 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
 
         {page === 'advertising-disclosure' && (
           <>
-            <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
+            <p className="text-xs font-medium text-[#4338CA] dark:text-[#C4B5FD]">
               Last updated: {UPDATED_DATE}
             </p>
-            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
+            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0F1435] dark:text-[#F8FAFC]">
               Advertising Disclosure
             </h1>
-            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+            <div className="space-y-5 text-sm sm:text-base leading-[1.75] text-[#2A315A] dark:text-[#CBD5E1]">
               <p>
                 CalPaycheck is free for everyone to use. To cover hosting, research, and ongoing
                 tax-table maintenance on <strong>calpaycheck.online</strong>, we may display
@@ -779,7 +780,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </p>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   Clear separation between ads and content
                 </h2>
                 <p>
@@ -790,7 +791,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   No endorsement or editorial bias
                 </h2>
                 <p>
@@ -801,7 +802,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               </section>
 
               <section className="space-y-2">
-                <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   Your ad privacy controls
                 </h2>
                 <p>
@@ -827,7 +828,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
                   <button
                     type="button"
                     onClick={onOpenCookiePrefs}
-                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg border border-[#0f4c5c]/25 dark:border-[#2dd4bf]/35 text-[#0f4c5c] dark:text-[#5eead4] hover:bg-[#0f4c5c]/8 dark:hover:bg-[#2dd4bf]/10 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg border border-[#4338CA]/25 dark:border-[#8B5CF6]/35 text-[#4338CA] dark:text-[#C4B5FD] hover:bg-[#4338CA]/8 dark:hover:bg-[#8B5CF6]/10 cursor-pointer"
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5" />
                     Manage Cookie Preferences
@@ -840,26 +841,26 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
 
         {page === 'contact' && (
           <>
-            <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">Get in touch</p>
-            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
+            <p className="text-xs font-medium text-[#4338CA] dark:text-[#C4B5FD]">Get in touch</p>
+            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#0F1435] dark:text-[#F8FAFC]">
               Contact CalPaycheck
             </h1>
-            <p className="text-base text-[#2c4a54] dark:text-[#a8c3cb] leading-relaxed">
+            <p className="text-base text-[#3A426E] dark:text-[#CBD5E1] leading-relaxed">
               Spotted a local city minimum wage update, have a question about a guide, want to send
               a privacy request, or report a calculation discrepancy? Our editorial team responds
               within <strong>1–2 business days</strong>.
             </p>
 
-            <div className="rounded-xl border border-[#0f4c5c]/15 dark:border-white/12 bg-white/40 dark:bg-white/5 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="rounded-xl border border-[#4338CA]/15 dark:border-white/12 bg-white/40 dark:bg-white/5 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#0f4c5c]/10 dark:bg-[#2dd4bf]/15 text-[#0f4c5c] dark:text-[#5eead4] shrink-0">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#4338CA]/10 dark:bg-[#8B5CF6]/15 text-[#4338CA] dark:text-[#C4B5FD] shrink-0">
                   <Mail className="w-4 h-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs text-[#4a656e] dark:text-[#8faab3]">Direct editorial email</p>
+                  <p className="text-xs text-[#5B6489] dark:text-[#A5B4D4]">Direct editorial email</p>
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="font-mono text-sm font-semibold text-[#0c222b] dark:text-[#f4fbfc] hover:underline break-all"
+                    className="font-mono text-sm font-semibold text-[#0F1435] dark:text-[#F8FAFC] hover:underline break-all"
                   >
                     {CONTACT_EMAIL}
                   </a>
@@ -868,15 +869,15 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border border-[#0f4c5c]/20 dark:border-white/15 text-[#0c222b] dark:text-[#eef6f7] hover:bg-[#0f4c5c]/8 dark:hover:bg-white/10 cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border border-[#4338CA]/20 dark:border-white/15 text-[#0F1435] dark:text-[#F8FAFC] hover:bg-[#4338CA]/8 dark:hover:bg-white/10 cursor-pointer shrink-0"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 {copied ? 'Copied' : 'Copy email'}
               </button>
             </div>
 
-            <div className="rounded-xl border border-[#f59e0b]/30 bg-[#f59e0b]/10 p-3.5 text-xs text-[#2c4a54] dark:text-[#d8e8ec] flex items-start gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-[#b45309] dark:text-[#fbbf24] shrink-0 mt-0.5" />
+            <div className="rounded-xl border border-[#A78BFA]/30 bg-[#A78BFA]/10 p-3.5 text-xs text-[#3A426E] dark:text-[#E2E8F8] flex items-start gap-2.5">
+              <ShieldCheck className="w-4 h-4 text-[#6D28D9] dark:text-[#C4B5FD] shrink-0 mt-0.5" />
               <p>
                 <strong>Privacy reminder:</strong> Please do not send Social Security numbers, bank
                 account numbers, W-2 forms, or tax returns by email.
@@ -887,6 +888,7 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!message.trim()) return;
+                setFormSubmitted(true);
                 window.location.href = mailtoHref;
               }}
               className="space-y-4 pt-1"
@@ -954,18 +956,59 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg bg-[#0f4c5c] text-white hover:bg-[#0a3642] dark:bg-[#2dd4bf] dark:text-[#041419] cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg bg-[#4338CA] text-white hover:bg-[#3730A3] dark:bg-[#8B5CF6] dark:text-[#F8FAFC] cursor-pointer"
                 >
                   <Mail className="w-4 h-4" />
                   Open in Email App
                 </button>
-                <span className="text-xs text-[#4a656e] dark:text-[#8faab3]">
+                <span className="text-xs text-[#5B6489] dark:text-[#A5B4D4]">
                   Pre-fills your message to {CONTACT_EMAIL}
                 </span>
               </div>
+              {formSubmitted && (
+                <p
+                  role="status"
+                  className="text-xs font-medium text-[#4338CA] dark:text-[#C4B5FD] bg-[#4338CA]/8 dark:bg-[#8B5CF6]/15 border border-[#4338CA]/20 dark:border-[#C4B5FD]/25 rounded-lg px-3.5 py-2.5"
+                >
+                  Your email app should open with this message addressed to {CONTACT_EMAIL}. If it
+                  does not open automatically, please click “Copy email” above and send it from your
+                  preferred mail client.
+                </p>
+              )}
             </form>
           </>
         )}
+
+        {/* Quick cross-navigation across all trust & policy pages */}
+        <nav
+          aria-label="Trust and legal pages"
+          className="pt-6 border-t border-[#4338CA]/15 dark:border-[#C4B5FD]/15"
+        >
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5B6489] dark:text-[#A5B4D4] mb-3">
+            Policies &amp; Transparency
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {(Object.keys(PAGE_LABELS) as InfoPageType[]).map((key) => {
+              const href = `/${key}`;
+              const isCurrent = page === key;
+              return (
+                <a
+                  key={key}
+                  href={href}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  onClick={(e) => handleSpaClick(e, href, onNavigate)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                    isCurrent
+                      ? 'bg-[#4338CA] text-[#F8FAFC] border-[#8B5CF6]/60'
+                      : 'bg-[#4338CA]/5 dark:bg-white/5 border-[#4338CA]/15 dark:border-[#C4B5FD]/18 text-[#2A315A] dark:text-[#CBD5E1] hover:border-[#8B5CF6]'
+                  }`}
+                >
+                  {PAGE_LABELS[key]}
+                </a>
+              );
+            })}
+          </div>
+        </nav>
       </div>
     </div>
   );

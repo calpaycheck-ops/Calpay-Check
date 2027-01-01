@@ -42,7 +42,7 @@ export function AdSlot({ variant, slotId }: AdSlotProps) {
       aria-label="Advertisement"
       className="w-full my-6 no-print [contain:layout_style]"
     >
-      <div className="text-[11px] tracking-wide text-[#4a656e] dark:text-[#7f9aa3] mb-1.5 text-center">
+      <div className="text-[11px] tracking-wide text-[#5B6489] dark:text-[#8E9DC0] mb-1.5 text-center">
         Advertisement
       </div>
       <div className={`${minHeights[variant]} w-full overflow-hidden rounded-xl`}>

@@ -49,10 +49,25 @@ function loadTheme(): boolean {
   return true;
 }
 
+const PATH_ALIASES: Record<string, string> = {
+  '/privacy-policy': '/privacy',
+  '/terms-and-conditions': '/terms',
+  '/terms-of-service': '/terms',
+  '/tos': '/terms',
+  '/about-us': '/about',
+  '/contact-us': '/contact',
+  '/cookies': '/cookie-policy',
+  '/cookie': '/cookie-policy',
+  '/tax-disclaimer': '/disclaimer',
+  '/editorial': '/editorial-policy',
+  '/disclosure': '/advertising-disclosure',
+};
+
 function normalizePath(raw: string): string {
   if (!raw || raw === '/') return '/';
   const cleaned = raw.split('?')[0].split('#')[0].replace(/\/+$/, '');
-  return cleaned === '' ? '/' : cleaned;
+  if (cleaned === '') return '/';
+  return PATH_ALIASES[cleaned.toLowerCase()] || cleaned;
 }
 
 function makeBreadcrumb(items: { name: string; path: string }[]) {
@@ -85,16 +100,16 @@ class ErrorBoundary extends React.Component<
       return (
         <div className="min-h-screen flex items-center justify-center px-5">
           <div className="glass-panel rounded-2xl p-8 max-w-md text-center space-y-4">
-            <h1 className="font-serif text-2xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+            <h1 className="font-serif text-2xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
               Something went wrong
             </h1>
-            <p className="text-sm text-[#38545e] dark:text-[#9cb6bf]">
+            <p className="text-sm text-[#47507A] dark:text-[#A5B4D4]">
               Please refresh the page to reload the California Paycheck Calculator.
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-5 py-2.5 text-sm font-semibold rounded-lg bg-[#0f4c5c] text-white dark:bg-[#2dd4bf] dark:text-[#041419] cursor-pointer"
+              className="px-5 py-2.5 text-sm font-semibold rounded-lg bg-[#4338CA] text-white dark:bg-[#8B5CF6] dark:text-[#F8FAFC] cursor-pointer"
             >
               Reload page
             </button>
@@ -447,11 +462,11 @@ export default function App() {
   const renderNotFound = () => (
     <div className="max-w-2xl mx-auto px-5 py-20 text-center">
       <div className="glass-panel rounded-2xl p-10 space-y-5">
-        <p className="font-mono text-sm text-[#0f4c5c] dark:text-[#34d399]">404</p>
-        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+        <p className="font-mono text-sm text-[#4338CA] dark:text-[#8B5CF6]">404</p>
+        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
           Page not found
         </h1>
-        <p className="text-sm text-[#38545e] dark:text-[#9cb6bf]">
+        <p className="text-sm text-[#47507A] dark:text-[#A5B4D4]">
           That URL doesn’t exist on calpaycheck.online. Jump back to the California Paycheck
           Calculator, browse our Blog, or pick a popular salary breakdown below.
         </p>
@@ -459,7 +474,7 @@ export default function App() {
           <a
             href="/"
             onClick={(e) => handleSpaClick(e, '/', navigate)}
-            className="px-5 py-2.5 text-sm font-semibold rounded-lg bg-[#0f4c5c] text-white dark:bg-[#2dd4bf] dark:text-[#041419]"
+            className="px-5 py-2.5 text-sm font-semibold rounded-lg bg-[#4338CA] text-white dark:bg-[#8B5CF6] dark:text-[#F8FAFC]"
           >
             Open Calculator
           </a>
@@ -471,13 +486,13 @@ export default function App() {
             Browse Blog
           </a>
         </div>
-        <div className="pt-4 border-t border-[#0f4c5c]/15 dark:border-white/10 flex flex-wrap justify-center gap-2 text-xs">
+        <div className="pt-4 border-t border-[#4338CA]/15 dark:border-white/10 flex flex-wrap justify-center gap-2 text-xs">
           {REFERENCE_SALARIES.slice(0, 6).map((amt) => (
             <a
               key={amt}
               href={`/salary/${amt}`}
               onClick={(e) => handleSpaClick(e, `/salary/${amt}`, navigate)}
-              className="font-mono px-2.5 py-1 rounded-md border border-[#0f4c5c]/15 dark:border-white/12 hover:border-[#2dd4bf]"
+              className="font-mono px-2.5 py-1 rounded-md border border-[#4338CA]/15 dark:border-white/12 hover:border-[#8B5CF6]"
             >
               {fmtMoney0(amt)}
             </a>

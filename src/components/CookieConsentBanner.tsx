@@ -119,20 +119,20 @@ export function CookieConsentBanner({
       aria-label="Cookie consent and privacy preferences"
       className="fixed bottom-4 left-4 right-4 z-50 flex justify-center pointer-events-none no-print"
     >
-      <div className="pointer-events-auto w-full max-w-3xl glass-panel rounded-2xl p-5 sm:p-6 shadow-2xl border border-[#0f4c5c]/25 dark:border-[#a5f3fc]/25 bg-white/92 dark:bg-[#061426]/95 backdrop-blur-xl">
+      <div className="pointer-events-auto w-full max-w-3xl glass-panel rounded-2xl p-5 sm:p-6 shadow-2xl border border-[#4338CA]/25 dark:border-[#C4B5FD]/25 bg-white/92 dark:bg-[#0D1233]/95 backdrop-blur-xl">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-3">
             <span
               aria-hidden="true"
-              className="mt-0.5 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#0f4c5c]/10 dark:bg-[#2dd4bf]/15 text-[#0f4c5c] dark:text-[#5eead4] shrink-0"
+              className="mt-0.5 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#4338CA]/10 dark:bg-[#8B5CF6]/15 text-[#4338CA] dark:text-[#C4B5FD] shrink-0"
             >
               <Cookie className="w-4 h-4" />
             </span>
             <div className="space-y-1.5">
-              <h2 className="font-serif text-lg font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+              <h2 className="font-serif text-lg font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                 Your privacy &amp; cookie choices
               </h2>
-              <p className="text-xs sm:text-sm leading-relaxed text-[#2c4a54] dark:text-[#cbe0e4]">
+              <p className="text-xs sm:text-sm leading-relaxed text-[#3A426E] dark:text-[#CBD5E1]">
                 All paycheck calculations run strictly inside your browser. We use essential local
                 storage for theme and saved scenarios, and—when advertising is active—Google AdSense
                 may use cookies only with your consent. Read our{' '}
@@ -142,7 +142,7 @@ export function CookieConsentBanner({
                     handleSpaClick(e, '/cookie-policy', onNavigate);
                     if (forceOpen) onCloseForceOpen();
                   }}
-                  className="font-semibold text-[#0f4c5c] dark:text-[#5eead4] underline underline-offset-2"
+                  className="font-semibold text-[#4338CA] dark:text-[#C4B5FD] underline underline-offset-2"
                 >
                   Cookie Policy
                 </a>{' '}
@@ -153,7 +153,7 @@ export function CookieConsentBanner({
                     handleSpaClick(e, '/privacy', onNavigate);
                     if (forceOpen) onCloseForceOpen();
                   }}
-                  className="font-semibold text-[#0f4c5c] dark:text-[#5eead4] underline underline-offset-2"
+                  className="font-semibold text-[#4338CA] dark:text-[#C4B5FD] underline underline-offset-2"
                 >
                   Privacy Policy
                 </a>
@@ -171,7 +171,7 @@ export function CookieConsentBanner({
                 setShowPrefs(false);
                 onCloseForceOpen();
               }}
-              className="p-1.5 rounded-lg text-[#4a656e] dark:text-[#9cb6bf] hover:text-[#0c222b] dark:hover:text-white cursor-pointer shrink-0"
+              className="p-1.5 rounded-lg text-[#5B6489] dark:text-[#A5B4D4] hover:text-[#0F1435] dark:hover:text-white cursor-pointer shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
@@ -179,29 +179,29 @@ export function CookieConsentBanner({
         </div>
 
         {showPrefs && (
-          <div className="mt-4 pt-4 border-t border-[#0f4c5c]/15 dark:border-white/10 space-y-3">
-            <div className="flex items-start justify-between gap-4 rounded-xl border border-[#0f4c5c]/12 dark:border-white/10 bg-[#0f4c5c]/5 dark:bg-white/5 p-3.5">
+          <div className="mt-4 pt-4 border-t border-[#4338CA]/15 dark:border-white/10 space-y-3">
+            <div className="flex items-start justify-between gap-4 rounded-xl border border-[#4338CA]/12 dark:border-white/10 bg-[#4338CA]/5 dark:bg-white/5 p-3.5">
               <div>
-                <p className="text-xs sm:text-sm font-semibold text-[#0c222b] dark:text-[#f4fbfc] flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-[#0f4c5c] dark:text-[#5eead4]" />
+                <p className="text-xs sm:text-sm font-semibold text-[#0F1435] dark:text-[#F8FAFC] flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-[#4338CA] dark:text-[#C4B5FD]" />
                   Essential browser storage
                 </p>
-                <p className="text-xs text-[#38545e] dark:text-[#9cb6bf] mt-0.5 leading-relaxed">
+                <p className="text-xs text-[#47507A] dark:text-[#A5B4D4] mt-0.5 leading-relaxed">
                   Remembers your dark/light theme, saved comparison snapshots, and cookie choice.
                   Always active.
                 </p>
               </div>
-              <span className="text-[11px] font-semibold text-[#0f4c5c] dark:text-[#5eead4] whitespace-nowrap shrink-0 mt-0.5">
+              <span className="text-[11px] font-semibold text-[#4338CA] dark:text-[#C4B5FD] whitespace-nowrap shrink-0 mt-0.5">
                 Always on
               </span>
             </div>
 
-            <label className="flex items-start justify-between gap-4 rounded-xl border border-[#0f4c5c]/12 dark:border-white/10 bg-white/40 dark:bg-white/5 p-3.5 cursor-pointer">
+            <label className="flex items-start justify-between gap-4 rounded-xl border border-[#4338CA]/12 dark:border-white/10 bg-white/40 dark:bg-white/5 p-3.5 cursor-pointer">
               <div>
-                <p className="text-xs sm:text-sm font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                <p className="text-xs sm:text-sm font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                   Advertising &amp; measurement cookies (Google AdSense)
                 </p>
-                <p className="text-xs text-[#38545e] dark:text-[#9cb6bf] mt-0.5 leading-relaxed">
+                <p className="text-xs text-[#47507A] dark:text-[#A5B4D4] mt-0.5 leading-relaxed">
                   Allows Google and partners to serve relevant ads and measure ad performance. When
                   off, only non-personalized or no ad cookies are set.
                 </p>
@@ -210,12 +210,12 @@ export function CookieConsentBanner({
                 type="checkbox"
                 checked={advertising}
                 onChange={(e) => setAdvertising(e.target.checked)}
-                className="mt-1 h-4 w-4 rounded accent-[#0f4c5c] dark:accent-[#2dd4bf] shrink-0 cursor-pointer"
+                className="mt-1 h-4 w-4 rounded accent-[#4338CA] dark:accent-[#8B5CF6] shrink-0 cursor-pointer"
               />
             </label>
 
             {savedNotice && (
-              <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
+              <p className="text-xs font-medium text-[#4338CA] dark:text-[#C4B5FD]">
                 Preferences saved.
               </p>
             )}
@@ -228,14 +228,14 @@ export function CookieConsentBanner({
               <button
                 type="button"
                 onClick={() => saveConsent(false)}
-                className="px-4 py-2 text-xs font-semibold rounded-lg border border-[#0f4c5c]/25 dark:border-white/20 text-[#0c222b] dark:text-[#eef6f7] hover:bg-[#0f4c5c]/8 dark:hover:bg-white/10 cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold rounded-lg border border-[#4338CA]/25 dark:border-white/20 text-[#0F1435] dark:text-[#F8FAFC] hover:bg-[#4338CA]/8 dark:hover:bg-white/10 cursor-pointer"
               >
                 Reject Non-Essential
               </button>
               <button
                 type="button"
                 onClick={() => saveConsent(advertising)}
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#0f4c5c] text-white hover:bg-[#0a3642] dark:bg-[#2dd4bf] dark:text-[#041419] dark:hover:bg-[#5eead4] cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#4338CA] text-white hover:bg-[#3730A3] dark:bg-[#8B5CF6] dark:text-[#F8FAFC] dark:hover:bg-[#7C3AED] cursor-pointer"
               >
                 Save Preferences
               </button>
@@ -245,21 +245,21 @@ export function CookieConsentBanner({
               <button
                 type="button"
                 onClick={() => setShowPrefs(true)}
-                className="px-4 py-2 text-xs font-semibold rounded-lg text-[#0f4c5c] dark:text-[#5eead4] hover:underline cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold rounded-lg text-[#4338CA] dark:text-[#C4B5FD] hover:underline cursor-pointer"
               >
                 Manage Preferences
               </button>
               <button
                 type="button"
                 onClick={() => saveConsent(false)}
-                className="px-4 py-2 text-xs font-semibold rounded-lg border border-[#0f4c5c]/25 dark:border-white/20 text-[#0c222b] dark:text-[#eef6f7] hover:bg-[#0f4c5c]/8 dark:hover:bg-white/10 cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold rounded-lg border border-[#4338CA]/25 dark:border-white/20 text-[#0F1435] dark:text-[#F8FAFC] hover:bg-[#4338CA]/8 dark:hover:bg-white/10 cursor-pointer"
               >
                 Reject Non-Essential
               </button>
               <button
                 type="button"
                 onClick={() => saveConsent(true)}
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#0f4c5c] text-white hover:bg-[#0a3642] dark:bg-[#2dd4bf] dark:text-[#041419] dark:hover:bg-[#5eead4] cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#4338CA] text-white hover:bg-[#3730A3] dark:bg-[#8B5CF6] dark:text-[#F8FAFC] dark:hover:bg-[#7C3AED] cursor-pointer"
               >
                 Accept All
               </button>

@@ -1,6 +1,17 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
+    { "source": "/terms-and-conditions", "destination": "/terms", "permanent": true },
+    { "source": "/terms-of-service", "destination": "/terms", "permanent": true },
+    { "source": "/about-us", "destination": "/about", "permanent": true },
+    { "source": "/contact-us", "destination": "/contact", "permanent": true },
+    { "source": "/cookies", "destination": "/cookie-policy", "permanent": true },
+    { "source": "/tax-disclaimer", "destination": "/disclaimer", "permanent": true },
+    { "source": "/editorial", "destination": "/editorial-policy", "permanent": true },
+    { "source": "/disclosure", "destination": "/advertising-disclosure", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
@@ -32,7 +43,8 @@
     {
       "source": "/ads.txt",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
       ]
     },
     {

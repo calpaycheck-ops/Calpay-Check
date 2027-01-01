@@ -105,7 +105,7 @@ export function ScrollProgressButton() {
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="rgba(176, 228, 234, 0.18)"
+          stroke="rgba(196, 181, 253, 0.20)"
           strokeWidth={stroke}
         />
         <circle
@@ -121,13 +121,13 @@ export function ScrollProgressButton() {
         />
         <defs>
           <linearGradient id="scrollRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#10b981" />
-            <stop offset="50%" stopColor="#38bdf8" />
-            <stop offset="100%" stopColor="#f97316" />
+            <stop offset="0%" stopColor="#4338CA" />
+            <stop offset="50%" stopColor="#8B5CF6" />
+            <stop offset="100%" stopColor="#C4B5FD" />
           </linearGradient>
         </defs>
       </svg>
-      <ArrowUp className="w-4 h-4 text-[#eef6f7] dark:text-[#eef6f7] group-hover:-translate-y-0.5 transition-transform duration-150" />
+      <ArrowUp className="w-4 h-4 text-[#4338CA] dark:text-[#F8FAFC] group-hover:-translate-y-0.5 transition-transform duration-150" />
     </button>
   );
 }

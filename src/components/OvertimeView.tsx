@@ -105,13 +105,13 @@ export function OvertimeView({ onNavigate }: OvertimeViewProps) {
           onNavigate={onNavigate}
         />
         <header className="max-w-3xl">
-        <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4] mb-2">
+        <p className="text-xs font-medium text-[#4338CA] dark:text-[#C4B5FD] mb-2">
           California Labor Code § 510 · Daily &amp; Double-Time Math
         </p>
-        <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
+        <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[#0F1435] dark:text-[#F8FAFC]">
           California Overtime Calculator
         </h1>
-        <p className="mt-3 text-base text-[#2c4a54] dark:text-[#a8c3cb] leading-relaxed">
+        <p className="mt-3 text-base text-[#3A426E] dark:text-[#CBD5E1] leading-relaxed">
           Unlike federal law, California requires overtime after 8 hours in a single day and double
           time after 12 hours. Enter your hours for each day of the workweek to calculate exact
           gross and estimated net pay.
@@ -122,7 +122,7 @@ export function OvertimeView({ onNavigate }: OvertimeViewProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-7 glass-panel rounded-2xl p-6 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+            <h2 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
               Enter Workweek Hours
             </h2>
             <button
@@ -131,7 +131,7 @@ export function OvertimeView({ onNavigate }: OvertimeViewProps) {
                 setHourlyRate(28);
                 setDailyHours(DEFAULT_HOURS);
               }}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#38545e] dark:text-[#9cb6bf] hover:text-[#0f4c5c] dark:hover:text-[#5eead4] cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#47507A] dark:text-[#A5B4D4] hover:text-[#4338CA] dark:hover:text-[#C4B5FD] cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset example
@@ -140,7 +140,7 @@ export function OvertimeView({ onNavigate }: OvertimeViewProps) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="ot-rate" className="block text-xs font-semibold text-[#223c45] dark:text-[#cde0e4] mb-1.5">
+              <label htmlFor="ot-rate" className="block text-xs font-semibold text-[#2A315A] dark:text-[#E2E8F8] mb-1.5">
                 Regular hourly rate ($)
               </label>
               <input
@@ -154,7 +154,7 @@ export function OvertimeView({ onNavigate }: OvertimeViewProps) {
               />
             </div>
             <div>
-              <label htmlFor="ot-status" className="block text-xs font-semibold text-[#223c45] dark:text-[#cde0e4] mb-1.5">
+              <label htmlFor="ot-status" className="block text-xs font-semibold text-[#2A315A] dark:text-[#E2E8F8] mb-1.5">
                 Filing status (for tax estimate)
               </label>
               <select
@@ -175,7 +175,7 @@ export function OvertimeView({ onNavigate }: OvertimeViewProps) {
           <div className="grid grid-cols-2 sm:grid-cols-7 gap-2.5 pt-2">
             {summary.breakdown.map((d, idx) => (
               <div key={d.day} className="space-y-1.5">
-                <label htmlFor={`day-${idx}`} className="block text-xs font-semibold text-center text-[#223c45] dark:text-[#cde0e4]">
+                <label htmlFor={`day-${idx}`} className="block text-xs font-semibold text-center text-[#2A315A] dark:text-[#E2E8F8]">
                   {d.day}
                 </label>
                 <input
@@ -188,7 +188,7 @@ export function OvertimeView({ onNavigate }: OvertimeViewProps) {
                   onChange={(e) => setDay(idx, e.target.value)}
                   className="w-full px-2 py-2 text-center font-mono text-sm tabular-nums rounded-lg glass-input"
                 />
-                <div className="text-[10px] font-mono text-center text-[#4a656e] dark:text-[#84a2ab] leading-tight">
+                <div className="text-[10px] font-mono text-center text-[#5B6489] dark:text-[#8E9DC0] leading-tight">
                   {d.dt > 0 ? `${d.dt}h @2×` : d.ot > 0 ? `${d.ot}h @1.5×` : d.r > 0 ? 'Reg' : 'Off'}
                 </div>
               </div>
@@ -196,7 +196,7 @@ export function OvertimeView({ onNavigate }: OvertimeViewProps) {
           </div>
 
           {summary.isSevenConsecutive && (
-            <p className="text-xs text-[#b45309] dark:text-[#fbbf24] font-medium">
+            <p className="text-xs text-[#6D28D9] dark:text-[#C4B5FD] font-medium">
               7th consecutive workday detected: Sunday’s first 8 hours automatically count at 1.5×
               and hours above 8 at 2.0× under California law.
             </p>
@@ -204,40 +204,40 @@ export function OvertimeView({ onNavigate }: OvertimeViewProps) {
         </div>
 
         <section className="lg:col-span-5 glass-panel rounded-2xl overflow-hidden">
-          <div className="paystub-hero text-[#f4fbfc] p-6">
-            <span className="text-xs text-[#d8eff2]">Estimated weekly take-home pay</span>
+          <div className="paystub-hero text-[#F8FAFC] p-6">
+            <span className="text-xs text-[#E0E7FF]">Estimated weekly take-home pay</span>
             <div className="font-mono text-4xl font-semibold tabular-nums mt-1">
               {fmtMoney(summary.weeklyNet)}
             </div>
-            <div className="text-xs text-[#d8eff2] mt-1.5 tabular-nums">
+            <div className="text-xs text-[#E0E7FF] mt-1.5 tabular-nums">
               Weekly gross {fmtMoney(summary.weeklyGross)} · Est. tax {fmtMoney(summary.weeklyTax)} (
               {fmtPct(summary.effRate)})
             </div>
           </div>
 
           <div className="p-6 space-y-3 text-sm">
-            <div className="flex justify-between py-2 border-b border-[#0f4c5c]/12 dark:border-white/10">
+            <div className="flex justify-between py-2 border-b border-[#4338CA]/12 dark:border-white/10">
               <span>
                 Regular (1.0×) ·{' '}
                 <span className="font-mono">{summary.regular.toFixed(1)} hrs</span>
               </span>
               <span className="font-mono tabular-nums font-medium">{fmtMoney(summary.regPay)}</span>
             </div>
-            <div className="flex justify-between py-2 border-b border-[#0f4c5c]/12 dark:border-white/10">
+            <div className="flex justify-between py-2 border-b border-[#4338CA]/12 dark:border-white/10">
               <span>
                 Overtime (1.5×) ·{' '}
                 <span className="font-mono">{summary.overtime.toFixed(1)} hrs</span>
               </span>
-              <span className="font-mono tabular-nums font-medium text-[#b45309] dark:text-[#fbbf24]">
+              <span className="font-mono tabular-nums font-medium text-[#6D28D9] dark:text-[#C4B5FD]">
                 {fmtMoney(summary.otPay)}
               </span>
             </div>
-            <div className="flex justify-between py-2 border-b border-[#0f4c5c]/12 dark:border-white/10">
+            <div className="flex justify-between py-2 border-b border-[#4338CA]/12 dark:border-white/10">
               <span>
                 Double-time (2.0×) ·{' '}
                 <span className="font-mono">{summary.doubleTime.toFixed(1)} hrs</span>
               </span>
-              <span className="font-mono tabular-nums font-medium text-[#0369a1] dark:text-[#38bdf8]">
+              <span className="font-mono tabular-nums font-medium text-[#4338CA] dark:text-[#818CF8]">
                 {fmtMoney(summary.dtPay)}
               </span>
             </div>
@@ -252,15 +252,15 @@ export function OvertimeView({ onNavigate }: OvertimeViewProps) {
       <AdSlot variant="leaderboard" slotId="overtime-mid" />
 
       <ScrollReveal>
-        <section className="max-w-3xl glass-panel rounded-2xl p-7 space-y-4 text-sm sm:text-base text-[#2c4a54] dark:text-[#a8c3cb] leading-relaxed">
-          <h2 className="font-serif text-3xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+        <section className="max-w-3xl glass-panel rounded-2xl p-7 space-y-4 text-sm sm:text-base text-[#3A426E] dark:text-[#CBD5E1] leading-relaxed">
+          <h2 className="font-serif text-3xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
             Key California overtime rules
           </h2>
           <p>
             For non-exempt employees in California, employers must pay overtime whenever daily or
             weekly thresholds are crossed—even if total weekly hours stay at or below 40:
           </p>
-          <ul className="list-disc list-inside space-y-2 text-[#223c45] dark:text-[#cde0e4]">
+          <ul className="list-disc list-inside space-y-2 text-[#2A315A] dark:text-[#E2E8F8]">
             <li>
               <strong>1.5× Overtime:</strong> After 8 hours up to 12 hours in one workday, after 40
               straight-time hours in a workweek, and for the first 8 hours on a 7th consecutive day.
@@ -281,7 +281,7 @@ export function OvertimeView({ onNavigate }: OvertimeViewProps) {
               onClick={(e) =>
                 handleSpaClick(e, '/blog/california-overtime-pay-rules-guide', onNavigate)
               }
-              className="font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline"
+              className="font-semibold text-[#4338CA] dark:text-[#C4B5FD] hover:underline"
             >
               California Overtime Pay Rules Guide
             </a>{' '}
@@ -289,7 +289,7 @@ export function OvertimeView({ onNavigate }: OvertimeViewProps) {
             <a
               href="/"
               onClick={(e) => handleSpaClick(e, '/', onNavigate)}
-              className="font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline"
+              className="font-semibold text-[#4338CA] dark:text-[#C4B5FD] hover:underline"
             >
               California Paycheck Calculator
             </a>

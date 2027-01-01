@@ -17,11 +17,11 @@ interface PaycheckDonutProps {
 export function buildSegments(result: PaycheckResult): SegmentItem[] {
   const { annual } = result;
   return [
-    { id: 'net', label: 'Take-home pay', amount: Math.max(0, annual.net), color: '#10b981' },
-    { id: 'fed', label: 'Federal income tax', amount: annual.fedTax, color: '#38bdf8' },
-    { id: 'ca', label: 'CA income tax', amount: annual.caTax, color: '#f59e0b' },
-    { id: 'fica', label: 'Social Security, Medicare & SDI', amount: annual.ss + annual.med + annual.sdi, color: '#fb7185' },
-    { id: 'ded', label: 'Deductions (401k, Health, Post)', amount: annual.k401 + annual.health + annual.hsa + annual.post, color: '#cbd5e1' },
+    { id: 'net', label: 'Take-home pay', amount: Math.max(0, annual.net), color: '#8B5CF6' },
+    { id: 'fed', label: 'Federal income tax', amount: annual.fedTax, color: '#6366F1' },
+    { id: 'ca', label: 'CA income tax', amount: annual.caTax, color: '#C4B5FD' },
+    { id: 'fica', label: 'Social Security, Medicare & SDI', amount: annual.ss + annual.med + annual.sdi, color: '#38BDF8' },
+    { id: 'ded', label: 'Deductions (401k, Health, Post)', amount: annual.k401 + annual.health + annual.hsa + annual.post, color: '#64748B' },
   ].filter((s) => s.amount > 0.5);
 }
 
@@ -32,7 +32,7 @@ export function PaycheckDonut({ result, divisor, periodLabel }: PaycheckDonutPro
 
   if (gross <= 0) return null;
 
-  const size = 192;
+  const size = 200;
   const stroke = 24;
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -51,11 +51,17 @@ export function PaycheckDonut({ result, divisor, periodLabel }: PaycheckDonutPro
   return (
     <div className="flex flex-col sm:flex-row items-center gap-6">
       <div className="relative shrink-0" style={{ width: size, height: size }}>
+        {/* Soft purple atmospheric halo behind donut */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-4 rounded-full blur-2xl opacity-35 pointer-events-none"
+          style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.55) 0%, transparent 72%)' }}
+        />
         <svg
           width={size}
           height={size}
           viewBox={`0 0 ${size} ${size}`}
-          className="-rotate-90"
+          className="relative -rotate-90"
           role="img"
           aria-label={`Paycheck breakdown showing ${fmtPct(result.takeHomeRatio)} take-home pay`}
         >
@@ -66,7 +72,7 @@ export function PaycheckDonut({ result, divisor, periodLabel }: PaycheckDonutPro
             fill="none"
             stroke="currentColor"
             strokeWidth={stroke}
-            className="text-[#0f4c5c]/12 dark:text-white/10"
+            className="text-[#4338CA]/12 dark:text-white/8"
           />
           {arcs.map((arc) => {
             const isHighlighted = activeId === null || activeId === arc.id;
@@ -78,11 +84,11 @@ export function PaycheckDonut({ result, divisor, periodLabel }: PaycheckDonutPro
                 r={radius}
                 fill="none"
                 stroke={arc.color}
-                strokeWidth={activeId === arc.id ? stroke + 4 : stroke}
+                strokeWidth={activeId === arc.id ? stroke + 5 : stroke}
                 strokeDasharray={`${arc.length} ${circumference}`}
                 strokeDashoffset={arc.dashOffset}
-                className="transition-all duration-150 cursor-pointer"
-                style={{ opacity: isHighlighted ? 1 : 0.35 }}
+                className="transition-all duration-300 ease-out cursor-pointer"
+                style={{ opacity: isHighlighted ? 1 : 0.32 }}
                 onMouseEnter={() => setActiveId(arc.id)}
                 onMouseLeave={() => setActiveId(null)}
                 onFocus={() => setActiveId(arc.id)}
@@ -94,19 +100,19 @@ export function PaycheckDonut({ result, divisor, periodLabel }: PaycheckDonutPro
         </svg>
 
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-          <span className="text-[11px] font-medium text-[#38545e] dark:text-[#9cb6bf] leading-tight">
+          <span className="text-[11px] font-medium text-[#5B6489] dark:text-[#A5B4D4] leading-tight">
             {activeSeg ? activeSeg.label.split(' ')[0] : 'Kept'}
           </span>
-          <span className="font-mono text-xl font-semibold tabular-nums text-[#0c222b] dark:text-[#f2fafb] mt-0.5">
+          <span className="font-mono text-2xl font-semibold tabular-nums text-[#0F1435] dark:text-[#F8FAFC] mt-0.5">
             {activeSeg ? fmtPct(activeSeg.fraction) : fmtPct(result.takeHomeRatio)}
           </span>
-          <span className="font-mono text-[11px] tabular-nums text-[#38545e] dark:text-[#9cb6bf] mt-0.5">
+          <span className="font-mono text-[11px] tabular-nums text-[#4338CA] dark:text-[#C4B5FD] mt-0.5">
             {activeSeg ? fmtMoney0(activeSeg.amount / divisor) : fmtMoney0(Math.max(0, result.annual.net) / divisor)}
           </span>
         </div>
       </div>
 
-      {/* Clean Legend List */}
+      {/* Interactive Legend List */}
       <div className="flex-1 w-full space-y-1.5">
         {arcs.map((seg) => (
           <button
@@ -116,25 +122,27 @@ export function PaycheckDonut({ result, divisor, periodLabel }: PaycheckDonutPro
             onMouseLeave={() => setActiveId(null)}
             onFocus={() => setActiveId(seg.id)}
             onBlur={() => setActiveId(null)}
-            className={`w-full flex items-center justify-between gap-3 py-1.5 px-2.5 rounded-md text-left transition-colors cursor-pointer ${
-              activeId === seg.id ? 'bg-[#0f4c5c]/10 dark:bg-white/10' : ''
+            className={`w-full flex items-center justify-between gap-3 py-2 px-3 rounded-xl text-left transition-colors cursor-pointer ${
+              activeId === seg.id
+                ? 'bg-[#4338CA]/10 dark:bg-[#8B5CF6]/18'
+                : 'hover:bg-[#4338CA]/5 dark:hover:bg-white/5'
             }`}
           >
-            <span className="flex items-center gap-2.5 text-xs font-medium text-[#223c45] dark:text-[#d1e5e8] min-w-0">
+            <span className="flex items-center gap-2.5 text-xs font-medium text-[#2A315A] dark:text-[#E2E8F8] min-w-0">
               <span
-                className="w-2.5 h-2.5 rounded-xs shrink-0"
+                className="w-2.5 h-2.5 rounded-full shrink-0"
                 style={{ backgroundColor: seg.color }}
                 aria-hidden="true"
               />
               <span className="truncate">{seg.label}</span>
             </span>
-            <span className="font-mono text-xs tabular-nums text-[#0c222b] dark:text-[#f2fafb] shrink-0">
+            <span className="font-mono text-xs tabular-nums text-[#0F1435] dark:text-[#F8FAFC] shrink-0">
               {fmtMoney(seg.amount / divisor)}{' '}
-              <span className="text-[#4a656e] dark:text-[#84a2ab]">({fmtPct(seg.fraction)})</span>
+              <span className="text-[#5B6489] dark:text-[#A5B4D4]">({fmtPct(seg.fraction)})</span>
             </span>
           </button>
         ))}
-        <p className="text-[11px] text-[#4a656e] dark:text-[#7f9aa3] px-2.5 pt-1">
+        <p className="text-[11px] text-[#5B6489] dark:text-[#8E9DC0] px-3 pt-1">
           Showing amounts {periodLabel.toLowerCase()}. Hover or tap any slice to inspect.
         </p>
       </div>
@@ -153,7 +161,7 @@ export function AllocationBar({ result }: AllocationBarProps) {
 
   return (
     <div
-      className="w-full h-3 rounded-full overflow-hidden flex bg-[#0f4c5c]/12 dark:bg-white/10"
+      className="w-full h-3 rounded-full overflow-hidden flex bg-[#4338CA]/12 dark:bg-white/10"
       role="img"
       aria-label={`Income distribution bar showing ${fmtPct(result.takeHomeRatio)} take-home pay`}
     >
@@ -165,7 +173,7 @@ export function AllocationBar({ result }: AllocationBarProps) {
             width: `${(seg.amount / gross) * 100}%`,
             backgroundColor: seg.color,
           }}
-          className="h-full transition-all duration-200"
+          className="h-full transition-all duration-300 ease-out"
         />
       ))}
     </div>
@@ -188,14 +196,14 @@ export function BracketVisualizer({
   const fmtCap = (cap: number) => (cap === Infinity ? '+' : fmtMoney0(cap));
 
   return (
-    <div className="space-y-2.5">
+    <div className="space-y-3">
       <div className="flex items-baseline justify-between gap-4">
-        <h4 className="text-sm font-semibold text-[#0c222b] dark:text-[#f2fafb]">{title}</h4>
-        <span className="font-mono text-xs tabular-nums text-[#38545e] dark:text-[#9cb6bf]">
+        <h4 className="text-sm font-semibold text-[#0F1435] dark:text-[#F8FAFC]">{title}</h4>
+        <span className="font-mono text-xs tabular-nums text-[#5B6489] dark:text-[#A5B4D4]">
           Taxable: {fmtMoney0(taxableIncome)}
         </span>
       </div>
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         {slices.map((s, idx) => {
           const isCurrent = s.taxableInBracket > 0 && (s.cap >= taxableIncome || idx === slices.length - 1);
           const rangeLabel =
@@ -204,13 +212,13 @@ export function BracketVisualizer({
               : `${fmtMoney0(s.floor)} – ${fmtCap(s.cap)}`;
           return (
             <div key={idx} className="grid grid-cols-12 items-center gap-2 text-xs">
-              <div className="col-span-2 font-mono tabular-nums font-medium text-[#0c222b] dark:text-[#e6f3f5]">
+              <div className="col-span-2 font-mono tabular-nums font-medium text-[#0F1435] dark:text-[#F8FAFC]">
                 {fmtPct(s.rate, 1)}
               </div>
               <div className="col-span-6">
-                <div className="h-2.5 rounded-full bg-[#0f4c5c]/12 dark:bg-white/10 overflow-hidden">
+                <div className="h-2.5 rounded-full bg-[#4338CA]/12 dark:bg-white/10 overflow-hidden">
                   <div
-                    className="h-full rounded-full transition-all duration-200"
+                    className="h-full rounded-full transition-all duration-300 ease-out"
                     style={{
                       width: `${Math.max(s.taxableInBracket > 0 ? 4 : 0, s.fillRatio * 100)}%`,
                       backgroundColor: s.taxableInBracket > 0 ? accentColor : 'transparent',
@@ -218,11 +226,11 @@ export function BracketVisualizer({
                     }}
                   />
                 </div>
-                <div className="text-[11px] font-mono tabular-nums text-[#4a656e] dark:text-[#7f9aa3] mt-0.5 truncate">
+                <div className="text-[11px] font-mono tabular-nums text-[#5B6489] dark:text-[#8E9DC0] mt-0.5 truncate">
                   {rangeLabel}
                 </div>
               </div>
-              <div className="col-span-4 text-right font-mono tabular-nums text-[#223c45] dark:text-[#d1e5e8]">
+              <div className="col-span-4 text-right font-mono tabular-nums text-[#2A315A] dark:text-[#E2E8F8]">
                 {s.taxInBracket > 0 ? fmtMoney0(s.taxInBracket) : '—'}
               </div>
             </div>

@@ -18,7 +18,7 @@ function renderRichText(text: string, onNavigate: (path: string) => void): React
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={idx} className="font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+        <strong key={idx} className="font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -33,7 +33,7 @@ function renderRichText(text: string, onNavigate: (path: string) => void): React
             key={idx}
             href={href}
             onClick={(e) => handleSpaClick(e, href, onNavigate)}
-            className="font-medium text-[#0f4c5c] dark:text-[#5eead4] underline decoration-[#0f4c5c]/40 dark:decoration-[#5eead4]/40 underline-offset-2 hover:decoration-current"
+            className="font-medium text-[#4338CA] dark:text-[#C4B5FD] underline decoration-[#4338CA]/40 dark:decoration-[#C4B5FD]/40 underline-offset-2 hover:decoration-current"
           >
             {label}
           </a>
@@ -45,7 +45,7 @@ function renderRichText(text: string, onNavigate: (path: string) => void): React
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-medium text-[#0f4c5c] dark:text-[#5eead4] underline decoration-[#0f4c5c]/40 dark:decoration-[#5eead4]/40 underline-offset-2 hover:decoration-current"
+          className="font-medium text-[#4338CA] dark:text-[#C4B5FD] underline decoration-[#4338CA]/40 dark:decoration-[#C4B5FD]/40 underline-offset-2 hover:decoration-current"
         >
           {label}
         </a>
@@ -63,7 +63,7 @@ function renderDataTable(
     <div className="glass-panel rounded-xl overflow-x-auto my-5">
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-xs text-[#4a656e] dark:text-[#84a2ab] border-b border-[#0f4c5c]/15 dark:border-white/10 bg-[#0f4c5c]/5 dark:bg-white/5">
+          <tr className="text-xs text-[#5B6489] dark:text-[#8E9DC0] border-b border-[#4338CA]/15 dark:border-white/10 bg-[#4338CA]/5 dark:bg-white/5">
             {table.headers.map((h) => (
               <th key={h} className="text-left font-semibold py-2.5 px-3.5">
                 {h}
@@ -71,7 +71,7 @@ function renderDataTable(
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#0f4c5c]/10 dark:divide-white/8">
+        <tbody className="divide-y divide-[#4338CA]/10 dark:divide-white/8">
           {table.rows.map((r, rIdx) => (
             <tr key={rIdx}>
               {r.map((cell, cIdx) => {
@@ -116,14 +116,14 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-8">
-          <header className="pb-6 border-b border-[#0f4c5c]/15 dark:border-white/10">
-            <p className="text-xs text-[#38545e] dark:text-[#9cb6bf]">
+          <header className="pb-6 border-b border-[#4338CA]/15 dark:border-white/10">
+            <p className="text-xs text-[#47507A] dark:text-[#A5B4D4]">
               {post.category} · Updated {post.updated} · {post.readTime}
             </p>
-            <h1 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.14] text-[#0c222b] dark:text-[#f4fbfc]">
+            <h1 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.14] text-[#0F1435] dark:text-[#F8FAFC]">
               {post.title}
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-[#2c4a54] dark:text-[#a8c3cb] leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-[#3A426E] dark:text-[#CBD5E1] leading-relaxed">
               {post.excerpt}
             </p>
             <div className="mt-4 flex items-center gap-3">
@@ -133,11 +133,11 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
               >
                 {author.initials}
               </span>
-              <p className="text-xs text-[#4a656e] dark:text-[#84a2ab]">
+              <p className="text-xs text-[#5B6489] dark:text-[#8E9DC0]">
                 By{' '}
                 <a
                   href="#author-bio"
-                  className="font-semibold text-[#0c222b] dark:text-[#eef6f7] hover:underline"
+                  className="font-semibold text-[#0F1435] dark:text-[#F8FAFC] hover:underline"
                 >
                   {author.name}
                 </a>{' '}
@@ -148,10 +148,10 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
 
           {/* Featured Snippet Quick Answer Box */}
           <div className="my-7 glass-panel rounded-2xl p-5 sm:p-6">
-            <p className="text-xs font-semibold text-[#0f4c5c] dark:text-[#5eead4] mb-1.5">
+            <p className="text-xs font-semibold text-[#4338CA] dark:text-[#C4B5FD] mb-1.5">
               Quick answer
             </p>
-            <p className="text-sm sm:text-base text-[#0c222b] dark:text-[#e8f5f7] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#0F1435] dark:text-[#F8FAFC] leading-relaxed">
               {renderRichText(post.quickAnswer, onNavigate)}
             </p>
           </div>
@@ -162,9 +162,9 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
 
           <nav
             aria-label="Article table of contents"
-            className="mb-8 pb-6 border-b border-[#0f4c5c]/15 dark:border-white/10"
+            className="mb-8 pb-6 border-b border-[#4338CA]/15 dark:border-white/10"
           >
-            <p className="text-xs font-semibold text-[#38545e] dark:text-[#9cb6bf] mb-2">
+            <p className="text-xs font-semibold text-[#47507A] dark:text-[#A5B4D4] mb-2">
               In this guide
             </p>
             <ol className="space-y-1.5 text-sm">
@@ -172,7 +172,7 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
                 <li key={sec.id}>
                   <a
                     href={`#${sec.id}`}
-                    className="text-[#0f4c5c] dark:text-[#5eead4] hover:underline"
+                    className="text-[#4338CA] dark:text-[#C4B5FD] hover:underline"
                   >
                     {idx + 1}. {sec.heading}
                   </a>
@@ -185,33 +185,33 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
             {post.sections.map((sec, idx) => (
               <ScrollReveal key={sec.id}>
                 <section id={sec.id} className="scroll-mt-24 space-y-4">
-                  <h2 className="font-serif text-2xl sm:text-[28px] font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
+                  <h2 className="font-serif text-2xl sm:text-[28px] font-semibold tracking-tight text-[#0F1435] dark:text-[#F8FAFC]">
                     {sec.heading}
                   </h2>
                   {sec.paragraphs.map((p, pIdx) => (
                     <p
                       key={pIdx}
-                      className="text-[16px] leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]"
+                      className="text-[16px] leading-[1.75] text-[#2A315A] dark:text-[#CBD5E1]"
                     >
                       {renderRichText(p, onNavigate)}
                     </p>
                   ))}
                   {sec.bullets && (
-                    <ul className="space-y-2 list-disc list-inside text-[15px] leading-relaxed text-[#223c45] dark:text-[#cbe0e4]">
+                    <ul className="space-y-2 list-disc list-inside text-[15px] leading-relaxed text-[#2A315A] dark:text-[#CBD5E1]">
                       {sec.bullets.map((b, bIdx) => (
                         <li key={bIdx}>{renderRichText(b, onNavigate)}</li>
                       ))}
                     </ul>
                   )}
                   {sec.orderedList && (
-                    <ol className="space-y-2 list-decimal list-inside text-[15px] leading-relaxed text-[#223c45] dark:text-[#cbe0e4]">
+                    <ol className="space-y-2 list-decimal list-inside text-[15px] leading-relaxed text-[#2A315A] dark:text-[#CBD5E1]">
                       {sec.orderedList.map((item, oIdx) => (
                         <li key={oIdx}>{renderRichText(item, onNavigate)}</li>
                       ))}
                     </ol>
                   )}
                   {sec.tableCaption && (
-                    <p className="text-[16px] leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+                    <p className="text-[16px] leading-[1.75] text-[#2A315A] dark:text-[#CBD5E1]">
                       {renderRichText(sec.tableCaption, onNavigate)}
                     </p>
                   )}
@@ -219,7 +219,7 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
                   {sec.afterTableParagraphs?.map((p, pIdx) => (
                     <p
                       key={`after-${pIdx}`}
-                      className="text-[16px] leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]"
+                      className="text-[16px] leading-[1.75] text-[#2A315A] dark:text-[#CBD5E1]"
                     >
                       {renderRichText(p, onNavigate)}
                     </p>
@@ -228,10 +228,10 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
                     <div className="space-y-5 pt-1">
                       {sec.faqs.map((faq) => (
                         <div key={faq.question} className="space-y-1.5">
-                          <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                          <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                             {faq.question}
                           </h3>
-                          <p className="text-[16px] leading-[1.75] text-[#223c45] dark:text-[#cbe0e4]">
+                          <p className="text-[16px] leading-[1.75] text-[#2A315A] dark:text-[#CBD5E1]">
                             {renderRichText(faq.answer, onNavigate)}
                           </p>
                         </div>
@@ -239,13 +239,13 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
                     </div>
                   )}
                   {sec.disclaimer && (
-                    <p className="pt-2 text-sm italic text-[#4a656e] dark:text-[#8faab3]">
+                    <p className="pt-2 text-sm italic text-[#5B6489] dark:text-[#A5B4D4]">
                       {sec.disclaimer}
                     </p>
                   )}
                   {sec.tip && (
-                    <p className="text-sm leading-relaxed text-[#2c4a54] dark:text-[#d1e5e8] bg-[#f59e0b]/12 border border-[#f59e0b]/30 rounded-xl p-4">
-                      <strong className="text-[#b45309] dark:text-[#fbbf24]">Note: </strong>
+                    <p className="text-sm leading-relaxed text-[#3A426E] dark:text-[#E2E8F8] bg-[#A78BFA]/12 border border-[#A78BFA]/30 rounded-xl p-4">
+                      <strong className="text-[#6D28D9] dark:text-[#C4B5FD]">Note: </strong>
                       {renderRichText(sec.tip, onNavigate)}
                     </p>
                   )}
@@ -270,23 +270,23 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
               </div>
               <div className="space-y-2 min-w-0">
                 <div>
-                  <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4]">
+                  <p className="text-xs font-medium text-[#4338CA] dark:text-[#C4B5FD]">
                     Written &amp; reviewed by
                   </p>
-                  <h3 className="font-serif text-xl font-semibold text-[#0c222b] dark:text-[#f4fbfc]">
+                  <h3 className="font-serif text-xl font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
                     {author.name}
                   </h3>
-                  <p className="text-xs text-[#4a656e] dark:text-[#8faab3]">{author.role}</p>
+                  <p className="text-xs text-[#5B6489] dark:text-[#A5B4D4]">{author.role}</p>
                 </div>
-                <p className="text-sm leading-relaxed text-[#2c4a54] dark:text-[#cbe0e4]">
+                <p className="text-sm leading-relaxed text-[#3A426E] dark:text-[#CBD5E1]">
                   {author.bio}
                 </p>
-                <p className="text-xs text-[#4a656e] dark:text-[#84a2ab]">
+                <p className="text-xs text-[#5B6489] dark:text-[#8E9DC0]">
                   Primary sources: {author.sources}.{' '}
                   <a
                     href="/about"
                     onClick={(e) => handleSpaClick(e, '/about', onNavigate)}
-                    className="font-semibold text-[#0f4c5c] dark:text-[#5eead4] hover:underline"
+                    className="font-semibold text-[#4338CA] dark:text-[#C4B5FD] hover:underline"
                   >
                     Meet our editorial team →
                   </a>
@@ -296,12 +296,12 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
           </ScrollReveal>
 
           <ScrollReveal>
-            <div className="mt-8 paystub-hero text-[#f4fbfc] rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="mt-8 paystub-hero text-[#F8FAFC] rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h3 className="font-serif text-xl font-semibold">
                   Run your exact 2026 paycheck numbers
                 </h3>
-                <p className="text-xs sm:text-sm text-[#d8eff2] mt-1">
+                <p className="text-xs sm:text-sm text-[#E0E7FF] mt-1">
                   Test salary, hourly, overtime, 401(k), health premiums, and dependents privately.
                 </p>
               </div>
@@ -314,7 +314,7 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
                     onNavigate
                   )
                 }
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#f4fbfc] text-[#08242e] text-sm font-semibold hover:bg-white whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#F8FAFC] text-[#1E1B4B] text-sm font-semibold hover:bg-white whitespace-nowrap shrink-0"
               >
                 <Calculator className="w-4 h-4" />
                 Open Calculator
@@ -327,10 +327,10 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
           <AdSlot variant="sidebar" slotId={`article-${post.slug}-sidebar`} />
 
           <div className="glass-panel rounded-2xl p-5">
-            <h3 className="font-serif text-lg font-semibold mb-4 text-[#0c222b] dark:text-[#f4fbfc]">
+            <h3 className="font-serif text-lg font-semibold mb-4 text-[#0F1435] dark:text-[#F8FAFC]">
               Related Guides
             </h3>
-            <div className="space-y-4 divide-y divide-[#0f4c5c]/12 dark:divide-white/10">
+            <div className="space-y-4 divide-y divide-[#4338CA]/12 dark:divide-white/10">
               {related.map((r, i) => (
                 <a
                   key={r.slug}
@@ -338,10 +338,10 @@ function ArticleView({ post, onNavigate }: { post: BlogPost; onNavigate: (path: 
                   onClick={(e) => handleSpaClick(e, `/blog/${r.slug}`, onNavigate)}
                   className={`block ${i > 0 ? 'pt-4' : ''} group`}
                 >
-                  <p className="text-[11px] text-[#4a656e] dark:text-[#84a2ab]">
+                  <p className="text-[11px] text-[#5B6489] dark:text-[#8E9DC0]">
                     {r.category} · {r.readTime}
                   </p>
-                  <h4 className="mt-1 text-sm font-semibold leading-snug text-[#0c222b] dark:text-[#eef6f7] group-hover:text-[#0f4c5c] dark:group-hover:text-[#5eead4]">
+                  <h4 className="mt-1 text-sm font-semibold leading-snug text-[#0F1435] dark:text-[#F8FAFC] group-hover:text-[#4338CA] dark:group-hover:text-[#C4B5FD]">
                     {r.title}
                   </h4>
                 </a>
@@ -396,19 +396,19 @@ export function BlogView({ slug, onNavigate }: BlogViewProps) {
         onNavigate={onNavigate}
       />
       <header className="max-w-3xl mb-8">
-        <p className="text-xs font-medium text-[#0f4c5c] dark:text-[#5eead4] mb-2">
+        <p className="text-xs font-medium text-[#4338CA] dark:text-[#C4B5FD] mb-2">
           CalPaycheck Blog · {BLOG_POSTS.length} Articles · Updated December 2026
         </p>
-        <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[#0c222b] dark:text-[#f4fbfc]">
+        <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[#0F1435] dark:text-[#F8FAFC]">
           California Paycheck Blog
         </h1>
-        <p className="mt-3 text-base text-[#2c4a54] dark:text-[#a8c3cb] leading-relaxed">
+        <p className="mt-3 text-base text-[#3A426E] dark:text-[#CBD5E1] leading-relaxed">
           Plain-English guides to California paycheck calculations, 2026 tax brackets, hourly and
           bonus withholding, SDI updates, daily overtime rules, and W-4 vs. DE 4 forms.
         </p>
       </header>
 
-      <div className="flex flex-col gap-4 mb-8 pb-6 border-b border-[#0f4c5c]/15 dark:border-white/10">
+      <div className="flex flex-col gap-4 mb-8 pb-6 border-b border-[#4338CA]/15 dark:border-white/10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex flex-wrap gap-1.5">
             {BLOG_CATEGORIES.map((cat) => (
@@ -418,8 +418,8 @@ export function BlogView({ slug, onNavigate }: BlogViewProps) {
                 onClick={() => setCategory(cat)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                   category === cat
-                    ? 'bg-[#0f4c5c] text-white dark:bg-[#2dd4bf] dark:text-[#041419]'
-                    : 'glass-pill-control text-[#2c4a54] dark:text-[#cbe0e4] hover:border-[#2dd4bf]'
+                    ? 'bg-[#4338CA] text-white dark:bg-[#8B5CF6] dark:text-[#F8FAFC]'
+                    : 'glass-pill-control text-[#3A426E] dark:text-[#CBD5E1] hover:border-[#8B5CF6]'
                 }`}
               >
                 {cat}
@@ -427,7 +427,7 @@ export function BlogView({ slug, onNavigate }: BlogViewProps) {
             ))}
           </div>
           <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-[#4a656e] dark:text-[#84a2ab] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#5B6489] dark:text-[#8E9DC0] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={query}
@@ -438,7 +438,7 @@ export function BlogView({ slug, onNavigate }: BlogViewProps) {
             />
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#38545e] dark:text-[#9cb6bf]">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#47507A] dark:text-[#A5B4D4]">
           <span className="font-medium">Popular searches:</span>
           {popularTopics.map((topic) => (
             <button
@@ -450,8 +450,8 @@ export function BlogView({ slug, onNavigate }: BlogViewProps) {
               }}
               className={`px-2 py-0.5 rounded-sm border transition-colors cursor-pointer ${
                 query.toLowerCase() === topic
-                  ? 'border-[#10b981] text-[#0f4c5c] dark:text-[#34d399] bg-[#10b981]/10'
-                  : 'border-[#0f4c5c]/15 dark:border-white/12 hover:border-[#38bdf8]'
+                  ? 'border-[#8B5CF6] text-[#4338CA] dark:text-[#8B5CF6] bg-[#8B5CF6]/10'
+                  : 'border-[#4338CA]/15 dark:border-white/12 hover:border-[#818CF8]'
               }`}
             >
               {topic}
@@ -462,7 +462,7 @@ export function BlogView({ slug, onNavigate }: BlogViewProps) {
 
       {filtered.length === 0 ? (
         <div className="text-center py-16 glass-panel rounded-2xl">
-          <p className="font-serif text-xl text-[#0c222b] dark:text-[#f4fbfc]">
+          <p className="font-serif text-xl text-[#0F1435] dark:text-[#F8FAFC]">
             No guides match your filter
           </p>
           <button
@@ -471,7 +471,7 @@ export function BlogView({ slug, onNavigate }: BlogViewProps) {
               setCategory('All');
               setQuery('');
             }}
-            className="mt-4 px-4 py-2 text-xs font-semibold rounded-md bg-[#0f4c5c] text-white dark:bg-[#2dd4bf] dark:text-[#041419] cursor-pointer"
+            className="mt-4 px-4 py-2 text-xs font-semibold rounded-md bg-[#4338CA] text-white dark:bg-[#8B5CF6] dark:text-[#F8FAFC] cursor-pointer"
           >
             Clear filters
           </button>
@@ -484,16 +484,16 @@ export function BlogView({ slug, onNavigate }: BlogViewProps) {
               onClick={(e) => handleSpaClick(e, `/blog/${lead.slug}`, onNavigate)}
               className="block glass-panel glass-panel-hover rounded-2xl p-7 sm:p-9"
             >
-              <p className="text-xs text-[#38545e] dark:text-[#9cb6bf]">
+              <p className="text-xs text-[#47507A] dark:text-[#A5B4D4]">
                 {lead.category} · Updated {lead.updated} · {lead.readTime}
               </p>
-              <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold leading-tight text-[#0c222b] dark:text-[#f4fbfc] max-w-3xl">
+              <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold leading-tight text-[#0F1435] dark:text-[#F8FAFC] max-w-3xl">
                 {lead.title}
               </h2>
-              <p className="mt-3 text-base text-[#2c4a54] dark:text-[#a8c3cb] leading-relaxed max-w-2xl">
+              <p className="mt-3 text-base text-[#3A426E] dark:text-[#CBD5E1] leading-relaxed max-w-2xl">
                 {lead.excerpt}
               </p>
-              <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f4c5c] dark:text-[#5eead4]">
+              <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#4338CA] dark:text-[#C4B5FD]">
                 Read full guide
                 <ArrowUpRight className="w-4 h-4" />
               </div>
@@ -512,20 +512,20 @@ export function BlogView({ slug, onNavigate }: BlogViewProps) {
                   className="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs text-[#4a656e] dark:text-[#84a2ab]">
+                    <div className="flex items-center justify-between text-xs text-[#5B6489] dark:text-[#8E9DC0]">
                       <span>{post.category} · {post.readTime}</span>
-                      <span className="font-mono text-[#0f4c5c] dark:text-[#34d399]">
+                      <span className="font-mono text-[#4338CA] dark:text-[#8B5CF6]">
                         {String(idx + 2).padStart(2, '0')}
                       </span>
                     </div>
-                    <h3 className="mt-2.5 font-serif text-xl font-semibold leading-snug text-[#0c222b] dark:text-[#f4fbfc]">
+                    <h3 className="mt-2.5 font-serif text-xl font-semibold leading-snug text-[#0F1435] dark:text-[#F8FAFC]">
                       {post.title}
                     </h3>
-                    <p className="mt-2.5 text-sm text-[#38545e] dark:text-[#9cb6bf] leading-relaxed">
+                    <p className="mt-2.5 text-sm text-[#47507A] dark:text-[#A5B4D4] leading-relaxed">
                       {post.excerpt}
                     </p>
                   </div>
-                  <div className="mt-5 pt-4 border-t border-[#0f4c5c]/12 dark:border-white/10 flex items-center justify-between text-xs font-semibold text-[#0f4c5c] dark:text-[#5eead4]">
+                  <div className="mt-5 pt-4 border-t border-[#4338CA]/12 dark:border-white/10 flex items-center justify-between text-xs font-semibold text-[#4338CA] dark:text-[#C4B5FD]">
                     <span>{post.author}</span>
                     <span>Read post →</span>
                   </div>

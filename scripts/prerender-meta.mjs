@@ -264,39 +264,39 @@ function escapeAttr(str) {
 }
 
 const SSR_CRITICAL_CSS = `<style id="ssr-critical-css">
-  html.dark body{background:#050d1d;color:#f0f9ff;margin:0}
-  html.light body{background:#dff3f5;color:#072133;margin:0}
-  .ssr-shell{min-height:100vh;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(60% 50% at 10% 6%,rgba(16,185,129,.28),transparent 70%),radial-gradient(55% 48% at 92% 8%,rgba(14,165,233,.32),transparent 70%),#050d1d;color:#eef6f7}
-  html.light .ssr-shell{background:radial-gradient(60% 50% at 10% 8%,rgba(16,185,129,.2),transparent 70%),radial-gradient(55% 48% at 92% 10%,rgba(14,165,233,.22),transparent 70%),#dff3f5;color:#072133}
-  .ssr-header{position:sticky;top:0;border-bottom:1px solid rgba(165,243,252,.18);background:rgba(5,16,33,.66);backdrop-filter:blur(20px)}
-  html.light .ssr-header{background:rgba(235,249,252,.76);border-bottom-color:rgba(14,116,144,.16)}
-  .ssr-nav{max-width:72rem;margin:0 auto;padding:0 1.25rem;height:4rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
-  .ssr-brand{font-family:Georgia,serif;font-size:1.35rem;font-weight:700;text-decoration:none;color:inherit}
+  html.dark body{background:#070B24;color:#F8FAFC;margin:0}
+  html.light body{background:#F1F2FA;color:#0F1435;margin:0}
+  .ssr-shell{min-height:100vh;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(58% 50% at 14% 8%,rgba(67,56,202,.36),transparent 70%),radial-gradient(52% 46% at 88% 10%,rgba(139,92,246,.30),transparent 70%),#070B24;color:#F8FAFC}
+  html.light .ssr-shell{background:radial-gradient(58% 50% at 12% 8%,rgba(99,102,241,.16),transparent 70%),radial-gradient(52% 46% at 90% 10%,rgba(139,92,246,.15),transparent 70%),#F1F2FA;color:#0F1435}
+  .ssr-header{position:sticky;top:0;padding:.75rem 1rem 0;z-index:40}
+  .ssr-nav{max-width:80rem;margin:0 auto;padding:0 1.25rem;height:4rem;border-radius:1rem;border:1px solid rgba(196,181,253,.18);background:rgba(10,14,42,.72);backdrop-filter:blur(22px);display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+  html.light .ssr-nav{background:rgba(255,255,255,.78);border-color:rgba(67,56,202,.14)}
+  .ssr-brand{font-family:system-ui,-apple-system,sans-serif;font-size:1.2rem;font-weight:700;text-decoration:none;color:inherit;letter-spacing:-.02em}
   .ssr-links{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.875rem;font-weight:500}
-  .ssr-links a{color:inherit;opacity:.78;text-decoration:none}
-  .ssr-wrap{max-width:72rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
-  .ssr-crumb{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0 0 1.25rem;font-size:.75rem;opacity:.75}
-  .ssr-crumb a{color:#5eead4;text-decoration:none}
-  html.light .ssr-crumb a{color:#0f4c5c}
-  .ssr-shell h1{font-family:Georgia,serif;font-size:clamp(2.25rem,4.5vw,3.5rem);line-height:1.06;margin:0 0 .85rem;font-weight:600}
-  .ssr-lead{font-size:1.05rem;line-height:1.6;max-width:44rem;margin:0 0 2rem;opacity:.84}
+  .ssr-links a{color:inherit;opacity:.82;text-decoration:none}
+  .ssr-wrap{max-width:80rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+  .ssr-crumb{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0 0 1.25rem;font-size:.75rem;opacity:.78}
+  .ssr-crumb a{color:#C4B5FD;text-decoration:none}
+  html.light .ssr-crumb a{color:#4338CA}
+  .ssr-shell h1{font-family:system-ui,-apple-system,sans-serif;font-size:clamp(2.2rem,4.5vw,3.5rem);line-height:1.07;margin:0 0 .85rem;font-weight:700;letter-spacing:-.025em}
+  .ssr-lead{font-size:1.05rem;line-height:1.6;max-width:42rem;margin:0 0 2rem;opacity:.84}
   .ssr-wb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.75rem;margin-bottom:3rem}
   .ssr-col-5{grid-column:span 5/span 5}
   .ssr-col-7{grid-column:span 7/span 7}
   @media(max-width:900px){.ssr-col-5,.ssr-col-7{grid-column:span 12/span 12}}
-  .ssr-card{border:1px solid rgba(165,243,252,.2);border-radius:1rem;background:rgba(13,35,62,.52);padding:1.5rem;margin-top:1.5rem}
-  html.light .ssr-card{background:rgba(255,255,255,.72);border-color:rgba(14,116,144,.18)}
-  .ssr-hero-band{border-radius:1rem 1rem 0 0;background:linear-gradient(125deg,rgba(2,132,199,.86),rgba(16,185,129,.76) 52%,rgba(234,88,12,.72));padding:1.5rem;color:#f4fbfc}
-  .ssr-card h2{font-family:Georgia,serif;font-size:1.25rem;margin:0 0 .85rem}
-  .ssr-bar{height:2.4rem;border-radius:.5rem;background:rgba(165,243,252,.08);margin:.65rem 0}
+  .ssr-card{border:1px solid rgba(196,181,253,.20);border-radius:1rem;background:rgba(25,31,75,.55);padding:1.5rem;margin-top:1.5rem;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+  html.light .ssr-card{background:rgba(255,255,255,.84);border-color:rgba(67,56,202,.15)}
+  .ssr-hero-band{border-radius:1rem 1rem 0 0;background:linear-gradient(130deg,rgba(67,56,202,.88),rgba(109,40,217,.82) 52%,rgba(139,92,246,.74));padding:1.5rem;color:#F8FAFC}
+  .ssr-card h2{font-family:system-ui,-apple-system,sans-serif;font-size:1.25rem;margin:0 0 .85rem;font-weight:600}
+  .ssr-bar{height:2.4rem;border-radius:.75rem;background:rgba(196,181,253,.09);margin:.65rem 0}
   .ssr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.5rem;list-style:none;padding:0;margin:0}
-  .ssr-grid a{display:block;padding:.45rem .65rem;border-radius:.5rem;color:inherit;opacity:.8;text-decoration:none;font-size:.82rem;line-height:1.35}
-  .ssr-footer{max-width:72rem;margin:0 auto;padding:1.5rem 1.25rem 2.5rem;border-top:1px solid rgba(165,243,252,.14);font-size:.8rem;display:flex;flex-wrap:wrap;gap:1rem}
+  .ssr-grid a{display:block;padding:.45rem .65rem;border-radius:.5rem;color:inherit;opacity:.82;text-decoration:none;font-size:.82rem;line-height:1.35}
+  .ssr-footer{max-width:80rem;margin:0 auto;padding:1.5rem 1.25rem 2.5rem;border-top:1px solid rgba(196,181,253,.15);font-size:.8rem;display:flex;flex-wrap:wrap;gap:1rem}
   .ssr-footer a{color:inherit;opacity:.72;text-decoration:none}
 </style>`;
 
 function buildNavHtml() {
-  return `<header class="ssr-header"><nav class="ssr-nav" aria-label="Primary navigation"><a class="ssr-brand" href="/">CalPaycheck</a><div class="ssr-links"><a href="/">Calculator</a><a href="/salaries">Salaries</a><a href="/tax-brackets">Tax Brackets</a><a href="/overtime">Overtime</a><a href="/blog">Blog</a></div></nav></header>`;
+  return `<header class="ssr-header"><nav class="ssr-nav" aria-label="Primary navigation"><a class="ssr-brand" href="/">CalPaycheck</a><div class="ssr-links"><a href="/">Calculators</a><a href="/blog">Guides</a><a href="/blog">Blog</a><a href="/tax-brackets">Tax Information</a><a href="/about">About Us</a></div></nav></header>`;
 }
 
 function buildFooterHtml() {
@@ -325,7 +325,7 @@ function buildBodyContent(route) {
     const postLinks = blogRoutes
       .map((p) => `<li><a href="${p.path}">${escapeAttr(p.heading)}</a></li>`)
       .join('');
-    extra = `<div class="ssr-wb"><div class="ssr-card ssr-col-5" style="margin-top:0"><h2>Your Pay Details</h2><div class="ssr-bar"></div><div class="ssr-bar"></div><div class="ssr-bar"></div><div class="ssr-bar"></div></div><div class="ssr-card ssr-col-7" style="margin-top:0;padding:0;overflow:hidden"><div class="ssr-hero-band"><div style="font-size:.75rem;opacity:.9">Estimated take-home pay · Biweekly</div><div style="font-family:ui-monospace,monospace;font-size:2.4rem;font-weight:600;margin-top:.4rem">$2,228.94</div><div style="font-size:.75rem;opacity:.88;margin-top:.3rem">Annual net $57,952 · Total tax rate 22.7%</div></div><div style="padding:1.5rem"><div class="ssr-bar"></div><div class="ssr-bar"></div><div class="ssr-bar"></div></div></div></div><section class="ssr-card"><h2>Popular California Salaries (2026)</h2><ul class="ssr-grid">${salLinks}</ul></section><section class="ssr-card"><h2>Latest California Paycheck Guides</h2><ul class="ssr-grid">${postLinks}</ul></section>`;
+    extra = `<div class="ssr-wb"><div class="ssr-card ssr-col-5" style="margin-top:0"><h2>Income &amp; Tax Inputs</h2><div class="ssr-bar"></div><div class="ssr-bar"></div><div class="ssr-bar"></div><div class="ssr-bar"></div></div><div class="ssr-card ssr-col-7" style="margin-top:0;padding:0;overflow:hidden"><div class="ssr-hero-band"><div style="font-size:.75rem;opacity:.9">Estimated Net Income · Biweekly</div><div style="font-family:ui-monospace,monospace;font-size:2.4rem;font-weight:600;margin-top:.4rem">$2,228.94</div><div style="font-size:.75rem;opacity:.88;margin-top:.3rem">Annual net $57,952 · Total tax rate 22.7%</div></div><div style="padding:1.5rem"><div class="ssr-bar"></div><div class="ssr-bar"></div><div class="ssr-bar"></div></div></div></div><section class="ssr-card"><h2>Popular California Salaries (2026)</h2><ul class="ssr-grid">${salLinks}</ul></section><section class="ssr-card"><h2>Latest California Paycheck Guides</h2><ul class="ssr-grid">${postLinks}</ul></section>`;
   } else if (route.path === '/salaries') {
     extra = `<section class="ssr-card"><ul class="ssr-grid">${salaries
       .map((amt) => `<li><a href="/salary/${amt}">${fmt0(amt)} After Taxes (2026)</a></li>`)
@@ -341,10 +341,24 @@ function buildBodyContent(route) {
     const authorHtml = Object.values(authorBios)
       .map(
         (a) =>
-          `<li><a href="/about"><strong>${escapeAttr(a.name)}</strong> — ${escapeAttr(a.role)}</a></li>`
+          `<li><strong>${escapeAttr(a.name)}</strong> — ${escapeAttr(a.role)}. ${escapeAttr(a.bio)}</li>`
       )
       .join('');
-    extra = `<section class="ssr-card"><h2>Editorial Team &amp; Contributors</h2><ul class="ssr-grid">${authorHtml}</ul></section>`;
+    extra = `<section class="ssr-card"><h2>Our Mission &amp; Primary Sources</h2><p>CalPaycheck (calpaycheck.online) is an independent California paycheck calculator and payroll education resource. Every rate and threshold is verified against IRS Rev. Proc. 2025-32, Social Security Administration wage caps ($184,500 in 2026; $192,300 in 2027), California FTB Schedules X/Y/Z, California EDD SDI rates (1.3% in 2026; 1.4% in 2027), and California DIR minimum wage rules ($16.90/hr in 2026; $17.40/hr in 2027). All calculations run privately in your browser.</p><h2>Editorial Team &amp; Contributors</h2><ul class="ssr-grid" style="grid-template-columns:1fr;gap:.75rem">${authorHtml}</ul></section>`;
+  } else if (route.path === '/privacy') {
+    extra = `<section class="ssr-card"><h2>Calculator Privacy &amp; Local Storage</h2><p>All paycheck, salary, hourly, overtime, and tax-bracket calculations execute locally in your browser. CalPaycheck does not collect, transmit, store, or sell your salary figures, filing status, or deductions. Essential localStorage stores only your display theme, saved comparison snapshots, and cookie consent choice.</p><h2>Google AdSense &amp; Third-Party Cookies</h2><p>CalPaycheck may use Google AdSense (publisher ca-pub-2709872810064591) to serve ads. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites. We use Google Consent Mode v2 so advertising cookies default to denied until you consent. You can opt out of personalized ads at adssettings.google.com or optout.aboutads.info.</p><h2>California (CCPA/CPRA) &amp; EEA/UK (GDPR) Rights</h2><p>California residents have the right to know, delete, and opt out of the sharing of personal information for cross-context behavioral advertising via Cookie Preferences in our footer. EEA/UK visitors are asked for explicit consent before advertising cookies are placed. CalPaycheck does not knowingly collect data from children under 13. Privacy contact: <a href="mailto:hello@calpaycheck.online" style="color:inherit;text-decoration:underline">hello@calpaycheck.online</a>.</p></section>`;
+  } else if (route.path === '/cookie-policy') {
+    extra = `<section class="ssr-card"><h2>Browser Storage &amp; Advertising Cookies</h2><p>calpaycheck.online uses three essential localStorage keys: calpaycheck_theme_v1 (theme preference), calpaycheck_scenarios_v1 (up to 3 local comparison snapshots), and calpaycheck_cookie_consent_v1 (your privacy choice). Optional Google AdSense / DoubleClick advertising cookies are controlled via Google Consent Mode v2 and remain disabled until you consent. You may withdraw consent anytime via Cookie Preferences in our footer or manage browser cookies directly.</p></section>`;
+  } else if (route.path === '/terms') {
+    extra = `<section class="ssr-card"><h2>Terms of Use</h2><p>By using calpaycheck.online you agree to these Terms &amp; Conditions. All calculators, salary tables, and guides are informational estimates only and do not constitute tax, legal, accounting, or financial advice. Always verify actual withholding with your employer’s payroll system, the IRS, California FTB/EDD, or a licensed CPA. Site content is provided “as is” without warranties and governed by the laws of the State of California, United States. Contact: hello@calpaycheck.online.</p></section>`;
+  } else if (route.path === '/disclaimer') {
+    extra = `<section class="ssr-card"><h2>Tax &amp; Editorial Disclaimer</h2><p>CalPaycheck is an independent website and is not affiliated with, endorsed by, or sponsored by the IRS, SSA, California FTB, California EDD, or California DIR. Estimates are for educational purposes only and may differ from your actual paystub due to W-4/DE 4 elections, supplemental bonus withholding, benefit plans, imputed income, or local wage ordinances.</p></section>`;
+  } else if (route.path === '/editorial-policy') {
+    extra = `<section class="ssr-card"><h2>Sourcing, Labeling &amp; Corrections</h2><p>Every tax figure on CalPaycheck is verified against primary government publications and clearly labeled by tax year (2026 vs. 2027). Advertising never influences our formulas or editorial content. Report corrections to hello@calpaycheck.online.</p></section>`;
+  } else if (route.path === '/advertising-disclosure') {
+    extra = `<section class="ssr-card"><h2>How CalPaycheck Stays Free</h2><p>CalPaycheck displays third-party ads through Google AdSense to support hosting and ongoing tax-table updates. Ads are visually separated and labeled “Advertisement” and never constitute endorsements or influence editorial content.</p></section>`;
+  } else if (route.path === '/contact') {
+    extra = `<section class="ssr-card"><h2>Contact Our Editorial Team</h2><p>Email: <a href="mailto:hello@calpaycheck.online" style="color:inherit;text-decoration:underline">hello@calpaycheck.online</a>. We respond within 1–2 business days for tax-table corrections, local California minimum wage updates, privacy requests, or general feedback. Please do not send SSNs, W-2s, bank numbers, or tax returns via email.</p></section>`;
   } else if (route.salaryAmount) {
     extra = `<section class="ssr-card"><p style="margin:0">Compare ${fmt0(route.salaryAmount)} across Single, Head of Household, and Married Filing Jointly statuses using official 2026 IRS Rev. Proc. 2025-32 federal brackets, California FTB Schedules X/Y/Z, and 1.3% uncapped CA SDI.</p></section>`;
   }
