@@ -131,7 +131,7 @@ const staticRoutes = [
     path: '/blog',
     title: 'California Paycheck Blog (2026) | CalPaycheck',
     description:
-      'Browse 16 California paycheck guides covering 2026 tax brackets, 2027 changes, hourly pay, bonus withholding, SDI rates, overtime, and W-4 vs DE 4 forms.',
+      'Browse 17 California paycheck guides covering 2026 tax brackets, 2027 changes, raises, hourly pay, bonus withholding, SDI rates, overtime, and W-4 vs DE 4 forms.',
     heading: 'California Paycheck Blog',
     type: 'website',
     priority: '0.9',

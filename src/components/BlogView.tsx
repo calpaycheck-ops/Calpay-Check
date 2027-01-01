@@ -75,7 +75,7 @@ function renderDataTable(
           {table.rows.map((r, rIdx) => (
             <tr key={rIdx}>
               {r.map((cell, cIdx) => {
-                const isNumeric = /^(?:minus\s+)?(?:\$[\d,.]+|\d[\d,.]*%?)$/.test(cell.trim());
+                const isNumeric = /^(?:[+-]|minus\s+)?(?:\$[\d,.]+|\d[\d,.]*%?)$/.test(cell.trim());
                 return (
                   <td
                     key={cIdx}

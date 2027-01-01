@@ -56,6 +56,88 @@ export const BLOG_CATEGORIES: ('All' | BlogCategory)[] = [
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'california-paycheck-calculator-after-raise',
+    title: 'California Paycheck Calculator After a Raise: How Much More Will You Get?',
+    seoTitle: 'California Paycheck Calculator After a Raise (2027)',
+    excerpt:
+      'Got a raise in California? See a 2027 example of how much more each paycheck may bring, and how to check your own numbers.',
+    category: 'Take-Home',
+    published: 'December 31, 2026',
+    updated: 'December 31, 2026',
+    readTime: '4 min read',
+    author: 'Elena Morales',
+    authorRole: 'Payroll & Tax Research Editor',
+    keywords: [
+      'California paycheck calculator after a raise',
+      'raise take home pay California 2027',
+      'tax bracket raise California',
+    ],
+    featured: true,
+    relatedSalary: 65000,
+    quickAnswer:
+      'Got a raise? A California paycheck calculator can show how much of it may reach your bank account. Your raise will look smaller after taxes, so check the numbers before you plan your budget.',
+    sections: [
+      {
+        id: 'raise-example-60000-to-65000',
+        heading: 'Example: from $60,000 to $65,000',
+        paragraphs: [
+          'This example uses a biweekly paycheck (26 a year) in 2027, with no benefit deductions.',
+        ],
+        table: {
+          headers: ['Per paycheck', 'Before raise', 'After raise', 'Change'],
+          rows: [
+            ['Gross pay', '$2,307.69', '$2,500.00', '+$192.31'],
+            ['Social Security (6.2%)', '$143.08', '$155.00', '+$11.92'],
+            ['Medicare (1.45%)', '$33.46', '$36.25', '+$2.79'],
+            ['California SDI (1.4%)', '$32.31', '$35.00', '+$2.69'],
+            ['Left before income taxes', '$2,098.84', '$2,273.75', '+$174.91'],
+          ],
+        },
+        afterTableParagraphs: [
+          'Federal and California income taxes will lower the $174.91 further. Use a calculator to estimate your final amount.',
+        ],
+      },
+      {
+        id: 'higher-tax-bracket-raise',
+        heading: 'Can a raise push you into a higher tax bracket?',
+        paragraphs: [
+          'Yes, but the higher rate applies only to the income inside that bracket. It does not apply to your whole salary. Moving into a higher bracket does not, by itself, make your total pay after income tax go down.',
+          'Some benefits and tax credits depend on your income, so check those if you receive any.',
+        ],
+      },
+      {
+        id: 'how-to-check-your-raise',
+        heading: 'How to check your raise',
+        paragraphs: [],
+        orderedList: [
+          'Open the [CalPaycheck California paycheck calculator](/) and check that it uses 2027 rates.',
+          'Enter your old salary and write down the take-home pay.',
+          'Enter your new salary with the same settings.',
+          'Subtract the old result from the new one.',
+          'If your 401(k) is a percentage of pay, include it. The amount you save will rise too.',
+        ],
+      },
+      {
+        id: 'common-questions-raise',
+        heading: 'Common questions',
+        paragraphs: [],
+        faqs: [
+          {
+            question: 'When will I see the raise?',
+            answer:
+              'It depends on your employer’s payroll dates. Your first check after the raise may include only part of the new rate.',
+          },
+          {
+            question: 'Why is my real increase different from the estimate?',
+            answer:
+              'Benefits, tax form choices and payroll rounding can change it. See [why calculator results differ from a paystub](/blog/california-paycheck-calculator-vs-actual-paystub-2026).',
+          },
+        ],
+        disclaimer: 'This article is general information, not tax or legal advice.',
+      },
+    ],
+  },
+  {
     slug: 'california-paycheck-calculator-2027',
     title: 'California Paycheck Calculator 2027: How to Estimate Your Take-Home Pay',
     seoTitle: 'California Paycheck Calculator 2027: Take-Home Pay Guide',
