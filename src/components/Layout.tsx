@@ -2,8 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Menu,
   X,
-  Sun,
-  Moon,
   ChevronDown,
   Search,
   Calculator,
@@ -23,8 +21,6 @@ export interface LayoutProps {
   currentPath: string;
   onNavigate: (path: string) => void;
   onCompareClick: () => void;
-  dark: boolean;
-  onToggleTheme: () => void;
   onOpenCookiePrefs?: () => void;
   savedCount: number;
   children: React.ReactNode;
@@ -96,8 +92,6 @@ export function Layout({
   currentPath,
   onNavigate,
   onCompareClick,
-  dark,
-  onToggleTheme,
   onOpenCookiePrefs,
   savedCount,
   children,
@@ -768,34 +762,6 @@ export function Layout({
                 </span>
                 . Every calculation runs strictly inside your browser for complete privacy.
               </p>
-
-              {/* Surface Theme Switcher */}
-              <div className="mt-5 inline-flex items-center p-1 rounded-xl glass-pill-control">
-                <button
-                  type="button"
-                  onClick={() => !dark && onToggleTheme()}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
-                    dark
-                      ? 'bg-[#4338CA] text-[#F8FAFC] shadow-[0_0_16px_-4px_rgba(139,92,246,0.6)]'
-                      : 'text-[#47507A] hover:text-[#0F1435]'
-                  }`}
-                >
-                  <Moon className="w-3.5 h-3.5" />
-                  Indigo Dark
-                </button>
-                <button
-                  type="button"
-                  onClick={() => dark && onToggleTheme()}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
-                    !dark
-                      ? 'bg-white text-[#0F1435] shadow-xs'
-                      : 'text-[#A5B4D4] hover:text-[#F8FAFC]'
-                  }`}
-                >
-                  <Sun className="w-3.5 h-3.5" />
-                  Pearl Light
-                </button>
-              </div>
             </div>
 
             <div className="md:col-span-2">

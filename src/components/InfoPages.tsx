@@ -275,9 +275,9 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
                   2. Local browser storage (localStorage)
                 </h2>
                 <p>
-                  We use essential browser storage solely to remember your light/dark display theme,
-                  optional paycheck comparison snapshots you save, and your cookie consent choice.
-                  You can clear this data at any time through your browser settings.
+                  We use essential browser storage solely to remember optional paycheck comparison
+                  snapshots you save and your cookie consent choice. You can clear this data at any
+                  time through your browser settings.
                 </p>
               </section>
 
@@ -435,11 +435,6 @@ export function InfoPages({ page, onNavigate, onOpenCookiePrefs }: InfoPageProps
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#4338CA]/10 dark:divide-white/8 text-xs sm:text-sm">
-                      <tr>
-                        <td className="py-2.5 px-3.5 font-mono text-xs">calpaycheck_theme_v1</td>
-                        <td className="py-2.5 px-3.5">Essential (localStorage)</td>
-                        <td className="py-2.5 px-3.5">Remembers Indigo Dark or Pearl Light mode</td>
-                      </tr>
                       <tr>
                         <td className="py-2.5 px-3.5 font-mono text-xs">calpaycheck_scenarios_v1</td>
                         <td className="py-2.5 px-3.5">Essential (localStorage)</td>

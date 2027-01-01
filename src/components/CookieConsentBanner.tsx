@@ -134,8 +134,8 @@ export function CookieConsentBanner({
               </h2>
               <p className="text-xs sm:text-sm leading-relaxed text-[#3A426E] dark:text-[#CBD5E1]">
                 All paycheck calculations run strictly inside your browser. We use essential local
-                storage for theme and saved scenarios, and—when advertising is active—Google AdSense
-                may use cookies only with your consent. Read our{' '}
+                storage for saved scenarios and your privacy choice, and—when advertising is
+                active—Google AdSense may use cookies only with your consent. Read our{' '}
                 <a
                   href="/cookie-policy"
                   onClick={(e) => {
@@ -187,8 +187,7 @@ export function CookieConsentBanner({
                   Essential browser storage
                 </p>
                 <p className="text-xs text-[#47507A] dark:text-[#A5B4D4] mt-0.5 leading-relaxed">
-                  Remembers your dark/light theme, saved comparison snapshots, and cookie choice.
-                  Always active.
+                  Remembers your saved comparison snapshots and cookie choice. Always active.
                 </p>
               </div>
               <span className="text-[11px] font-semibold text-[#4338CA] dark:text-[#C4B5FD] whitespace-nowrap shrink-0 mt-0.5">

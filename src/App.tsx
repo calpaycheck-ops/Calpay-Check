@@ -24,7 +24,6 @@ import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { handleSpaClick } from './components/Breadcrumbs';
 
 const SCENARIOS_KEY = 'calpaycheck_scenarios_v1';
-const THEME_KEY = 'calpaycheck_theme_v1';
 const SITE_ORIGIN = 'https://calpaycheck.online';
 
 function loadScenarios(): SavedScenario[] {
@@ -36,17 +35,6 @@ function loadScenarios(): SavedScenario[] {
   } catch {
     return [];
   }
-}
-
-function loadTheme(): boolean {
-  try {
-    const saved = localStorage.getItem(THEME_KEY);
-    if (saved === 'light') return false;
-    if (saved === 'dark') return true;
-  } catch {
-    // ignore storage errors
-  }
-  return true;
 }
 
 const PATH_ALIASES: Record<string, string> = {
@@ -129,22 +117,18 @@ export default function App() {
   const [scenarios, setScenarios] = useState<SavedScenario[]>(() => loadScenarios());
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [cookiePrefsOpen, setCookiePrefsOpen] = useState(false);
-  const [dark, setDark] = useState<boolean>(() => loadTheme());
 
-  // Clean up pre-rendered SSR inline styles once React mounts cleanly
+  // Clean up pre-rendered SSR inline styles and enforce permanent dark theme once mounted
   useEffect(() => {
     document.getElementById('ssr-critical-css')?.remove();
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark);
-    document.documentElement.classList.toggle('light', !dark);
+    document.documentElement.classList.add('dark');
+    document.documentElement.classList.remove('light');
     try {
-      localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+      localStorage.removeItem('calpaycheck_theme_v1');
     } catch {
       // ignore storage errors
     }
-  }, [dark]);
+  }, []);
 
   useEffect(() => {
     try {
@@ -580,8 +564,6 @@ export default function App() {
         currentPath={path}
         onNavigate={navigate}
         onCompareClick={() => setDrawerOpen(true)}
-        dark={dark}
-        onToggleTheme={() => setDark((prev) => !prev)}
         onOpenCookiePrefs={() => setCookiePrefsOpen(true)}
         savedCount={scenarios.length}
       >
