@@ -158,9 +158,9 @@ export default function App() {
   useEffect(() => {
     if (path === '/' || path === '/calculator') {
       applySeo({
-        title: 'California Paycheck Calculator (2026) | CalPaycheck',
+        title: 'California Paycheck Calculator (2027) | CalPaycheck',
         description:
-          'Free 2026 California Paycheck Calculator. Estimate take-home pay after federal tax, CA income tax, 1.3% SDI, Social Security, and Medicare.',
+          'Free 2027 California Paycheck Calculator. Estimate take home pay with clear breakdowns of federal tax, California state income tax, SDI, Social Security, and Medicare.',
         path: '/',
       });
     } else if (path === '/salaries') {

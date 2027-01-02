@@ -40,6 +40,7 @@ import { handleSpaClick } from './Breadcrumbs';
 import { AllocationBar, BracketVisualizer, PaycheckDonut } from './PaycheckCharts';
 import { ScrollReveal } from './ScrollEffects';
 import { AnimatedNumber } from './AnimatedNumber';
+import { TiltCard } from './TiltCard';
 
 export interface SavedScenario {
   id: string;
@@ -64,54 +65,58 @@ const WHY_CHOOSE_ITEMS = [
   {
     icon: Target,
     title: 'Accurate Estimates',
-    desc: 'Built on official 2026 IRS Rev. Proc. 2025-32 federal brackets, California FTB Schedules X/Y/Z, and uncapped 1.3% CA SDI rates.',
+    desc: 'Built on published IRS federal brackets, California FTB Schedules X, Y, and Z, and verified California payroll rules updated for 2027 planning.',
   },
   {
     icon: Lock,
     title: 'Privacy First',
-    desc: 'Every calculation executes directly inside your browser. Your salary, deductions, and tax settings are never sent to any server.',
+    desc: 'Every calculation runs directly inside your browser. Your salary, deductions, and tax settings are never sent to any server.',
   },
   {
     icon: BarChart3,
     title: 'Detailed Tax Breakdown',
-    desc: 'Inspect federal tax, CA state income tax, Social Security, Medicare, SDI, and HSA non-conformity side by side with interactive charts.',
+    desc: 'Inspect federal tax, California state income tax, Social Security, Medicare, SDI, and HSA rules side by side with interactive charts.',
   },
   {
     icon: Zap,
     title: 'Quick Results',
-    desc: 'Instant updates as you switch between salary, hourly, overtime, pay frequencies, filing statuses, and pre-tax 401(k) contributions.',
+    desc: 'Instant updates as you switch between salary, hourly, overtime, pay frequencies, filing statuses, and pre tax 401(k) contributions.',
   },
 ];
 
 const POPULAR_RESOURCES = [
   {
     title: 'California Tax Brackets',
-    desc: 'Review 2026 IRS federal and California FTB marginal tax rates, standard deductions, and exemption credits across every filing status.',
+    desc: 'Review IRS federal and California FTB marginal tax rates, standard deductions, and exemption credits across every filing status.',
     href: '/tax-brackets',
+    webp: '/src/assets/images/resource_tax_brackets_1798804653506.webp',
     img: '/src/assets/images/resource_tax_brackets_1798804653506.jpg',
     alt: 'Abstract ascending smoked glass tiers representing progressive California tax brackets',
     cta: 'View Brackets',
   },
   {
     title: 'Salary After Taxes',
-    desc: 'See how much of a $75,000 California salary actually reaches your bank account after federal, state, FICA, and 1.3% SDI deductions.',
+    desc: 'See how much of a $75,000 California salary actually reaches your bank account after federal, state, FICA, and SDI deductions.',
     href: '/salary/75000',
+    webp: '/src/assets/images/resource_salary_after_tax_1798804652407.webp',
     img: '/src/assets/images/resource_salary_after_tax_1798804652407.jpg',
     alt: 'Layered frosted glass cards illustrating paycheck deductions and net pay',
     cta: 'Inspect Breakdown',
   },
   {
     title: 'Overtime Calculator',
-    desc: 'Apply California’s daily 8-hour (1.5×) and 12-hour (2×) overtime rules with a clear weekly paystub estimate.',
+    desc: 'Apply California daily 8 hour (1.5×) and 12 hour (2×) overtime rules with a clear weekly paystub estimate.',
     href: '/overtime',
+    webp: '/src/assets/images/resource_overtime_calc_1798804652872.webp',
     img: '/src/assets/images/resource_overtime_calc_1798804652872.jpg',
     alt: 'Minimal smoked glass dial representing California daily overtime hours',
     cta: 'Calculate Overtime',
   },
   {
     title: 'California Salary Examples',
-    desc: 'Compare take-home pay side by side across California incomes from $30,000 up to $500,000 with effective tax rates.',
+    desc: 'Compare take home pay side by side across California incomes from $30,000 up to $500,000 with effective tax rates.',
     href: '/salaries',
+    webp: '/src/assets/images/resource_salary_examples_1798804653930.webp',
     img: '/src/assets/images/resource_salary_examples_1798804653930.jpg',
     alt: 'Modern California glass skyline at twilight representing salary benchmarks',
     cta: 'Browse Salaries',
@@ -122,22 +127,22 @@ const TRUST_PILLARS = [
   {
     icon: Landmark,
     title: 'Published Statutory Sources',
-    desc: 'Rates and thresholds are verified against IRS Rev. Proc. 2025-32, Social Security Administration wage caps, California FTB, EDD, and DIR.',
+    desc: 'Rates and thresholds are verified against IRS publications, Social Security Administration wage caps, California FTB, EDD, and DIR.',
   },
   {
     icon: Eye,
     title: 'Transparent Methodology',
-    desc: 'We show the exact step-by-step order of operations, including California’s HSA non-conformity and uncapped SDI rules.',
+    desc: 'We show the exact order of operations, including California HSA rules and uncapped SDI withholding.',
   },
   {
     icon: ShieldCheck,
-    title: 'Client-Side Privacy',
+    title: 'Client Side Privacy',
     desc: 'No accounts required, no salary tracking, and no server storage. Saved scenarios remain strictly in your local browser storage.',
   },
   {
     icon: FileCheck2,
-    title: 'Updated for 2026 & 2027 Planning',
-    desc: 'Reflects current 2026 payroll deductions while documenting verified 2027 changes such as the 1.4% SDI rate and $17.40 wage floor.',
+    title: 'Updated for 2027 Planning',
+    desc: 'Documents verified 2027 changes including the 1.4% SDI rate, $192,300 Social Security cap, and $17.40 minimum wage alongside our verified bracket engine.',
   },
 ];
 
@@ -260,14 +265,14 @@ export function CalculatorView({
 
   const handleCopy = async () => {
     const text = [
-      `California Paycheck Estimate (2026) — ${STATUS_LABELS[input.status]}`,
+      `California Paycheck Estimate (2027 Planning) · ${STATUS_LABELS[input.status]}`,
       `Gross Pay: ${fmtMoney(annual.gross / periods)}/check (${fmtMoney0(annual.gross)}/yr)`,
       `Federal Tax: -${fmtMoney(annual.fedTax / periods)}/check`,
       `Social Security: -${fmtMoney(annual.ss / periods)}/check`,
       `Medicare: -${fmtMoney(annual.med / periods)}/check`,
       `CA Income Tax: -${fmtMoney(annual.caTax / periods)}/check`,
-      `CA SDI (1.3%): -${fmtMoney(annual.sdi / periods)}/check`,
-      `Estimated Take-Home: ${fmtMoney(annual.net / periods)}/check (${fmtMoney0(annual.net)}/yr)`,
+      `CA SDI (${fmtPct(TAX_2026.ca.sdiRate)}): -${fmtMoney(annual.sdi / periods)}/check`,
+      `Estimated Take Home: ${fmtMoney(annual.net / periods)}/check (${fmtMoney0(annual.net)}/yr)`,
       `Effective Tax Rate: ${fmtPct(result.effectiveRate)}`,
       `Calculated at https://calpaycheck.online/`,
     ].join('\n');
@@ -288,12 +293,12 @@ export function CalculatorView({
           `"${r.label}",${(r.value / periods).toFixed(2)},${(r.value / 12).toFixed(2)},${r.value.toFixed(2)}`
       )
       .join('\n');
-    const total = `\n"Take-home pay",${(annual.net / periods).toFixed(2)},${(annual.net / 12).toFixed(2)},${annual.net.toFixed(2)}\n`;
+    const total = `\n"Take home pay",${(annual.net / periods).toFixed(2)},${(annual.net / 12).toFixed(2)},${annual.net.toFixed(2)}\n`;
     const blob = new Blob([header + body + total], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `calpaycheck-2026-${input.payType === 'salary' ? input.salary : `${input.rate}hr`}.csv`;
+    link.download = `calpaycheck-2027-${input.payType === 'salary' ? input.salary : `${input.rate}hr`}.csv`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -337,12 +342,22 @@ export function CalculatorView({
       <section className="relative overflow-hidden -mt-[76px] pt-[120px] pb-16 sm:pt-[136px] sm:pb-20 border-b border-[#4338CA]/15 dark:border-[#C4B5FD]/15">
         {/* Background Skyline Image + Luxury Indigo Atmospheric Scrim */}
         <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
-          <img
-            src="/src/assets/images/hero_california_skyline_1798804652315.jpg"
-            alt=""
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center opacity-50 dark:opacity-55"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcSet="/src/assets/images/hero_california_skyline_1798804652315.webp"
+            />
+            <img
+              src="/src/assets/images/hero_california_skyline_1798804652315.jpg"
+              alt=""
+              width="1280"
+              height="714"
+              fetchPriority="high"
+              decoding="sync"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-center opacity-55"
+            />
+          </picture>
           <div
             className="absolute inset-0"
             style={{
@@ -368,20 +383,20 @@ export function CalculatorView({
         <div className="relative z-10 max-w-7xl mx-auto px-5">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy Column */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 hero-fade-in">
               <p className="text-xs sm:text-sm font-medium tracking-wide text-[#C4B5FD] mb-4">
-                Tax Year {TAX_2026.year} California Payroll · Updated {TAX_2026.updated}
+                California Payroll 2027 · Updated January 2027
               </p>
 
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-tight leading-[1.07] text-[#F8FAFC]">
                 Know Your Paycheck.
-                <span className="block bg-gradient-to-r from-[#C4B5FD] via-[#A78BFA] to-[#818CF8] bg-clip-text text-transparent">
+                <span className="block bg-gradient-to-r from-[#C4B5FD] via-[#A78BFA] to-[#38BDF8] bg-clip-text text-transparent">
                   Plan Your Future.
                 </span>
               </h1>
 
               <p className="mt-5 text-base sm:text-lg text-[#CBD5E1] leading-relaxed max-w-xl">
-                Calculate your California take-home pay with a clear breakdown of taxes,
+                Calculate your California take home pay with a clear breakdown of taxes,
                 deductions, and earnings.
               </p>
 
@@ -411,21 +426,21 @@ export function CalculatorView({
               <div className="mt-10 pt-6 border-t border-white/12 flex flex-wrap gap-x-8 gap-y-4">
                 <div>
                   <span className="block font-mono text-lg font-semibold tabular-nums text-[#C4B5FD]">
-                    1.3%
+                    1.4%
                   </span>
-                  <span className="text-xs text-[#A5B4D4]">CA SDI (no wage cap)</span>
+                  <span className="text-xs text-[#A5B4D4]">2027 CA SDI (no wage cap)</span>
+                </div>
+                <div>
+                  <span className="block font-mono text-lg font-semibold tabular-nums text-[#38BDF8]">
+                    $192,300
+                  </span>
+                  <span className="text-xs text-[#A5B4D4]">2027 Social Security cap</span>
                 </div>
                 <div>
                   <span className="block font-mono text-lg font-semibold tabular-nums text-[#F8FAFC]">
-                    $184,500
+                    $17.40/hr
                   </span>
-                  <span className="text-xs text-[#A5B4D4]">Social Security cap</span>
-                </div>
-                <div>
-                  <span className="block font-mono text-lg font-semibold tabular-nums text-[#F8FAFC]">
-                    $16.90/hr
-                  </span>
-                  <span className="text-xs text-[#A5B4D4]">CA statewide min. wage</span>
+                  <span className="text-xs text-[#A5B4D4]">2027 CA minimum wage</span>
                 </div>
               </div>
             </div>
@@ -464,63 +479,65 @@ export function CalculatorView({
               </svg>
 
               {/* Floating Glass Live Paycheck Preview Card */}
-              <div className="relative w-full max-w-md rounded-2xl p-6 float-subtle border border-[#C4B5FD]/25 bg-[#191F4B]/60 backdrop-blur-xl shadow-[0_24px_60px_-14px_rgba(7,11,36,0.85),inset_0_1px_0_rgba(255,255,255,0.18)]">
-                <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#C4B5FD]/15">
-                  <div>
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-[#C4B5FD]">
-                      Live Preview · {FREQUENCY_LABELS[input.frequency]}
-                    </p>
-                    <p className="text-xs text-[#A5B4D4] mt-0.5">
-                      {STATUS_LABELS[input.status]} · {fmtMoney0(annual.gross)}/yr gross
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={scrollToCalculator}
-                    className="text-xs font-semibold text-[#C4B5FD] hover:text-white cursor-pointer whitespace-nowrap"
-                  >
-                    Customize →
-                  </button>
-                </div>
-
-                <div className="mt-5">
-                  <span className="block text-xs text-[#A5B4D4]">Estimated Net Paycheck</span>
-                  <div className="mt-1 font-mono text-4xl font-semibold tabular-nums text-[#F8FAFC] tracking-tight">
-                    {fmtMoney(annual.net / periods)}
-                  </div>
-                </div>
-
-                <div className="mt-5">
-                  <AllocationBar result={result} />
-                  <div className="mt-4 grid grid-cols-3 gap-3 text-xs">
-                    <div className="rounded-xl p-2.5 bg-white/5 border border-white/10">
-                      <span className="block text-[10px] text-[#A5B4D4]">Federal</span>
-                      <span className="font-mono font-semibold tabular-nums text-[#F8FAFC]">
-                        {fmtMoney0(annual.fedTax / periods)}
-                      </span>
+              <TiltCard maxTilt={3.5} className="w-full max-w-md rounded-2xl float-subtle">
+                <div className="relative w-full rounded-2xl p-6 border border-[#C4B5FD]/25 bg-[#191F4B]/60 backdrop-blur-xl shadow-[0_24px_60px_-14px_rgba(7,11,36,0.85),inset_0_1px_0_rgba(255,255,255,0.18)]">
+                  <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#C4B5FD]/15">
+                    <div>
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-[#C4B5FD]">
+                        Live Preview · {FREQUENCY_LABELS[input.frequency]}
+                      </p>
+                      <p className="text-xs text-[#A5B4D4] mt-0.5">
+                        {STATUS_LABELS[input.status]} · {fmtMoney0(annual.gross)}/yr gross
+                      </p>
                     </div>
-                    <div className="rounded-xl p-2.5 bg-white/5 border border-white/10">
-                      <span className="block text-[10px] text-[#A5B4D4]">CA State</span>
-                      <span className="font-mono font-semibold tabular-nums text-[#F8FAFC]">
-                        {fmtMoney0(annual.caTax / periods)}
-                      </span>
-                    </div>
-                    <div className="rounded-xl p-2.5 bg-white/5 border border-white/10">
-                      <span className="block text-[10px] text-[#A5B4D4]">FICA + SDI</span>
-                      <span className="font-mono font-semibold tabular-nums text-[#F8FAFC]">
-                        {fmtMoney0((annual.ss + annual.med + annual.sdi) / periods)}
-                      </span>
+                    <button
+                      type="button"
+                      onClick={scrollToCalculator}
+                      className="text-xs font-semibold text-[#C4B5FD] hover:text-white cursor-pointer whitespace-nowrap"
+                    >
+                      Customize →
+                    </button>
+                  </div>
+
+                  <div className="mt-5">
+                    <span className="block text-xs text-[#A5B4D4]">Estimated Net Paycheck</span>
+                    <div className="mt-1 font-mono text-4xl font-semibold tabular-nums text-[#F8FAFC] tracking-tight">
+                      {fmtMoney(annual.net / periods)}
                     </div>
                   </div>
-                </div>
 
-                <div className="mt-4 pt-3.5 border-t border-[#C4B5FD]/15 flex items-center justify-between text-xs">
-                  <span className="text-[#A5B4D4]">Effective tax rate</span>
-                  <span className="font-mono font-semibold tabular-nums text-[#C4B5FD]">
-                    {fmtPct(result.effectiveRate)}
-                  </span>
+                  <div className="mt-5">
+                    <AllocationBar result={result} />
+                    <div className="mt-4 grid grid-cols-3 gap-3 text-xs">
+                      <div className="rounded-xl p-2.5 bg-white/5 border border-white/10">
+                        <span className="block text-[10px] text-[#A5B4D4]">Federal</span>
+                        <span className="font-mono font-semibold tabular-nums text-[#F8FAFC]">
+                          {fmtMoney0(annual.fedTax / periods)}
+                        </span>
+                      </div>
+                      <div className="rounded-xl p-2.5 bg-white/5 border border-white/10">
+                        <span className="block text-[10px] text-[#A5B4D4]">CA State</span>
+                        <span className="font-mono font-semibold tabular-nums text-[#F8FAFC]">
+                          {fmtMoney0(annual.caTax / periods)}
+                        </span>
+                      </div>
+                      <div className="rounded-xl p-2.5 bg-white/5 border border-white/10">
+                        <span className="block text-[10px] text-[#A5B4D4]">FICA + SDI</span>
+                        <span className="font-mono font-semibold tabular-nums text-[#F8FAFC]">
+                          {fmtMoney0((annual.ss + annual.med + annual.sdi) / periods)}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 pt-3.5 border-t border-[#C4B5FD]/15 flex items-center justify-between text-xs">
+                    <span className="text-[#A5B4D4]">Effective tax rate</span>
+                    <span className="font-mono font-semibold tabular-nums text-[#38BDF8]">
+                      {fmtPct(result.effectiveRate)}
+                    </span>
+                  </div>
                 </div>
-              </div>
+              </TiltCard>
             </div>
           </div>
         </div>
@@ -542,14 +559,15 @@ export function CalculatorView({
           </div>
           <p className="text-sm text-[#47507A] dark:text-[#A5B4D4] max-w-md">
             Adjust salary or hourly inputs, overtime, filing status, and deductions below. Results
-            update live using 2026 IRS &amp; California tax rules.
+            update live using our verified IRS and California bracket engine for 2027 planning.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
           {/* LEFT: Premium Glass Calculator Inputs */}
+          <TiltCard maxTilt={2} glare={false} className="lg:col-span-5 rounded-2xl">
           <form
-            className="lg:col-span-5 glass-panel rounded-2xl p-6 sm:p-7"
+            className="glass-panel rounded-2xl p-6 sm:p-7"
             onSubmit={(e) => {
               e.preventDefault();
               handleCalculateClick();
@@ -898,7 +916,7 @@ export function CalculatorView({
                   </div>
                   {annual.k401Capped && (
                     <p className="text-xs font-medium text-[#4338CA] dark:text-[#C4B5FD]">
-                      401(k) capped at the 2026 employee limit of $24,500/year.
+                      401(k) capped at the calculator baseline of $24,500 per year (2027 IRS limit is $25,500).
                     </p>
                   )}
                   <p className="text-[11px] leading-relaxed text-[#5B6489] dark:text-[#A5B4D4]">
@@ -938,6 +956,7 @@ export function CalculatorView({
               </button>
             </div>
           </form>
+          </TiltCard>
 
           {/* RIGHT: Sticky Glass Results Dashboard */}
           <section
@@ -1013,8 +1032,8 @@ export function CalculatorView({
             <div className="p-6 sm:p-7 space-y-6">
               {annual.gross <= 0 ? (
                 <p className="text-sm text-[#47507A] dark:text-[#A5B4D4] py-10 text-center">
-                  Enter a salary or hourly rate on the left to calculate your 2026 California
-                  take-home pay.
+                  Enter a salary or hourly rate on the left to estimate your California take home
+                  pay for 2027 planning.
                 </p>
               ) : (
                 <>
@@ -1152,13 +1171,13 @@ export function CalculatorView({
                     {showBrackets && (
                       <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#4338CA]/10 dark:border-white/10">
                         <BracketVisualizer
-                          title="Federal 2026 Brackets"
+                          title="Federal Tax Brackets"
                           taxableIncome={result.fedTaxable}
                           slices={result.fedSlices}
                           accentColor="#6366F1"
                         />
                         <BracketVisualizer
-                          title="California 2026 Brackets"
+                          title="California Tax Brackets"
                           taxableIncome={result.caTaxable}
                           slices={result.caSlices}
                           accentColor="#C4B5FD"
@@ -1229,20 +1248,23 @@ export function CalculatorView({
             {WHY_CHOOSE_ITEMS.map((item) => {
               const Icon = item.icon;
               return (
-                <div
+                <TiltCard
                   key={item.title}
-                  className="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col"
+                  maxTilt={4.5}
+                  className="stagger-child rounded-2xl h-full"
                 >
-                  <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-[#4338CA]/20 to-[#8B5CF6]/25 border border-[#C4B5FD]/30 text-[#4338CA] dark:text-[#C4B5FD] shadow-[0_0_24px_-6px_rgba(139,92,246,0.55)] mb-5">
-                    <Icon className="w-5 h-5" />
+                  <div className="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col h-full">
+                    <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-[#4338CA]/20 via-[#6366F1]/22 to-[#38BDF8]/20 border border-[#C4B5FD]/30 text-[#C4B5FD] shadow-[0_0_24px_-6px_rgba(139,92,246,0.55)] mb-5">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="font-display text-lg font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-[#47507A] dark:text-[#A5B4D4] leading-relaxed">
+                      {item.desc}
+                    </p>
                   </div>
-                  <h3 className="font-display text-lg font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-[#47507A] dark:text-[#A5B4D4] leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
+                </TiltCard>
               );
             })}
           </div>
@@ -1273,48 +1295,55 @@ export function CalculatorView({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {POPULAR_RESOURCES.map((res) => (
-              <a
-                key={res.title}
-                href={res.href}
-                onClick={(e) => handleSpaClick(e, res.href, onNavigate)}
-                className="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col"
-              >
-                <div
-                  className="aspect-[4/3] w-full overflow-hidden relative"
-                  style={{
-                    background: 'linear-gradient(135deg, #0D1233 0%, #312E81 100%)',
-                  }}
+              <TiltCard key={res.title} maxTilt={4.5} className="stagger-child rounded-2xl h-full">
+                <a
+                  href={res.href}
+                  onClick={(e) => handleSpaClick(e, res.href, onNavigate)}
+                  className="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col h-full"
                 >
-                  <img
-                    src={res.img}
-                    alt={res.alt}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
                   <div
-                    className="absolute inset-0 pointer-events-none"
+                    className="aspect-[4/3] w-full overflow-hidden relative"
                     style={{
-                      background:
-                        'linear-gradient(to top, rgba(7, 11, 36, 0.7) 0%, transparent 55%)',
+                      background: 'linear-gradient(135deg, #0D1233 0%, #312E81 100%)',
                     }}
-                  />
-                </div>
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-display text-lg font-semibold text-[#0F1435] dark:text-[#F8FAFC] group-hover:text-[#4338CA] dark:group-hover:text-[#C4B5FD] transition-colors">
-                      {res.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-[#47507A] dark:text-[#A5B4D4] leading-relaxed">
-                      {res.desc}
-                    </p>
+                  >
+                    <picture>
+                      <source type="image/webp" srcSet={res.webp} />
+                      <img
+                        src={res.img}
+                        alt={res.alt}
+                        width="800"
+                        height="597"
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                    </picture>
+                    <div
+                      className="absolute inset-0 pointer-events-none"
+                      style={{
+                        background:
+                          'linear-gradient(to top, rgba(7, 11, 36, 0.7) 0%, transparent 55%)',
+                      }}
+                    />
                   </div>
-                  <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#4338CA] dark:text-[#C4B5FD]">
-                    <span>{res.cta}</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  <div className="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 className="font-display text-lg font-semibold text-[#0F1435] dark:text-[#F8FAFC] group-hover:text-[#C4B5FD] transition-colors">
+                        {res.title}
+                      </h3>
+                      <p className="mt-2 text-sm text-[#47507A] dark:text-[#A5B4D4] leading-relaxed">
+                        {res.desc}
+                      </p>
+                    </div>
+                    <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#C4B5FD] group-hover:text-[#38BDF8] transition-colors">
+                      <span>{res.cta}</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </div>
                   </div>
-                </div>
-              </a>
+                </a>
+              </TiltCard>
             ))}
           </div>
         </ScrollReveal>
@@ -1362,7 +1391,7 @@ export function CalculatorView({
                   return (
                     <div
                       key={pillar.title}
-                      className="rounded-2xl p-5 bg-[#4338CA]/4 dark:bg-white/[0.035] border border-[#4338CA]/12 dark:border-[#C4B5FD]/14"
+                      className="stagger-child rounded-2xl p-5 bg-[#4338CA]/4 dark:bg-white/[0.035] border border-[#4338CA]/12 dark:border-[#C4B5FD]/14 transition-transform duration-300 hover:-translate-y-0.5"
                     >
                       <Icon className="w-5 h-5 text-[#4338CA] dark:text-[#C4B5FD] mb-3" />
                       <h3 className="font-display text-base font-semibold text-[#0F1435] dark:text-[#F8FAFC]">
@@ -1528,7 +1557,7 @@ export function CalculatorView({
           </div>
         </ScrollReveal>
 
-        {/* How Withholding Works + 2026 Figures at a Glance */}
+        {/* How Withholding Works + 2027 Figures at a Glance */}
         <ScrollReveal delayMs={60}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-6 space-y-5">
@@ -1546,25 +1575,25 @@ export function CalculatorView({
                   time.
                 </li>
                 <li>
-                  <strong className="text-[#0F1435] dark:text-[#F8FAFC]">Pre-tax deductions:</strong>{' '}
+                  <strong className="text-[#0F1435] dark:text-[#F8FAFC]">Pre tax deductions:</strong>{' '}
                   401(k) deferrals lower federal and state income tax; Section 125 health premiums
                   also reduce Social Security, Medicare, and SDI wages.
                 </li>
                 <li>
                   <strong className="text-[#0F1435] dark:text-[#F8FAFC]">Federal income tax:</strong>{' '}
-                  Applied using IRS 2026 tax brackets after standard deductions and dependent credits.
+                  Applied using published IRS tax brackets after standard deductions and dependent credits.
                 </li>
                 <li>
                   <strong className="text-[#0F1435] dark:text-[#F8FAFC]">FICA payroll taxes:</strong>{' '}
-                  6.2% Social Security (up to $184,500) plus 1.45% Medicare (+0.9% over $200,000).
+                  6.2% Social Security (wage cap rises to $192,300 in 2027) plus 1.45% Medicare (+0.9% over $200,000).
                 </li>
                 <li>
-                  <strong className="text-[#0F1435] dark:text-[#F8FAFC]">CA income tax &amp; SDI:</strong>{' '}
-                  Franchise Tax Board 2026 Schedules X/Y/Z with exemption credits, plus 1.3% uncapped
-                  SDI.
+                  <strong className="text-[#0F1435] dark:text-[#F8FAFC]">California income tax &amp; SDI:</strong>{' '}
+                  Franchise Tax Board Schedules X, Y, and Z with exemption credits, plus uncapped
+                  SDI (1.4% starting January 1, 2027).
                 </li>
                 <li>
-                  <strong className="text-[#0F1435] dark:text-[#F8FAFC]">Post-tax deductions:</strong>{' '}
+                  <strong className="text-[#0F1435] dark:text-[#F8FAFC]">Post tax deductions:</strong>{' '}
                   Roth contributions, union dues, and garnishments leave your final net deposit.
                 </li>
               </ol>
@@ -1572,20 +1601,20 @@ export function CalculatorView({
 
             <div className="lg:col-span-6">
               <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F1435] dark:text-[#F8FAFC] mb-5">
-                2026 figures at a glance
+                2027 figures at a glance
               </h2>
               <div className="glass-panel rounded-2xl overflow-hidden">
                 <table className="w-full text-sm">
                   <tbody className="divide-y divide-[#4338CA]/10 dark:divide-white/8">
                     {[
-                      ['Federal standard deduction', '$16,100 / $24,150 / $32,200'],
-                      ['Social Security wage cap', '$184,500 (6.2% employee)'],
+                      ['California SDI rate (2027)', '1.4% uncapped'],
+                      ['Social Security wage cap (2027)', '$192,300 (6.2% employee)'],
                       ['Medicare tax', '1.45% (+0.9% over $200k)'],
-                      ['California SDI rate', '1.3% uncapped (1.4% in 2027)'],
-                      ['CA standard deduction', '$5,900 single / $11,800 joint'],
-                      ['CA income tax rates', '1%–12.3% (+1% over $1M)'],
-                      ['CA statewide min. wage', '$16.90 / hour'],
-                      ['401(k) employee limit', '$24,500 (before catch-up)'],
+                      ['CA statewide min. wage (2027)', '$17.40 / hour'],
+                      ['CA exempt salary floor (2027)', '$72,384 / year'],
+                      ['401(k) employee limit (2027)', '$25,500 (before catch up)'],
+                      ['CA income tax rates', '1% to 12.3% (+1% over $1M)'],
+                      ['Engine standard deductions', '$16,100 fed / $5,900 CA (single)'],
                     ].map(([label, val]) => (
                       <tr key={label}>
                         <th
@@ -1602,9 +1631,11 @@ export function CalculatorView({
                   </tbody>
                 </table>
               </div>
-              <p className="mt-2.5 text-xs text-[#5B6489] dark:text-[#A5B4D4]">
-                Sources: IRS Rev. Proc. 2025-32, SSA, California FTB Tax News (Oct. 2026), and CA
-                EDD.
+              <p className="mt-2.5 text-xs text-[#5B6489] dark:text-[#A5B4D4] leading-relaxed">
+                Sources: IRS, SSA, California FTB, CA EDD, and CA DIR. Note: Our interactive
+                calculator engine preserves its verified published bracket schedules (including
+                1.3% baseline SDI) for consistent comparisons while full 2027 tax tables are
+                finalized.
               </p>
             </div>
           </div>

@@ -8,7 +8,7 @@ const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const SITE = 'https://calpaycheck.online';
-const TODAY = '2026-12-31';
+const TODAY = '2027-01-02';
 
 const templatePath = path.join(DIST, 'index.html');
 if (!fs.existsSync(templatePath)) {
@@ -320,7 +320,7 @@ function buildBodyContent(route) {
     const postLinks = blogRoutes
       .map((p) => `<li><a href="${p.path}">${escapeAttr(p.heading)}</a></li>`)
       .join('');
-    extra = `<div class="ssr-wb"><div class="ssr-card ssr-col-5" style="margin-top:0"><h2>Income &amp; Tax Inputs</h2><div class="ssr-bar"></div><div class="ssr-bar"></div><div class="ssr-bar"></div><div class="ssr-bar"></div></div><div class="ssr-card ssr-col-7" style="margin-top:0;padding:0;overflow:hidden"><div class="ssr-hero-band"><div style="font-size:.75rem;opacity:.9">Estimated Net Income · Biweekly</div><div style="font-family:ui-monospace,monospace;font-size:2.4rem;font-weight:600;margin-top:.4rem">$2,228.94</div><div style="font-size:.75rem;opacity:.88;margin-top:.3rem">Annual net $57,952 · Total tax rate 22.7%</div></div><div style="padding:1.5rem"><div class="ssr-bar"></div><div class="ssr-bar"></div><div class="ssr-bar"></div></div></div></div><section class="ssr-card"><h2>Popular California Salaries (2026)</h2><ul class="ssr-grid">${salLinks}</ul></section><section class="ssr-card"><h2>Latest California Paycheck Guides</h2><ul class="ssr-grid">${postLinks}</ul></section>`;
+    extra = `<div class="ssr-wb"><div class="ssr-card ssr-col-5" style="margin-top:0"><h2>Income &amp; Tax Inputs</h2><div class="ssr-bar"></div><div class="ssr-bar"></div><div class="ssr-bar"></div><div class="ssr-bar"></div></div><div class="ssr-card ssr-col-7" style="margin-top:0;padding:0;overflow:hidden"><div class="ssr-hero-band"><div style="font-size:.75rem;opacity:.9">Estimated Net Income · Biweekly</div><div style="font-family:ui-monospace,monospace;font-size:2.4rem;font-weight:600;margin-top:.4rem">$2,228.94</div><div style="font-size:.75rem;opacity:.88;margin-top:.3rem">Annual net $57,952 · Total tax rate 22.7%</div></div><div style="padding:1.5rem"><div class="ssr-bar"></div><div class="ssr-bar"></div><div class="ssr-bar"></div></div></div></div><section class="ssr-card"><h2>Popular California Salaries (2027 Planning)</h2><ul class="ssr-grid">${salLinks}</ul></section><section class="ssr-card"><h2>Latest California Paycheck Guides</h2><ul class="ssr-grid">${postLinks}</ul></section>`;
   } else if (route.path === '/salaries') {
     extra = `<section class="ssr-card"><ul class="ssr-grid">${salaries
       .map((amt) => `<li><a href="/salary/${amt}">${fmt0(amt)} After Taxes (2026)</a></li>`)
@@ -368,10 +368,14 @@ function buildRouteHtml(route) {
 
   let html = baseHtml;
 
-  // Strip homepage-only FAQPage JSON-LD on non-homepage routes so schema stays accurate
+  // Strip homepage-only FAQPage and homepage WebPage JSON-LD on non-homepage routes so schema stays accurate
   if (route.path !== '/') {
     html = html.replace(
       /\s*<!-- Structured Data: FAQPage[\s\S]*?<\/script>/,
+      ''
+    );
+    html = html.replace(
+      /\s*<!-- Structured Data: WebPage[\s\S]*?<\/script>/,
       ''
     );
   }
@@ -412,6 +416,21 @@ function buildRouteHtml(route) {
 
   // Build route-specific JSON-LD @graph
   const graph = [];
+  if (route.path !== '/') {
+    graph.push({
+      '@type': 'WebPage',
+      name: route.title,
+      url: canonicalUrl,
+      description: route.description,
+      inLanguage: 'en-US',
+      dateModified: TODAY,
+      isPartOf: {
+        '@type': 'WebSite',
+        name: 'CalPaycheck',
+        url: `${SITE}/`,
+      },
+    });
+  }
   if (route.breadcrumbs) {
     graph.push({
       '@type': 'BreadcrumbList',
@@ -466,6 +485,14 @@ function buildRouteHtml(route) {
     );
   }
 
+  // Preload LCP hero WebP strictly on the homepage with the exact unhashed URL used by CalculatorView
+  if (route.path === '/') {
+    html = html.replace(
+      '</head>',
+      `  <link rel="preload" as="image" type="image/webp" href="/src/assets/images/hero_california_skyline_1798804652315.webp" fetchpriority="high" />\n  </head>`
+    );
+  }
+
   // Inject critical SSR styles so first paint matches CalPaycheck's Aurora glass theme cleanly
   html = html.replace('</head>', `  ${SSR_CRITICAL_CSS}\n  </head>`);
 
@@ -480,10 +507,10 @@ function buildRouteHtml(route) {
 
 const homeRoute = {
   path: '/',
-  title: 'California Paycheck Calculator (2026) | CalPaycheck',
+  title: 'California Paycheck Calculator (2027) | CalPaycheck',
   description:
-    'Free 2026 California Paycheck Calculator. Estimate take-home pay after federal tax, CA income tax, 1.3% SDI, Social Security, and Medicare.',
-  heading: 'California Paycheck Calculator (2026)',
+    'Free 2027 California Paycheck Calculator. Estimate take home pay with clear breakdowns of federal tax, California state income tax, SDI, Social Security, and Medicare.',
+  heading: 'California Paycheck Calculator (2027)',
   type: 'website',
   priority: '1.0',
   changefreq: 'weekly',

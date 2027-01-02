@@ -29,13 +29,13 @@ export interface LayoutProps {
 const CALCULATOR_ITEMS = [
   {
     label: 'Paycheck Calculator',
-    desc: 'Full 2026 CA federal, state, FICA & SDI estimate',
+    desc: 'Full 2027 California federal, state, FICA & SDI estimate',
     path: '/',
     icon: Calculator,
   },
   {
     label: 'Salary After Taxes',
-    desc: 'Browse take-home pay from $30k to $500k',
+    desc: 'Browse take home pay from $30k to $500k',
     path: '/salaries',
     icon: DollarSign,
   },
@@ -50,7 +50,7 @@ const CALCULATOR_ITEMS = [
 const GUIDE_ITEMS = [
   {
     label: 'All Guides & Blog',
-    desc: `${BLOG_POSTS.length} plain-language California payroll articles`,
+    desc: `${BLOG_POSTS.length} plain language California payroll articles`,
     path: '/blog',
     icon: BookOpen,
   },
@@ -68,7 +68,7 @@ const GUIDE_ITEMS = [
   },
   {
     label: 'California Tax Brackets',
-    desc: '2026 IRS & FTB marginal brackets explained',
+    desc: 'Federal IRS & California FTB brackets explained',
     path: '/tax-brackets',
     icon: Scale,
   },
@@ -78,7 +78,7 @@ const QUICK_PAGES = [
   { label: 'Paycheck Calculator', category: 'Tool', path: '/' },
   { label: 'Salary After Taxes Directory', category: 'Tool', path: '/salaries' },
   { label: 'California Overtime Calculator', category: 'Tool', path: '/overtime' },
-  { label: '2026 Tax Brackets (Federal & CA)', category: 'Tax Info', path: '/tax-brackets' },
+  { label: 'Tax Brackets (Federal & CA)', category: 'Tax Info', path: '/tax-brackets' },
   { label: 'All Guides & Blog Articles', category: 'Guides', path: '/blog' },
   { label: 'About Us', category: 'Company', path: '/about' },
   { label: 'Contact Us', category: 'Company', path: '/contact' },
@@ -233,9 +233,9 @@ export function Layout({
           }}
         />
         <div
-          className="orb-drift-1 absolute top-[52%] -right-32 w-[540px] h-[540px] rounded-full opacity-30"
+          className="orb-drift-3 absolute top-[48%] -right-32 w-[560px] h-[560px] rounded-full opacity-35"
           style={{
-            background: 'radial-gradient(circle, rgba(196, 181, 253, 0.22) 0%, transparent 72%)',
+            background: 'radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(196, 181, 253, 0.14) 42%, transparent 72%)',
           }}
         />
       </div>
@@ -817,7 +817,7 @@ export function Layout({
                     onClick={(e) => handleLink(e, '/blog/california-sdi-tax-2026-rate-and-2027-increase')}
                     className="hover:text-[#4338CA] dark:hover:text-[#F8FAFC] transition-colors"
                   >
-                    2026 SDI Rate (1.3%)
+                    California SDI Rate Guide
                   </a>
                 </li>
                 <li>
@@ -916,7 +916,7 @@ export function Layout({
               payroll advice. Your actual withholding depends on your employer’s payroll system and
               your W-4 and DE 4 elections.
             </p>
-            <p className="whitespace-nowrap shrink-0">© 2026 CalPaycheck</p>
+            <p className="whitespace-nowrap shrink-0">© 2027 CalPaycheck</p>
           </div>
         </div>
       </footer>
